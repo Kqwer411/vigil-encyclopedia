@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search - Vigil Encyclopedia</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body data-base="../../../" data-lang="en"><header class="top"><a class="logo" href="../../../en/">Vigil Encyclopedia<small>守灵夜百科</small></a>
+<div class="search"><input id="q" placeholder="Search…" autocomplete="off"><div id="suggest"></div></div>
+<select onchange="if(this.value=='zh')alert('暂不支持')"><option value='zh'>中文</option><option selected>English</option></select></header>
+<div class="wrap"><nav class="side"><a href="../../../en/">Main page</a><a href="../../../en/wiki/Special_AllPages/">All articles</a><a href="../../../en/wiki/Special_Random/">Random article</a><h4>Categories</h4><a href="../../../en/wiki/Special_AllPages/">General</a><a href="../../../en/wiki/Special_AllPages/">Philosophy of magic</a><a href="../../../en/wiki/Special_AllPages/">Philosophy of magic</a><a href="../../../en/wiki/Special_AllPages/">History</a><a href="../../../en/wiki/Special_AllPages/">General</a><a href="../../../en/wiki/Special_AllPages/">Spell languages</a><a href="../../../en/wiki/Special_AllPages/">Comparative magic</a><a href="../../../en/wiki/Special_AllPages/">Classification</a><a href="../../../en/wiki/Special_AllPages/">People</a><a href="../../../en/wiki/Special_AllPages/">Geography</a></nav>
+<main><h1>Search</h1><div class='sub'>From Vigil Encyclopedia, the free encyclopedia</div><div id="res"></div><script>
+const q=new URLSearchParams(location.search).get('q')||'';
+fetch("../../../en-search-index.json").then(r=>r.json()).then(idx=>{
+ const ql=q.toLowerCase();
+ const hits=idx.map(e=>({e,s:(e.t.toLowerCase()===ql?100:e.t.toLowerCase().includes(ql)?50:0)+(e.s.toLowerCase().includes(ql)?10:0)+(e.x.toLowerCase().includes(ql)?1:0)})).filter(h=>h.s>0).sort((a,b)=>b.s-a.s).slice(0,50);
+ document.getElementById('res').innerHTML=hits.length?hits.map(h=>'<p><a href="../'+encodeURIComponent(h.e.t)+'/">'+h.e.t+'</a><br><small>'+h.e.s+'</small></p>').join(''):'<p>There were no results matching the query.</p>';});
+</script></main></div>
+<footer>Vigil Encyclopedia · This page was last edited on 24 December 2026</footer><script src="../../../assets/app.js"></script></body></html>

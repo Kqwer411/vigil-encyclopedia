@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Main Page - Vigil Encyclopedia</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-base="../" data-lang="en"><header class="top"><a class="logo" href="../en/">Vigil Encyclopedia<small>守灵夜百科</small></a>
+<div class="search"><input id="q" placeholder="Search…" autocomplete="off"><div id="suggest"></div></div>
+<select onchange="location.href=this.value"><option value="../">中文</option><option value="#" selected>English</option></select></header>
+<div class="wrap"><nav class="side"><a href="../en/">Main page</a><a href="../en/wiki/Special_AllPages/">All articles</a><a href="../en/wiki/Special_Random/">Random article</a><h4>Categories</h4><a href="../en/wiki/Special_AllPages/">General</a><a href="../en/wiki/Special_AllPages/">Philosophy of magic</a><a href="../en/wiki/Special_AllPages/">Philosophy of magic</a><a href="../en/wiki/Special_AllPages/">History</a><a href="../en/wiki/Special_AllPages/">General</a><a href="../en/wiki/Special_AllPages/">Spell languages</a><a href="../en/wiki/Special_AllPages/">Comparative magic</a><a href="../en/wiki/Special_AllPages/">Classification</a><a href="../en/wiki/Special_AllPages/">People</a><a href="../en/wiki/Special_AllPages/">Geography</a></nav>
+<main><h1>Vigil Encyclopedia</h1><div class="sub">The free encyclopedia · 26 articles in English · 635 articles in Chinese</div>
+<div class="home-grid"><div class="box"><h2>Today's featured article</h2><div id="feat"></div></div>
+<div><div class="box"><h2>Did you know…</h2><div id="dyk"></div></div>
+<div class="box" style="margin-top:18px"><h2>On this day</h2><div id="otd"></div></div></div></div>
+<p style="margin-top:18px">Browse: <a href="wiki/Magic/">Magic</a> · <a href="wiki/Philosophy%20of%20magic/">Philosophy of magic</a> · <a href="wiki/Metaphysics%20of%20magic/">Metaphysics of magic</a> · <a href="wiki/History%20of%20magic/">History of magic</a> · <a href="wiki/Chaos/">Chaos</a> · <a href="wiki/Tailai%20language/">Tailai language</a> · <a href="wiki/Natural%20magic/">Natural magic</a> · <a href="wiki/Eightfold%20classification%20of%20magic/">Eightfold classification of magic</a> · <a href="wiki/Chu%20Yinuo/">Chu Yinuo</a> · <a href="wiki/Lanzhou/">Lanzhou</a> · <a href="wiki/Echo%20magic/">Echo magic</a> · <a href="wiki/Contemporary%20Magic%3A%20An%20Introduction/">Contemporary Magic: An Introduction</a></p>
+<script>
+fetch('../en-home-data.json').then(r=>r.json()).then(d=>{
+ const day=Math.floor(Date.now()/86400000);
+ const f=d.featured[day%d.featured.length];
+ document.getElementById('feat').innerHTML='<h3><a href="wiki/'+encodeURIComponent(f.t)+'/">'+f.t+'</a></h3><p>'+f.s+'</p><p><a href="wiki/'+encodeURIComponent(f.t)+'/">Read more…</a></p>';
+ const pick=(salt,n)=>Array.from({length:n},(_,i)=>d.all[(day*7+salt+i*131)%d.all.length]);
+ document.getElementById('dyk').innerHTML='<ul>'+pick(3,5).map(t=>'<li>… <a href="wiki/'+encodeURIComponent(t)+'/">'+t+'</a>?</li>').join('')+'</ul>';
+ const now=new Date();
+ document.getElementById('otd').innerHTML='<p>'+now.toLocaleDateString('en-GB',{day:'numeric',month:'long'})+'</p><ul>'+pick(11,4).map(t=>'<li><a href="wiki/'+encodeURIComponent(t)+'/">'+t+'</a></li>').join('')+'</ul>';
+});
+</script></main></div>
+<footer>Vigil Encyclopedia · This page was last edited on 24 December 2026</footer><script src="../assets/app.js"></script></body></html>
