@@ -66,3 +66,57 @@ footer{border-top:1px solid var(--line);padding:16px 28px;font-size:12.5px;color
 .vigil-toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(16px);background:#202122;color:#fff;padding:11px 20px;border-radius:3px;font-size:14px;opacity:0;transition:all .25s;z-index:60;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 .vigil-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .muted{color:var(--muted)}
+
+/* ===== 全站统一审查（2026-12-27）：搜索、目录、信息框 ===== */
+/* 搜索框与小图标 */
+.search input{padding-right:42px}
+.search-btn{position:absolute;right:1px;top:1px;bottom:1px;width:39px;border:none;border-left:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.search-btn:hover{background:var(--soft);color:var(--ink)}
+.search-btn:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
+#suggest{box-shadow:0 6px 18px rgba(0,0,0,.14);max-height:min(70vh,480px);overflow-y:auto}
+#suggest a{line-height:1.45}
+#suggest a.active{background:var(--soft)}
+#suggest .sg-cat{float:right;margin-left:14px;font-size:12px;color:var(--muted)}
+#suggest .sg-full{border-top:1px solid var(--line);color:var(--link)}
+/* 条目页：左侧只留目录，目录独立滚动、长目录可达底部，不随正文诡异跟随 */
+.article-grid{grid-template-columns:236px minmax(0,1fr);column-gap:36px}
+#toc{position:sticky;top:66px;max-height:calc(100vh - 88px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:2px 12px 14px 2px;margin:4px 0 24px}
+#toc::-webkit-scrollbar{width:6px}
+#toc::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+#toc a{padding:2.5px 0;line-height:1.45;overflow-wrap:anywhere}
+#toc a.l2{font-weight:500}
+#toc a.l3{padding-left:16px;font-size:13px}
+.article-body h2,.article-body h3{scroll-margin-top:78px}
+/* 信息框统一：table.infobox 一种版式，标题居中、标签列定宽、内容列对齐 */
+.infobox{width:302px;max-width:46%;margin:2px 0 16px 20px;font-size:13.5px;line-height:1.55;overflow-wrap:anywhere}
+.infobox th,.infobox td{padding:5px 9px}
+.infobox .ib-title{text-align:center;font-family:Georgia,"Songti SC","SimSun",serif;font-size:16.5px;font-weight:600;background:var(--soft);padding:8px 10px}
+.infobox th[scope=row]{width:92px;font-weight:600;background:var(--soft);white-space:normal}
+.infobox td{background:var(--bg)}
+/* 旧 aside 版式兜底（若个别页未转换） */
+aside.infobox{padding:0}
+aside.infobox>.ib-title{text-align:center;font-family:Georgia,"Songti SC","SimSun",serif;font-size:16.5px;font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+aside.infobox>table.wikitable{margin:0;width:100%;border:none}
+aside.infobox>table.wikitable th,aside.infobox>table.wikitable td{border-left:none;border-right:none}
+aside.infobox>table.wikitable tr:first-child th,aside.infobox>table.wikitable tr:first-child td{border-top:none}
+aside.infobox>table.wikitable tr:last-child th,aside.infobox>table.wikitable tr:last-child td{border-bottom:none}
+/* 正文表格与旧类名补齐，避免错位/裸奔 */
+table.wikitable{overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;max-width:100%}
+.seealso{margin:8px 0;padding-left:26px}
+.entry-meta{font-size:12.5px;color:var(--muted);margin-top:6px}
+.entry-body{min-width:0}
+ul.cards{list-style:none;padding-left:0}
+ul.cards li{padding:5px 0;border-bottom:1px solid var(--soft)}
+.card-sub{display:block;font-size:13px;color:var(--muted)}
+.thumb{float:right;margin:0 0 14px 18px;max-width:46%}
+.thumbinner{border:1px solid var(--line);background:var(--soft);padding:6px;font-size:12.5px;color:var(--muted)}
+.thumbinner img{max-width:100%;height:auto;display:block}
+@media(max-width:900px){
+ .article-grid{display:block}
+ #toc{position:static;max-height:46vh;width:auto;margin:0 0 22px;padding:12px 16px;border:1px solid var(--line);background:var(--soft)}
+ .infobox{float:none;width:100%;max-width:100%;margin:0 0 16px}
+ .thumb{float:none;max-width:100%;margin:0 0 14px}
+ header.top{flex-wrap:wrap}
+ .search{order:3;flex-basis:100%;max-width:none}
+}

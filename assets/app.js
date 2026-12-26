@@ -1,16 +1,97 @@
-const BASE=document.body.dataset.base;
-let IDX=null;
-const LANG=document.body.dataset.lang||'zh';const WIKI=LANG=='en'?'en/wiki/':'wiki/';
-async function loadIdx(){if(!IDX)IDX=await(await fetch(BASE+(LANG=='en'?'en-search-index.json':'search-index.json'))).json();return IDX}
-const inp=document.getElementById('q'),sg=document.getElementById('suggest');
-inp.addEventListener('input',async()=>{const v=inp.value.trim();if(!v){sg.style.display='none';return}
- const idx=await loadIdx();const hits=idx.filter(e=>e.t.includes(v)).slice(0,10);
- sg.innerHTML=hits.map(e=>'<a href="'+BASE+WIKI+encodeURIComponent(e.t)+'/">'+e.t+'</a>').join('')||'<a href="'+BASE+WIKI+'Special_Search/?q='+encodeURIComponent(v)+'">'+(LANG=='en'?'Search for ':'搜索“')+v+(LANG=='en'?'':'”')+'</a>';
- sg.style.display='block'});
-inp.addEventListener('keydown',async e=>{if(e.key==='Enter'){const v=inp.value.trim();const idx=await loadIdx();
- if(idx.some(x=>x.t===v))location.href=BASE+WIKI+encodeURIComponent(v)+'/';
- else location.href=BASE+WIKI+'Special_Search/?q='+encodeURIComponent(v)}});
-document.addEventListener('click',e=>{if(!e.target.closest('.search'))sg.style.display='none'});
+/* 守灵夜百科搜索：联想下拉、Enter 与搜索图标均可达条目或全文搜索 */
+const BASE=(document.body&&document.body.dataset.base)||'';
+const LANG=(document.body&&document.body.dataset.lang)||'zh';
+const WIKI=LANG=='en'?'en/wiki/':'wiki/';
+(function(){
+"use strict";
+var inp=document.getElementById('q'),sg=document.getElementById('suggest');
+if(!inp||!sg)return;
+var EN=LANG=='en';
+/* 搜索小图标：页面未带时补上，保证全站一致 */
+var btn=document.querySelector('.search-btn');
+if(!btn){
+ btn=document.createElement('button');btn.className='search-btn';btn.type='button';
+ btn.setAttribute('aria-label',EN?'Search':'搜索');btn.title=EN?'Search':'搜索';
+ btn.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg>';
+ inp.after(btn);
+}
+inp.setAttribute('role','combobox');inp.setAttribute('aria-expanded','false');
+inp.setAttribute('aria-controls','suggest');inp.setAttribute('aria-autocomplete','list');
+sg.setAttribute('role','listbox');
+var idxPromise=null,hits=[],active=-1,timer=null,composing=false;
+function loadIdx(){
+ if(idxPromise)return idxPromise;
+ /* 轻量联想索引（标题/分类/摘要）；失败时回退全文索引 */
+ idxPromise=fetch(BASE+(EN?'en-search-suggest.json':'search-suggest.json'))
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+  .catch(function(){return fetch(BASE+(EN?'en-search-index.json':'search-index.json')).then(function(r){return r.json()})});
+ return idxPromise;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function articleUrl(t){return BASE+WIKI+encodeURIComponent(t)+'/'}
+function searchUrl(v){return BASE+WIKI+'Special_Search/?q='+encodeURIComponent(v)}
+function rank(idx,v){
+ var q=v.toLowerCase(),scored=[];
+ for(var i=0;i<idx.length;i++){
+  var e=idx[i],t=e.t.toLowerCase(),sc=0;
+  if(t===q)sc=100;else if(t.indexOf(q)===0)sc=80;else if(t.indexOf(q)>=0)sc=60;
+  else if(e.c&&e.c.toLowerCase().indexOf(q)>=0)sc=30;
+  else if(e.s&&e.s.toLowerCase().indexOf(q)>=0)sc=10;
+  if(sc)scored.push({e:e,sc:sc});
+ }
+ scored.sort(function(a,b){return b.sc-a.sc||a.e.t.length-b.e.t.length});
+ return scored.slice(0,10).map(function(x){return x.e});
+}
+function close(){sg.style.display='none';inp.setAttribute('aria-expanded','false');active=-1}
+function render(v){
+ var html=hits.map(function(e,i){
+  return '<a role="option" id="sg-'+i+'" href="'+articleUrl(e.t)+'"'+(i===active?' class="active"':'')+'>'
+   +esc(e.t)+(e.c?'<span class="sg-cat">'+esc(e.c)+'</span>':'')+'</a>';
+ }).join('');
+ html+='<a role="option" class="sg-full'+(active===hits.length?' active':'')+'" href="'+searchUrl(v)+'">'
+  +(EN?'Search for “':'搜索“')+esc(v)+'”</a>';
+ sg.innerHTML=html;sg.style.display='block';inp.setAttribute('aria-expanded','true');
+}
+function suggest(){
+ var v=inp.value.trim();
+ if(!v){close();return}
+ loadIdx().then(function(idx){
+  if(inp.value.trim()!==v)return;
+  hits=rank(idx,v);active=-1;render(v);
+ }).catch(function(){hits=[];active=-1;render(v)});
+}
+function go(){
+ var v=inp.value.trim();
+ if(!v){inp.focus();return}
+ if(active>=0&&active<hits.length){location.href=articleUrl(hits[active].t);return}
+ if(active===hits.length){location.href=searchUrl(v);return}
+ loadIdx().then(function(idx){
+  var exact=null;
+  for(var i=0;i<idx.length;i++)if(idx[i].t===v){exact=idx[i];break}
+  location.href=exact?articleUrl(v):searchUrl(v);
+ }).catch(function(){location.href=searchUrl(v)});
+}
+inp.addEventListener('focus',function(){loadIdx();if(inp.value.trim())suggest()});
+inp.addEventListener('compositionstart',function(){composing=true});
+inp.addEventListener('compositionend',function(){composing=false;suggest()});
+inp.addEventListener('input',function(){
+ if(composing)return;
+ clearTimeout(timer);timer=setTimeout(suggest,90);
+});
+inp.addEventListener('keydown',function(e){
+ if(e.isComposing||composing)return;
+ if(e.key==='Enter'){e.preventDefault();go()}
+ else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+  if(sg.style.display!=='block')return;
+  e.preventDefault();
+  var n=hits.length+1;
+  active=e.key==='ArrowDown'?(active+1)%n:(active-1+n)%n;
+  render(inp.value.trim());
+ }else if(e.key==='Escape'){close()}
+});
+btn.addEventListener('click',function(){go()});
+document.addEventListener('click',function(e){if(!e.target.closest('.search'))close()});
+})();
 
 /* 守灵夜百科账号系统：顶栏入口、登录/创建账号/个人页面、登录后栏目铅笔编辑 */
 (function(){
