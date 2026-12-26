@@ -11,3 +11,144 @@ inp.addEventListener('keydown',async e=>{if(e.key==='Enter'){const v=inp.value.t
  if(idx.some(x=>x.t===v))location.href=BASE+WIKI+encodeURIComponent(v)+'/';
  else location.href=BASE+WIKI+'Special_Search/?q='+encodeURIComponent(v)}});
 document.addEventListener('click',e=>{if(!e.target.closest('.search'))sg.style.display='none'});
+
+/* 守灵夜百科账号系统：顶栏入口、登录/创建账号/个人页面、登录后栏目铅笔编辑 */
+(function(){
+"use strict";
+var EN=(typeof LANG!=="undefined"&&LANG==="en");
+var T=EN?{create:"Create account",login:"Log in",logout:"Log out",mypage:"User page",talk:"Talk",contrib:"Contributions",prefs:"Preferences",editsec:"Edit this section",edit:"Edit",read:"Read",history:"View history",article:"Article",discussion:"Discussion",draftSaved:"Draft saved. It will appear after review.",saveDraft:"Save draft",cancel:"Cancel",summary:"Edit summary",editing:"Editing",badLogin:"Incorrect username or password entered. Please try again.",welcome:"Welcome, ",roleEditor:"Editor",roleUser:"Registered user",needLogin:"You must log in to view this page.",goLogin:"Log in",drafts:"My drafts",noDrafts:"No drafts yet. Open any article and use the pencil icon beside a section heading.",since:"Account created",loggedInAs:"Logged in as",role:"User group",nameTaken:"That username is already taken.",pwShort:"Password must be at least 6 characters.",pwMismatch:"Passwords do not match.",nameEmpty:"Enter a username."}
+:{create:"创建账号",login:"登录",logout:"退出",mypage:"个人页面",talk:"讨论",contrib:"贡献",prefs:"偏好设置",editsec:"编辑本节",edit:"编辑",read:"阅读",history:"查看历史",article:"条目",discussion:"讨论",draftSaved:"草稿已保存，待审核后显示。",saveDraft:"保存草稿",cancel:"取消",summary:"编辑摘要",editing:"正在编辑",badLogin:"您输入的用户名或密码不正确，请重试。",welcome:"欢迎，",roleEditor:"编者",roleUser:"注册用户",needLogin:"您必须登录才能查看此页面。",goLogin:"登录",drafts:"我的草稿",noDrafts:"尚无草稿。打开任意条目，点击栏目旁的铅笔图标即可编辑。",since:"账号创建于",loggedInAs:"当前登录",role:"用户组",nameTaken:"该用户名已被使用。",pwShort:"密码至少需要 6 个字符。",pwMismatch:"两次输入的密码不一致。",nameEmpty:"请输入用户名。"};
+/* 站内发放的编者账号（仅存哈希）：夜巡编辑 */
+var SEEDED={"夜巡编辑":{h:"2e2c726196c7d1e55e2be593d21b29b51fe172257d4b79e62eef78f936aec2b7",role:"editor",since:"2026-12-26"}};
+function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function session(){return ls("vigil-user",null)}
+async function hash(s){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function url(page){return BASE+WIKI+page+"/"}
+/* 顶栏右上角：未登录 创建账号/登录；已登录 用户名菜单 */
+function topbar(){
+ var head=document.querySelector("header.top");if(!head)return;
+ var nav=document.createElement("nav");nav.className="userbox";var u=session();
+ if(u){
+  nav.innerHTML='<a class="ub-name" href="'+url("Special_MyPage")+'">'+esc(u.name)+'</a>'
+   +'<a href="'+url("Special_MyPage")+'#talk">'+T.talk+'</a>'
+   +'<a href="'+url("Special_MyPage")+'#drafts">'+T.contrib+'</a>'
+   +'<a href="'+url("Special_MyPage")+'#prefs">'+T.prefs+'</a>'
+   +'<a href="#" id="ub-logout">'+T.logout+'</a>';
+ }else{
+  nav.innerHTML='<a href="'+url("Special_CreateAccount")+'">'+T.create+'</a>'
+   +'<a href="'+url("Special_UserLogin")+'?returnto='+encodeURIComponent(location.pathname)+'">'+T.login+'</a>';
+ }
+ head.appendChild(nav);
+ var lo=document.getElementById("ub-logout");
+ if(lo)lo.addEventListener("click",function(e){e.preventDefault();try{localStorage.removeItem("vigil-user")}catch(x){}location.href=BASE+(EN?"en/":"")});
+}
+/* 登录后：条目页签 + 各栏目铅笔 */
+function sectionText(h){var out=[],n=h.nextElementSibling;while(n&&!/^H[23]$/.test(n.tagName)){out.push(n.innerText||"");n=n.nextElementSibling}return out.join("\n\n").trim()}
+function toast(msg){var d=document.createElement("div");d.className="vigil-toast";d.textContent=msg;document.body.appendChild(d);setTimeout(function(){d.classList.add("show")},10);setTimeout(function(){d.remove()},3600)}
+function openEditor(title,text){
+ var old=document.querySelector(".edit-overlay");if(old)old.remove();
+ var ov=document.createElement("div");ov.className="edit-overlay";
+ ov.innerHTML='<div class="edit-box" role="dialog" aria-label="'+esc(T.editing)+'">'
+  +'<div class="edit-head"><span>'+esc(T.editing)+'：'+esc(title)+'</span><button class="edit-x" aria-label="'+esc(T.cancel)+'">×</button></div>'
+  +'<textarea class="edit-area" rows="14"></textarea>'
+  +'<input class="edit-summary" type="text" placeholder="'+esc(T.summary)+'">'
+  +'<div class="edit-actions"><button class="btn-primary edit-save">'+esc(T.saveDraft)+'</button><button class="btn-plain edit-cancel">'+esc(T.cancel)+'</button></div></div>';
+ document.body.appendChild(ov);
+ var ta=ov.querySelector(".edit-area");ta.value=text;ta.focus();
+ function close(){ov.remove()}
+ ov.querySelector(".edit-x").onclick=close;ov.querySelector(".edit-cancel").onclick=close;
+ ov.addEventListener("click",function(e){if(e.target===ov)close()});
+ ov.querySelector(".edit-save").onclick=function(){
+  var drafts=ls("vigil-drafts",{});var key=location.pathname+"#"+title;
+  drafts[key]={page:document.title.replace(/ - .*$/,""),section:title,text:ta.value,summary:ov.querySelector(".edit-summary").value,at:new Date().toISOString(),by:(session()||{}).name||""};
+  set("vigil-drafts",drafts);close();toast(T.draftSaved);markPencils();
+ };
+}
+function markPencils(){
+ var drafts=ls("vigil-drafts",{});
+ document.querySelectorAll(".edit-pencil").forEach(function(b){
+  var key=location.pathname+"#"+b.dataset.section;
+  b.classList.toggle("has-draft",!!drafts[key]);
+ });
+}
+function articleTools(){
+ var u=session();if(!u)return;
+ var main=document.querySelector("main");if(!main)return;
+ var path=decodeURIComponent(location.pathname);
+ if(/Special_|Category_/.test(path))return;
+ var h1=main.querySelector("h1");if(!h1)return;
+ var tabs=document.createElement("div");tabs.className="page-tabs";
+ tabs.innerHTML='<span class="tab active">'+T.article+'</span><span class="tab disabled">'+T.discussion+'</span>'
+  +'<span class="tabs-right"><span class="tab active">'+T.read+'</span><a class="tab" href="#" id="tab-edit">'+T.edit+'</a><span class="tab disabled">'+T.history+'</span></span>';
+ var sub=main.querySelector(".sub");
+ if(sub)sub.after(tabs);else h1.after(tabs);
+ document.getElementById("tab-edit").addEventListener("click",function(e){
+  e.preventDefault();
+  var body=main.querySelector(".article-body")||main;
+  var lead=[],n=body.firstElementChild;
+  while(n&&n.tagName!=="H2"){if(n.tagName==="P")lead.push(n.innerText);n=n.nextElementSibling}
+  openEditor(h1.innerText.trim(),lead.join("\n\n"));
+ });
+ main.querySelectorAll(".article-body h2,.article-body h3").forEach(function(h){
+  var title=h.innerText.replace(/^\d+(\.\d+)?\s*/,"").trim();
+  var b=document.createElement("button");b.className="edit-pencil";b.dataset.section=title;
+  b.title=T.editsec;b.setAttribute("aria-label",T.editsec+"："+title);b.innerHTML="✎";
+  b.addEventListener("click",function(){openEditor(title,sectionText(h))});
+  h.appendChild(b);
+ });
+ markPencils();
+}
+/* 登录页 */
+function loginPage(){
+ var f=document.getElementById("login-form");if(!f)return;
+ f.addEventListener("submit",async function(e){
+  e.preventDefault();
+  var name=f.username.value.trim(),pw=f.password.value,err=document.getElementById("login-error");
+  var h=await hash(name+":"+pw);
+  var seeded=SEEDED[name],accounts=ls("vigil-accounts",{}),acc=accounts[name];
+  var ok=null;
+  if(seeded&&seeded.h===h)ok={name:name,role:seeded.role,since:seeded.since};
+  else if(acc&&acc.h===h)ok={name:name,role:"user",since:acc.since};
+  if(!ok){err.textContent=T.badLogin;err.style.display="block";return}
+  set("vigil-user",ok);
+  var rt=new URLSearchParams(location.search).get("returnto");
+  location.href=(rt&&rt.charAt(0)==="/"&&rt.indexOf("//")!==0)?rt:(BASE+(EN?"en/":""));
+ });
+}
+/* 创建账号页 */
+function createPage(){
+ var f=document.getElementById("create-form");if(!f)return;
+ f.addEventListener("submit",async function(e){
+  e.preventDefault();
+  var name=f.username.value.trim(),pw=f.password.value,pw2=f.password2.value,err=document.getElementById("create-error");
+  function fail(m){err.textContent=m;err.style.display="block"}
+  if(!name)return fail(T.nameEmpty);
+  if(SEEDED[name]||ls("vigil-accounts",{})[name])return fail(T.nameTaken);
+  if(pw.length<6)return fail(T.pwShort);
+  if(pw!==pw2)return fail(T.pwMismatch);
+  var accounts=ls("vigil-accounts",{});
+  var since=new Date().toISOString().slice(0,10);
+  accounts[name]={h:await hash(name+":"+pw),since:since};set("vigil-accounts",accounts);
+  set("vigil-user",{name:name,role:"user",since:since});
+  location.href=url("Special_MyPage");
+ });
+}
+/* 个人页面 */
+function myPage(){
+ var box=document.getElementById("mypage");if(!box)return;
+ var u=session();
+ if(!u){box.innerHTML='<p>'+T.needLogin+'</p><p><a href="'+url("Special_UserLogin")+'">'+T.goLogin+'</a></p>';return}
+ var drafts=ls("vigil-drafts",{}),keys=Object.keys(drafts).filter(function(k){return drafts[k].by===u.name});
+ var list=keys.length?'<ul>'+keys.map(function(k){var d=drafts[k];return '<li><b>'+esc(d.page)+'</b> · '+esc(d.section)+(d.summary?'（'+esc(d.summary)+'）':'')+' <span class="muted">'+esc(d.at.slice(0,10))+'</span></li>'}).join("")+'</ul>':'<p>'+T.noDrafts+'</p>';
+ box.innerHTML='<p>'+T.welcome+'<b>'+esc(u.name)+'</b></p>'
+  +'<table class="wikitable"><tr><th>'+T.loggedInAs+'</th><td>'+esc(u.name)+'</td></tr>'
+  +'<tr><th>'+T.role+'</th><td>'+(u.role==="editor"?T.roleEditor:T.roleUser)+'</td></tr>'
+  +'<tr><th>'+T.since+'</th><td>'+esc(u.since||"")+'</td></tr></table>'
+  +'<h2 id="drafts">'+T.drafts+'</h2>'+list
+  +'<h2 id="talk">'+T.talk+'</h2><p class="muted">—</p>'
+  +'<h2 id="prefs">'+T.prefs+'</h2><p class="muted">—</p>';
+}
+topbar();articleTools();loginPage();createPage();myPage();
+})();
