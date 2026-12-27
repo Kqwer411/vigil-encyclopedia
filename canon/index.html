@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>清心本经</title>
 <meta name="description" content="清心本经在线阅读，中文、英文、古语三版。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,23 +11,51 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <div class="top-in">
-    <a class="brand" href="#/">清心本经</a>
-    <nav class="top-nav">
-      <a href="#/">目录</a>
-      <a href="#/search">搜索</a>
-      <a href="#/lexicon">词表</a>
-      <a href="#/about">关于</a>
-      <button id="nightBtn" type="button">夜间</button>
-    </nav>
+<header class="topbar">
+  <button class="icon-btn only-drawer" id="drawerBtn" type="button" aria-label="目录">☰</button>
+  <a class="brand" href="#/">清心本经</a>
+  <span class="mobile-title" id="mobileTitle">清心本经</span>
+  <form class="top-search" id="topSearchForm">
+    <input id="topSearchInput" type="search" placeholder="搜索经文，如 雾，或 雾卷 1:3" aria-label="搜索经文">
+    <button type="submit">搜索</button>
+  </form>
+  <div class="seg" id="versionSeg" role="group" aria-label="版本">
+    <button type="button" data-v="zh"><span class="long">中文</span><span class="short">中</span></button>
+    <button type="button" data-v="en"><span class="long">English</span><span class="short">EN</span></button>
+    <button type="button" data-v="anc"><span class="long">古语</span><span class="short">古</span></button>
+    <button type="button" data-v="par"><span class="long">对照</span><span class="short">对照</span></button>
+  </div>
+  <div class="top-tools">
+    <button class="icon-btn" id="fsDown" type="button" aria-label="减小字号">A−</button>
+    <button class="icon-btn" id="fsUp" type="button" aria-label="加大字号">A+</button>
+    <button class="icon-btn" id="nightBtn" type="button">夜间</button>
+    <a class="top-link" href="#/lexicon">词表</a>
+    <a class="top-link" href="#/about">关于</a>
   </div>
 </header>
-<main id="app" class="app"><p class="loading">加载中…</p></main>
-<footer class="foot">
-  <p>清心本经译经会</p>
-  <p><a href="../wiki/清心本经/">守灵夜百科条目</a></p>
-</footer>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="目录">
+    <div class="side-head">
+      <span>目录</span>
+      <button class="icon-btn side-close" id="drawerClose" type="button" aria-label="关闭目录">✕</button>
+    </div>
+    <nav class="side-nav" id="sideNav"><p class="loading">加载中…</p></nav>
+    <div class="side-foot">
+      <button type="button" id="sideFsDown">A−</button>
+      <button type="button" id="sideFsUp">A+</button>
+      <a href="#/lexicon">词表</a>
+      <a href="#/about">关于</a>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main id="app" class="app"><p class="loading">加载中…</p></main>
+</div>
+<nav class="tabbar" aria-label="主导航">
+  <button type="button" id="tabDir"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>目录</button>
+  <a href="#/search" id="tabSearch"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 20 20"/></svg>搜索</a>
+  <button type="button" id="tabPar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 4v16M12 4v16M19 4v16"/></svg>对照</button>
+  <button type="button" id="tabNight"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg><span id="tabNightLabel">夜间</span></button>
+</nav>
 <div id="toast" class="toast" role="status"></div>
 <script src="app.js"></script>
 </body>
