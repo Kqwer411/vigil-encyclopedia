@@ -76,7 +76,7 @@ function parseRef(s){
   return {book:book,ch:ch,verse:m[3]?+m[3]:null};
 }
 
-function home(){
+function home(){document.body.dataset.division='';
   var all=[];seq.forEach(function(s){s.ch.verses.forEach(function(v){
     all.push({book:s.book,ch:s.ch,v:v});});});
   var now=new Date(), day=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
@@ -138,6 +138,7 @@ function readPage(id,chNum,q){
   prefs.v=v;localStorage.setItem('canon-v',v);
   var div=DATA.divisions.filter(function(d){return d.id===b.division;})[0];
   var part=div.parts.filter(function(p){return p.id===b.part;})[0];
+  document.body.dataset.division=b.division;
   var idx=seq.findIndex(function(s){return s.book===b&&s.ch===ch;});
   var prev=seq[idx-1],next=seq[idx+1];
   var html='<div class="read-head"><div class="crumb"><a href="#/">目录</a> · '+esc(div.zh)+
@@ -153,13 +154,13 @@ function readPage(id,chNum,q){
       '<div class="cell">ENGLISH</div><div class="cell">丘语古语版</div></div>'+
       ch.verses.map(function(vr){
         return '<div class="p-row" id="v'+vr.n+'">'+
-          '<div class="cell"><span class="lang">中</span><span class="vnum" data-ref="'+
+          '<div class="cell cell-zh"><span class="lang">中</span><span class="vnum" data-ref="'+
             esc(refZh(b,ch.n,vr.n))+'">'+vr.n+'</span>'+esc(vr.zh)+'</div>'+
-          '<div class="cell"><span class="lang">EN</span>'+esc(vr.en)+'</div>'+
-          '<div class="cell"><span class="lang">古</span><span class="anc">'+esc(vr.anc)+'</span></div></div>';
+          '<div class="cell cell-en"><span class="lang">EN</span>'+esc(vr.en)+'</div>'+
+          '<div class="cell cell-anc"><span class="lang">古</span><span class="anc">'+esc(vr.anc)+'</span></div></div>';
       }).join('')+'</div>';
   }else{
-    html+='<div class="verses">'+ch.verses.map(function(vr){
+    html+='<div class="verses lang-'+v+'">'+ch.verses.map(function(vr){
       var txt=v==='anc'?'<span class="anc">'+esc(vr.anc)+'</span>':esc(vr[v]);
       return '<p class="verse" id="v'+vr.n+'"><span class="vnum" data-ref="'+
         esc(refZh(b,ch.n,vr.n))+'" title="点按复制引用">'+vr.n+'</span>'+txt+'</p>';
@@ -204,7 +205,7 @@ function searchPage(q){
     html+='<div class="prose results"><p>「'+esc(q)+'」共 '+hits.length+' 处</p>'+
       hits.map(function(h){
         var langName={zh:'中文',en:'English',anc:'古语'}[h.lang];
-        return '<div class="hit"><a class="ref" href="'+readUrl(h.book,h.ch.n,h.lang,h.vr.n)+'">'+
+        return '<div class="hit lang-'+h.lang+'"><a class="ref" href="'+readUrl(h.book,h.ch.n,h.lang,h.vr.n)+'">'+
           esc(refZh(h.book,h.ch.n,h.vr.n))+' · '+langName+'</a><div>'+
           highlight(h.vr[h.lang],q)+'</div></div>';
       }).join('')+'</div>';
