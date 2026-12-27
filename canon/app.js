@@ -91,6 +91,8 @@ function buildSidebar(){
   nav.querySelectorAll('.side-foot a, .side-foot button').forEach(function(){});
   document.querySelectorAll('.side-foot a').forEach(function(a){
     a.addEventListener('click',closeDrawer);});
+  var sh=document.getElementById('sideHome');
+  if(sh)sh.addEventListener('click',closeDrawer);
 }
 function syncSidebar(){
   var nav=document.getElementById('sideNav');if(!nav)return;
@@ -123,6 +125,16 @@ function route(){
 }
 function setTitle(t){document.getElementById('mobileTitle').textContent=t;
   document.title=t==='清心本经'?'清心本经':t+' | 清心本经';}
+function setRoute(name){
+  document.body.dataset.route=name;
+  [['topHome','home'],['sideHome','home'],['tabHome','home'],['tabSearch','search']]
+  .forEach(function(pair){
+    var el=document.getElementById(pair[0]);if(!el)return;
+    var on=name===pair[1];
+    el.classList.toggle('on',on);
+    if(on)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
+  });
+}
 
 function searchForm(val){
   return '<form class="searchbox" id="searchForm"><input id="searchInput" type="search" '+
@@ -159,20 +171,30 @@ function parseRef(s){
 }
 
 function home(){
-  current=null;setTitle('清心本经');syncSidebar();
+  current=null;setTitle('清心本经');setRoute('home');syncSidebar();
   var all=[];seq.forEach(function(s){s.ch.verses.forEach(function(v){
     all.push({book:s.book,ch:s.ch,v:v});});});
   var now=new Date(), day=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
   var pick=all[(now.getFullYear()*372+day)%all.length];
   var last=lastRead();
+  var first={book:DATA.books[0],ch:DATA.books[0].chapters[0]};
   var html='<div class="page home-page">'+
+    '<h1 class="home-title">清心本经</h1>'+
+    '<div class="home-intro">'+
+    '<p>《清心本经》是清国的传世经典，分古约、新编两大部，共三十一卷，另有别卷四种。</p>'+
+    '<p>古约收创世、守种、律例、诗颂，成书早，语言晦涩。新编收先知、末卷和别卷，写的是人类文明兴起之后的事，话说得清楚。</p>'+
+    '<p>本站收中文、英文、古语三版经文，可以切换，也可以三版对照读。搜索框里输入关键词，或者输入「雾卷 1:3」这样的引用，都能直接找到。</p>'+
+    '</div>'+
+    '<div class="home-actions">'+
+    '<a class="start-btn" href="'+readUrl(first.book,first.ch.n,prefs.v)+'">开始阅读</a>'+
+    (last?'<a class="continue-btn" href="'+readUrl(last.book,last.ch.n,prefs.v)+'">'+
+      '继续阅读 '+esc(last.book.zh)+' 第'+last.ch.n+'章</a>':'')+
+    '</div>'+
     '<div class="today"><div class="t-label">今日一节</div>'+
     '<div class="t-text">'+esc(pick.v.zh)+'</div>'+
     '<div class="t-ref"><a href="'+readUrl(pick.book,pick.ch.n,'zh',pick.v.n)+'">'+
-    esc(refZh(pick.book,pick.ch.n,pick.v.n))+'</a></div></div>';
-  var start=last||{book:DATA.books[0],ch:DATA.books[0].chapters[0]};
-  html+='<a class="continue-btn" href="'+readUrl(start.book,start.ch.n,prefs.v)+'">'+
-    (last?'继续阅读 ':'开始阅读 ')+esc(start.book.zh)+' 第'+start.ch.n+'章</a><div class="home-books">';
+    esc(refZh(pick.book,pick.ch.n,pick.v.n))+'</a></div></div>'+
+    '<div class="home-books">';
   DATA.divisions.forEach(function(div){
     html+='<h2>'+esc(div.zh)+'</h2><div class="book-list">';
     DATA.books.filter(function(b){return b.division===div.id;}).forEach(function(b){
@@ -189,7 +211,7 @@ function home(){
 
 function bookPage(id){
   var b=bookById(id);if(!b)return home();
-  current=null;setTitle(b.zh);syncSidebar();
+  current=null;setTitle(b.zh);setRoute('book');syncSidebar();
   var html='<div class="page"><h1>'+esc(b.zh)+'</h1>';
   if(b.chapters.length){
     html+='<div class="ch-grid">'+b.chapters.map(function(c){
@@ -206,7 +228,7 @@ function readPage(id,chNum,q){
   prefs.v=v;localStorage.setItem('canon-v',v);applyPrefs();
   current={book:b,ch:ch};
   localStorage.setItem('canon-last',JSON.stringify({b:b.id,c:ch.n}));
-  setTitle(b.zh+' 第'+ch.n+'章');syncSidebar();
+  setTitle(b.zh+' 第'+ch.n+'章');setRoute('read');syncSidebar();
   document.body.classList.toggle('par-mode',v==='par');
   var idx=seq.findIndex(function(s){return s.book===b&&s.ch===ch;});
   var prev=seq[idx-1],next=seq[idx+1];
@@ -250,7 +272,7 @@ function highlight(text,q){
   return esc(text.slice(0,i))+'<mark>'+esc(text.slice(i,i+q.length))+'</mark>'+esc(text.slice(i+q.length));
 }
 function searchPage(q){
-  current=null;setTitle('搜索');syncSidebar();
+  current=null;setTitle('搜索');setRoute('search');syncSidebar();
   var html='<div class="page"><h1>搜索</h1>'+searchForm(q);
   if(q){
     var hits=[];
@@ -272,7 +294,7 @@ function searchPage(q){
 }
 
 function aboutPage(){
-  current=null;setTitle('关于');syncSidebar();
+  current=null;setTitle('关于');setRoute('about');syncSidebar();
   app.innerHTML='<div class="page"><h1>关于</h1><div class="plain">'+
   '<p>《清心本经》分古约、新编两大部，共三十一卷，另有别卷四种。本站收录中文、英文、古语三版经文，逐章更新。</p>'+
   '<p>中文版据英译本译出。英文版为 The Pureheart Canon。古语版为丘语转写，词义见<a href="#/lexicon">词表</a>。</p>'+
@@ -280,7 +302,7 @@ function aboutPage(){
   '<p>条目介绍见<a href="../wiki/清心本经/">守灵夜百科</a>。</p></div></div>';
 }
 function lexiconPage(){
-  current=null;setTitle('丘语词表');syncSidebar();
+  current=null;setTitle('丘语词表');setRoute('lexicon');syncSidebar();
   var items=Object.keys(DATA.lexicon).sort().map(function(k){
     return '<div><b>'+esc(k)+'</b>　'+esc(DATA.lexicon[k])+'</div>';}).join('');
   app.innerHTML='<div class="page"><h1>丘语词表</h1><div class="lex-grid">'+items+'</div></div>';

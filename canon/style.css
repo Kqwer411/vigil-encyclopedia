@@ -81,6 +81,19 @@ h2{font-size:17px;margin:28px 0 8px}
 .app{flex:1;min-width:0;min-height:calc(100dvh - var(--topbar-h))}
 .page{max-width:760px;margin:0 auto;padding:28px 32px 64px}
 body.par-mode .page{max-width:1120px}
+.top-home{font-weight:500}
+.top-home.on,.side-home.on{color:var(--accent);font-weight:700}
+.side-home{display:flex;align-items:center;min-height:46px;margin:10px 10px 2px;
+  padding:8px 10px;font-size:15px;color:var(--ink);border-radius:6px}
+.side-home:hover{background:var(--btn);text-decoration:none}
+.home-title{font-family:var(--serif);font-size:34px;margin:6px 0 14px}
+.home-intro p{margin:0 0 12px;font-size:16px;line-height:1.9}
+.home-actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 22px}
+.start-btn{display:inline-flex;align-items:center;justify-content:center;
+  min-height:52px;padding:0 34px;border-radius:8px;background:var(--accent);
+  color:#fff;font-size:16px;font-weight:500}
+.start-btn:hover{text-decoration:none;opacity:.92}
+.home-actions .continue-btn{flex:1;min-width:200px;margin-top:0}
 .today{border:1px solid var(--line);border-radius:8px;padding:18px 20px}
 .today .t-label{font-size:13px;color:var(--muted);margin-bottom:8px}
 .today .t-text{font-family:var(--serif);font-size:19px;line-height:1.9}
@@ -185,7 +198,13 @@ body.night mark{background:#7a6414;color:#fff}
   .topbar{gap:8px;padding:0 12px}
   .brand,.top-search,.top-tools,.only-drawer{display:none}
   .mobile-title{display:block;flex:1;min-width:0;font-size:17px;font-weight:700;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mobile-title:hover{text-decoration:none}
+  .top-home{display:none}
+  .home-title{font-size:28px}
+  .home-actions{flex-direction:column}
+  .home-actions .continue-btn{min-width:0}
+  .tabbar a.on{color:var(--accent);font-weight:700}
   .seg{margin-left:0}
   .seg button{height:38px;padding:0 11px;font-size:14px}
   .seg .long{display:none}
@@ -199,6 +218,7 @@ body.night mark{background:#7a6414;color:#fff}
   .book-list a,.book-list .empty{min-height:56px;font-size:17px}
   .ch-grid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
   .page>h1{display:none}
+  .page>h1.home-title{display:block}
   .read-sub{font-size:16px;margin-bottom:20px}
   .verses{max-width:none}
   .p-row{grid-template-columns:1fr;gap:8px;padding:16px 0}
@@ -218,6 +238,6 @@ body.night mark{background:#7a6414;color:#fff}
 }
 
 @media (min-width:1024px){
-  .home-books{display:none}
-  .home-page{padding-top:44px}
+  .home-page{padding-top:40px}
+  .home-books .book-list{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
 }

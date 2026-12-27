@@ -13,8 +13,9 @@
 <body>
 <header class="topbar">
   <button class="icon-btn only-drawer" id="drawerBtn" type="button" aria-label="目录">☰</button>
-  <a class="brand" href="#/">清心本经</a>
-  <span class="mobile-title" id="mobileTitle">清心本经</span>
+  <a class="brand" href="#/" aria-label="清心本经首页">清心本经</a>
+  <a class="top-link top-home" id="topHome" href="#/">首页</a>
+  <a class="mobile-title" id="mobileTitle" href="#/" aria-label="回首页">清心本经</a>
   <form class="top-search" id="topSearchForm">
     <input id="topSearchInput" type="search" placeholder="搜索经文，如 雾，或 雾卷 1:3" aria-label="搜索经文">
     <button type="submit">搜索</button>
@@ -39,6 +40,7 @@
       <span>目录</span>
       <button class="icon-btn side-close" id="drawerClose" type="button" aria-label="关闭目录">✕</button>
     </div>
+    <a class="side-home" id="sideHome" href="#/">首页</a>
     <nav class="side-nav" id="sideNav"><p class="loading">加载中…</p></nav>
     <div class="side-foot">
       <button type="button" id="sideFsDown">A−</button>
@@ -51,6 +53,7 @@
   <main id="app" class="app"><p class="loading">加载中…</p></main>
 </div>
 <nav class="tabbar" aria-label="主导航">
+  <a href="#/" id="tabHome"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg>首页</a>
   <button type="button" id="tabDir"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>目录</button>
   <a href="#/search" id="tabSearch"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 20 20"/></svg>搜索</a>
   <button type="button" id="tabPar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 4v16M12 4v16M19 4v16"/></svg>对照</button>
