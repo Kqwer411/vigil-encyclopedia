@@ -120,3 +120,9 @@ ul.cards li{padding:5px 0;border-bottom:1px solid var(--soft)}
  header.top{flex-wrap:wrap}
  .search{order:3;flex-basis:100%;max-width:none}
 }
+
+.scripture{border-left:3px solid var(--line);margin:14px 0 14px 6px;padding:6px 0 6px 18px;font-family:Georgia,"Songti SC","SimSun",serif;font-size:15.5px;line-height:1.9}
+.scripture-ch{font-weight:600;margin:0 0 6px}
+.scripture p{margin:0}
+.verse-num{font-size:11px;color:var(--muted);vertical-align:super;margin:0 3px 0 8px}
+.verse-num:first-child{margin-left:0}
