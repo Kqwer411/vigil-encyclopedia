@@ -241,3 +241,8 @@ body.night mark{background:#7a6414;color:#fff}
   .home-page{padding-top:40px}
   .home-books .book-list{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
 }
+
+.commentary{max-width:34em;margin:0 auto;line-height:1.95}
+.commentary .c-label{font-family:'Noto Sans SC',sans-serif;font-size:14px;color:var(--muted,#6b6252);margin-bottom:1em}
+.commentary .c-en{font-family:'EB Garamond',serif}
+.commentary .c-anc{font-style:italic}

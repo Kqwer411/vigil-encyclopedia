@@ -4,7 +4,7 @@ var app=document.getElementById('app');
 var DATA=null, seq=[], current=null;
 var prefs={v:localStorage.getItem('canon-v')||'zh', fs:+(localStorage.getItem('canon-fs')||19),
   night:localStorage.getItem('canon-night')==='1'};
-var LANGS=[['zh','中文'],['en','English'],['anc','古语'],['par','对照']];
+var LANGS=[['zh','中文'],['en','English'],['anc','古语'],['par','对照'],['note','评注']];
 
 function applyPrefs(){
   document.body.classList.toggle('night',prefs.night);
@@ -225,6 +225,9 @@ function readPage(id,chNum,q){
   var b=bookById(id);if(!b)return home();
   var ch=chapterOf(b,chNum);if(!ch)return bookPage(id);
   var v=q.v||prefs.v;if(!LANGS.some(function(l){return l[0]===v;}))v='zh';
+  if(v==='note'&&!ch.commentary)v='zh';
+  var noteBtn=document.querySelector('#versionSeg button[data-v="note"]');
+  if(noteBtn)noteBtn.style.display=ch.commentary?'':'none';
   prefs.v=v;localStorage.setItem('canon-v',v);applyPrefs();
   current={book:b,ch:ch};
   localStorage.setItem('canon-last',JSON.stringify({b:b.id,c:ch.n}));
@@ -235,7 +238,12 @@ function readPage(id,chNum,q){
   var html='<div class="page read-page">'+
     '<h1 class="read-title">'+esc(b.zh)+' 第'+ch.n+'章</h1>'+
     (ch.title?'<div class="read-sub">'+esc(ch.title)+'</div>':'');
-  if(v==='par'){
+  if(v==='note'){
+    html+='<div class="commentary"><div class="c-label">后人评注</div>'+
+      '<p>'+esc(ch.commentary.zh)+'</p>'+
+      '<p class="c-en">'+esc(ch.commentary.en)+'</p>'+
+      '<p class="c-anc">'+esc(ch.commentary.anc)+'</p></div>';
+  }else if(v==='par'){
     html+='<div class="parallel"><div class="p-row p-head"><div class="cell">中文</div>'+
       '<div class="cell">English</div><div class="cell">古语</div></div>'+
       ch.verses.map(function(vr){
@@ -280,8 +288,11 @@ function searchPage(q){
       ['zh','en','anc'].forEach(function(lang){
         if(vr[lang].toLowerCase().indexOf(q.toLowerCase())>=0)
           hits.push({book:s.book,ch:s.ch,vr:vr,lang:lang});
-      });});});
-    var langName={zh:'中文',en:'English',anc:'古语'};
+      });});
+      if(s.ch.commentary&&s.ch.commentary.zh.toLowerCase().indexOf(q.toLowerCase())>=0)
+        hits.push({book:s.book,ch:s.ch,vr:{n:0,zh:s.ch.commentary.zh},lang:'note'});
+    });
+    var langName={zh:'中文',en:'English',anc:'古语',note:'评注'};
     html+='<p class="result-count">共 '+hits.length+' 处</p>'+
       hits.map(function(h){
         return '<div class="hit lang-'+h.lang+'"><a class="ref" href="'+readUrl(h.book,h.ch.n,h.lang,h.vr.n)+'">'+
