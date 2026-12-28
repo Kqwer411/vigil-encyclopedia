@@ -302,3 +302,61 @@ body.night mark{background:#8a6d1f;color:#fff7ea}
 .notes dt{flex:0 0 auto;font-weight:600}
 .notes dd{margin:0;color:var(--muted,#6b6252)}
 .plate{max-width:100%;height:auto;display:block;margin:0 auto}
+
+/* ===== 玄典独立视觉 2026-12-28：玄青+鎏金，区别清心/清墟绿白 ===== */
+:root{
+  --bg:#f4eee1; --paper:#fbf7ec; --side:#1c2a33; --side-ink:#ece4d0;
+  --side-muted:#a9b4ae; --side-line:rgba(236,228,208,.16);
+  --ink:#23201a; --muted:#6d6353; --line:#ddd0b8;
+  --seal:#a63a2c; --gilt:#c19a4b; --sidebar-w:256px;
+}
+body.night{--bg:#141a1f;--paper:#1a2127;--side:#10171d;--ink:#e9e2d2;--muted:#a89e8a;--line:#2e383f;--gilt:#cda75c}
+html{font-smooth:always;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html[lang="zh-Hant"]{--serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+html[lang="zh-Hans"]{--serif:"Noto Serif SC","Songti SC","SimSun",serif;--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.topbar{background:#1c2a33;border-bottom:2px solid var(--gilt);color:#ece4d0}
+.topbar .brand,.topbar .top-link,.topbar .mobile-title{color:#ece4d0}
+.topbar button{background:rgba(236,228,208,.08);border-color:rgba(236,228,208,.28);color:#ece4d0}
+.topbar button:hover{background:rgba(236,228,208,.18)}
+.sidebar{background:var(--side);border-right:1px solid var(--side-line);color:var(--side-ink)}
+.side-home{color:var(--side-ink);font-size:16.5px;font-weight:600}
+.side-home:hover{background:rgba(236,228,208,.09)}
+.side-home.on{color:var(--gilt)}
+.side-fam{font-size:16px;color:var(--gilt);letter-spacing:.22em;margin:24px 8px 6px}
+.side-fam::before{background:var(--gilt)}
+.side-book-btn{font-size:18px;font-weight:600;color:var(--side-ink);min-height:48px;padding:9px 10px;letter-spacing:.03em}
+.side-book-btn:hover{background:rgba(236,228,208,.09)}
+.side-book-btn.on{color:var(--gilt)}
+.side-book-btn .chev{color:var(--side-muted);font-size:18px}
+.side-chs{border-left:1px solid var(--side-line)}
+.side-chs a{font-size:16.5px;color:var(--side-ink);min-height:44px;padding:7px 10px;line-height:1.5}
+.side-chs a .n{font-size:13px;color:var(--side-muted)}
+.side-chs a:hover{background:rgba(236,228,208,.09)}
+.side-chs a.on{background:rgba(193,154,75,.20);color:#fff}
+.side-chs a.on::before{background:var(--gilt)}
+.side-head{color:var(--side-ink);border-bottom-color:var(--side-line)}
+.side-head button,.side-foot button{background:rgba(236,228,208,.08);border-color:rgba(236,228,208,.28);color:var(--side-ink)}
+.side-foot{border-top-color:var(--side-line)}
+.side-foot a{color:var(--side-ink)}
+.side-nav .loading{color:var(--side-muted)}
+/* 电脑大气：正文居中宽幅 */
+@media (min-width:1024px){
+  .page{max-width:920px;margin:0 auto;padding:48px 56px 84px}
+  .home-title{font-size:52px}
+  .book-list{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+  .verses,.chapter-nav,.back-home{max-width:40em;margin-left:auto;margin-right:auto}
+  .read-kicker,.read-title,.read-sub{text-align:center}
+  .read-sub{margin-left:auto;margin-right:auto}
+  .mode-bar{justify-content:center}
+  .mode-bar .notes-btn{margin-left:8px}
+  .notes{max-width:40em;margin-left:auto;margin-right:auto}
+  body.side-collapsed .sidebar{display:none}
+  .side-toggle{display:inline-flex;align-items:center;gap:6px}
+}
+.side-toggle{display:none}
+@media (min-width:1024px){.side-toggle{display:inline-flex}}
+@media (max-width:1023px){
+  .side-book-btn{font-size:18px;min-height:54px}
+  .side-chs a{font-size:17px;min-height:50px}
+  .side-fam{font-size:16.5px}
+}

@@ -63,6 +63,13 @@ document.getElementById('drawerBtn').addEventListener('click',openDrawer);
 document.getElementById('tabDir').addEventListener('click',openDrawer);
 document.getElementById('drawerClose').addEventListener('click',closeDrawer);
 document.getElementById('scrim').addEventListener('click',closeDrawer);
+/* desktop sidebar collapse, remembered */
+if(localStorage.getItem('bajia-side')==='0')document.body.classList.add('side-collapsed');
+var sideToggle=document.getElementById('sideToggle');
+if(sideToggle)sideToggle.addEventListener('click',function(){
+  var c=document.body.classList.toggle('side-collapsed');
+  try{localStorage.setItem('bajia-side',c?'0':'1');}catch(e){}
+});
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -88,7 +95,7 @@ function lastRead(){
 var CACHE={}, loadSeq=0;
 function fetchLang(lang){
   if(CACHE[lang])return Promise.resolve(CACHE[lang]);
-  var v='?v=20261228h',lg='.'+lang+'.json'+v;
+  var v='?v=20261228i',lg='.'+lang+'.json'+v;
   return Promise.all([
     fetch('data'+lg).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}),
     fetch('classics'+lg).then(function(r){return r.json();}).catch(function(){return{books:[]};}),
