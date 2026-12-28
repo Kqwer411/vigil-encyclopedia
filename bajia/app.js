@@ -86,7 +86,7 @@ function lastRead(){
 }
 
 function loadData(){
-  var v='?v=20261228e',lg='.'+prefs.lang+'.json'+v;
+  var v='?v=20261228f',lg='.'+prefs.lang+'.json'+v;
   return Promise.all([
     fetch('data'+lg).then(function(r){return r.json();}),
     fetch('classics'+lg).then(function(r){return r.json();}).catch(function(){return{books:[]};}),
@@ -280,10 +280,10 @@ function readPage(id,chNum,q){
     '<button type="button" class="mode-btn notes-btn'+(showNotes?' on':'')+'" id="notesBtn">'+t().notes+'</button></div>'+
     '<hr class="ink-rule">'+
     '<div class="verses mode-'+mode+'">'+ch.verses.map(function(vr){
-      var t=vr.img?'<p class="verse orig"><img class="plate" src="'+esc(vr.img)+'" alt="" loading="lazy"></p>':'<p class="verse orig" id="v'+vr.n+'"><span class="vnum" title="'+t().copyRef+'" data-ref="'+
+      var vh=vr.img?'<p class="verse orig"><img class="plate" src="'+esc(vr.img)+'" alt="" loading="lazy"></p>':'<p class="verse orig" id="v'+vr.n+'"><span class="vnum" title="'+t().copyRef+'" data-ref="'+
         esc(refZh(b,ch.n,vr.n))+'">'+vr.n+'</span>'+esc(vr.text)+'</p>';
-      if(vr.trans)t+='<p class="verse trans">'+esc(vr.trans)+'</p>';
-      return t;
+      if(vr.trans)vh+='<p class="verse trans">'+esc(vr.trans)+'</p>';
+      return vh;
     }).join('')+'</div>'+
     ((ch.notes&&ch.notes.length)?
       '<div class="notes'+(showNotes?'':' hidden')+'" id="notesBox"><h2>'+t().notes+'</h2><dl>'+
