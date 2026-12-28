@@ -51,7 +51,7 @@ function lastRead(){
     var b=bookById(s.b),c=b&&chapterOf(b,s.c);return c?{book:b,ch:c}:null;}catch(e){return null;}
 }
 
-fetch('data.json').then(function(r){return r.json();}).then(function(d){
+fetch('data.json?v=20261228c').then(function(r){return r.json();}).then(function(d){
   DATA=d;
   DATA.families.forEach(function(f){
     f.books.forEach(function(id){var b=bookById(id);if(!b)return;
@@ -153,8 +153,6 @@ function bindSearch(){
   f.addEventListener('submit',function(e){e.preventDefault();
     goSearch(document.getElementById('searchInput').value);});
 }
-document.getElementById('topSearchForm').addEventListener('submit',function(e){
-  e.preventDefault();goSearch(document.getElementById('topSearchInput').value);});
 function parseRef(s){
   s=s.trim().replace(/[《》]/g,'');
   var m=s.match(/^(.+?)\s*(\d+)\s*(?:[:：.]\s*(\d+))?$/);
@@ -179,35 +177,18 @@ function parseRef(s){
 
 function home(){
   current=null;sidebarBook=null;setTitle(DATA.meta.title);setRoute('home');syncSidebar();
-  var all=[];seq.forEach(function(s){s.ch.verses.forEach(function(v){
-    all.push({book:s.book,ch:s.ch,v:v});});});
-  var now=new Date(), day=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
-  var pick=all[(now.getFullYear()*372+day)%all.length];
   var last=lastRead();
-  var first=seq[0];
-  var nCh=seq.length, nV=all.length;
   var html='<div class="page home-page"><div class="home-hero">'+
     '<h1 class="home-title">'+esc(DATA.meta.title)+
     '<span class="seal seal-lg" aria-hidden="true">'+esc(DATA.meta.seal)+'</span></h1>'+
-    '<div class="home-intro">'+DATA.meta.intro.map(function(p){
-      return '<p>'+esc(p)+'</p>';}).join('')+'</div>'+
-    '<div class="home-actions">'+
-    '<a class="start-btn" href="'+readUrl(first.book,first.ch.n)+'">开始阅读</a>'+
-    (last?'<a class="continue-btn" href="'+readUrl(last.book,last.ch.n)+'">'+
-      '继续阅读 '+esc(last.book.title)+' 第'+cnNum(last.ch.n)+'篇 '+esc(last.ch.title)+'</a>':'')+
-    '</div></div>'+
-    '<hr class="ink-rule">'+
-    '<div class="today"><div class="t-label">今日一节</div>'+
-    '<div class="t-text">'+esc(pick.v.text)+'</div>'+
-    '<div class="t-ref"><a href="'+readUrl(pick.book,pick.ch.n,pick.v.n)+'">'+
-    esc(refZh(pick.book,pick.ch.n,pick.v.n))+' '+esc(pick.ch.title)+'</a></div></div>'+
-    '<hr class="ink-rule"><div class="home-books">';
+    (last?'<div class="home-actions"><a class="continue-btn" href="'+readUrl(last.book,last.ch.n)+'">'+
+      '继续阅读 《'+esc(last.book.title)+'》'+esc(last.ch.title)+'</a></div>':'')+
+    '</div><div class="home-books">';
   DATA.families.forEach(function(f){
     html+='<section class="home-fam"><h2>'+esc(f.name)+'</h2><div class="book-list">';
     f.books.forEach(function(id){
       var b=bookById(id);if(!b)return;
       html+='<a href="#/book/'+b.id+'"><span class="bt">'+esc(b.title)+'</span>'+
-        '<span class="bm">'+b.chapters.length+' 篇</span>'+
         '<span class="chev">›</span></a>';
     });
     html+='</div></section>';
@@ -219,14 +200,11 @@ function home(){
 function bookPage(id){
   var b=bookById(id);if(!b)return home();
   current=null;sidebarBook=b.id;setTitle(b.title);setRoute('book');syncSidebar();
-  var fam=famById(b.family);
   var html='<div class="page">'+
     '<h1>'+esc(b.title)+'</h1>'+
-    '<p class="book-author">'+esc(fam?fam.name:'')+(b.author?' '+esc(b.author):'')+'</p>'+
     '<div class="ch-list">'+b.chapters.map(function(c){
-      return '<a href="'+readUrl(b,c.n)+'"><span class="n">第'+cnNum(c.n)+'篇</span>'+
-        '<span class="t">'+esc(c.title)+'</span>'+
-        '<span class="c">'+c.verses.length+' 节</span></a>';
+      return '<a href="'+readUrl(b,c.n)+'"><span class="n">'+c.n+'</span>'+
+        '<span class="t">'+esc(c.title)+'</span></a>';
     }).join('')+'</div></div>';
   app.innerHTML=html;
 }
@@ -236,30 +214,51 @@ function readPage(id,chNum,q){
   var ch=chapterOf(b,chNum);if(!ch)return bookPage(id);
   current={book:b,ch:ch};
   localStorage.setItem('bajia-last',JSON.stringify({b:b.id,c:ch.n}));
-  setTitle(b.title+' 第'+cnNum(ch.n)+'篇');setRoute('read');syncSidebar();
-  var fam=famById(b.family);
+  setTitle(b.title+' '+ch.title);setRoute('read');syncSidebar();
   var idx=seq.findIndex(function(s){return s.book===b&&s.ch===ch;});
   var prev=seq[idx-1],next=seq[idx+1];
+  var mode=localStorage.getItem('bajia-mode')||'orig';
+  var showNotes=localStorage.getItem('bajia-notes')!=='0';
   var html='<div class="page read-page">'+
-    '<div class="read-kicker"><a href="#/book/'+b.id+'">'+esc(b.title)+'</a> 第'+cnNum(ch.n)+'篇</div>'+
+    '<div class="read-kicker"><a href="#/book/'+b.id+'">\u300a'+esc(b.title)+'\u300b</a></div>'+
     '<h1 class="read-title">'+esc(ch.title)+'</h1>'+
+    '<div class="mode-bar" role="tablist">'+
+    [['orig','\u539f\u6587'],['trans','\u8bd1\u6587'],['both','\u5bf9\u7167']].map(function(m){
+      return '<button type="button" class="mode-btn'+(mode===m[0]?' on':'')+'" data-mode="'+m[0]+'">'+m[1]+'</button>';
+    }).join('')+
+    '<button type="button" class="mode-btn notes-btn'+(showNotes?' on':'')+'" id="notesBtn">\u6ce8\u91ca</button></div>'+
     '<hr class="ink-rule">'+
-    '<div class="verses">'+ch.verses.map(function(vr){
-      return '<p class="verse" id="v'+vr.n+'"><span class="vnum" title="复制引用" data-ref="'+
+    '<div class="verses mode-'+mode+'">'+ch.verses.map(function(vr){
+      var t='<p class="verse orig" id="v'+vr.n+'"><span class="vnum" title="\u590d\u5236\u5f15\u7528" data-ref="'+
         esc(refZh(b,ch.n,vr.n))+'">'+vr.n+'</span>'+esc(vr.text)+'</p>';
+      if(vr.trans)t+='<p class="verse trans">'+esc(vr.trans)+'</p>';
+      return t;
     }).join('')+'</div>'+
+    ((ch.notes&&ch.notes.length)?
+      '<div class="notes'+(showNotes?'':' hidden')+'" id="notesBox"><h2>\u6ce8\u91ca</h2><dl>'+
+      ch.notes.map(function(nt){return '<div><dt>'+esc(nt.term)+'</dt><dd>'+esc(nt.note)+'</dd></div>';}).join('')+
+      '</dl></div>':'')+
     '<nav class="chapter-nav">'+
-    (prev?'<a href="'+readUrl(prev.book,prev.ch.n)+'"><span class="dir">上一篇</span>'+
+    (prev?'<a href="'+readUrl(prev.book,prev.ch.n)+'"><span class="dir">\u4e0a\u4e00\u7bc7</span>'+
       '<span class="t">'+esc(prev.book.title)+' '+esc(prev.ch.title)+'</span></a>':'<span></span>')+
-    (next?'<a class="next" href="'+readUrl(next.book,next.ch.n)+'"><span class="dir">下一篇</span>'+
+    (next?'<a class="next" href="'+readUrl(next.book,next.ch.n)+'"><span class="dir">\u4e0b\u4e00\u7bc7</span>'+
       '<span class="t">'+esc(next.book.title)+' '+esc(next.ch.title)+'</span></a>':'<span></span>')+
     '</nav></div>';
   app.innerHTML=html;
+  app.querySelectorAll('.mode-btn[data-mode]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      localStorage.setItem('bajia-mode',btn.dataset.mode);readPage(id,chNum,q);});});
+  var nb=document.getElementById('notesBtn');
+  if(nb)nb.addEventListener('click',function(){
+    var box=document.getElementById('notesBox');
+    var on=box.classList.toggle('hidden');
+    nb.classList.toggle('on',!on);
+    localStorage.setItem('bajia-notes',on?'0':'1');});
   app.querySelectorAll('.vnum').forEach(function(el){
     el.addEventListener('click',function(){
       var ref=el.dataset.ref;
-      if(navigator.clipboard)navigator.clipboard.writeText('《'+ref.replace(' ','》'));
-      toast('已复制 '+ref);});});
+      if(navigator.clipboard)navigator.clipboard.writeText('\u300a'+ref.replace(' ','\u300b'));
+      toast('\u5df2\u590d\u5236 '+ref);});});
   if(q.verse){
     var target=document.getElementById('v'+q.verse);
     if(target){target.scrollIntoView({block:'center'});target.classList.add('flash');}
@@ -286,7 +285,6 @@ function searchPage(q){
       });
     });
     var total=bookHits.length+chHits.length+verseHits.length;
-    html+='<p class="result-count">共 '+total+' 处</p>';
     html+=bookHits.map(function(b){
       var fam=famById(b.family);
       return '<div class="hit">'+

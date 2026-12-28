@@ -283,3 +283,18 @@ body.night mark{background:#8a6d1f;color:#fff7ea}
 }
 
 .book-author{color:var(--muted);font-size:15px;margin:6px 0 22px}
+
+.mode-bar{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.mode-btn{padding:6px 16px;border:1px solid var(--line,#d8cfba);background:transparent;color:inherit;border-radius:999px;font-size:14.5px;cursor:pointer;font-family:inherit}
+.mode-btn.on{background:var(--ink,#2b2620);color:var(--bg,#f7f2e7);border-color:var(--ink,#2b2620)}
+.mode-bar .notes-btn{margin-left:auto}
+.verses.mode-orig .verse.trans{display:none}
+.verses.mode-trans .verse.orig{display:none}
+.verse.trans{color:var(--muted,#6b6252);font-size:.94em;margin-top:-.4em}
+.verses.mode-both .verse.trans{padding-left:1.6em}
+.notes{margin-top:36px;border-top:1px solid var(--line,#d8cfba);padding-top:8px}
+.notes.hidden{display:none}
+.notes h2{font-size:17px;letter-spacing:.2em}
+.notes dl div{display:flex;gap:14px;margin:10px 0;line-height:1.8}
+.notes dt{flex:0 0 auto;font-weight:600}
+.notes dd{margin:0;color:var(--muted,#6b6252)}
