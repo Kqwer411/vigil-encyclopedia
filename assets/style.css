@@ -178,3 +178,4 @@ html[data-theme=dark] .navbox th{background:#2a2a44}
 .footlinks a{margin-right:12px}
 .footbadges{display:flex;gap:10px;justify-content:flex-end}
 .badge{border:1px solid var(--line);background:var(--soft);padding:6px 12px;font-size:12px;text-align:center;line-height:1.5}
+.toc-btn{background:none;border:1px solid var(--line);border-radius:4px;padding:5px 7px;margin-right:10px;cursor:pointer;color:inherit;vertical-align:middle;line-height:0}

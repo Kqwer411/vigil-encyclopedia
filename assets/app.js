@@ -270,10 +270,15 @@ function tocCollapse(){
  det.appendChild(sum);
  while(toc.firstChild)det.appendChild(toc.firstChild);
  toc.appendChild(det);
- function sync(){det.open=window.innerWidth>1024}
- sync();
- var last=window.innerWidth>1024;
- window.addEventListener("resize",function(){var now=window.innerWidth>1024;if(now!==last){last=now;sync()}});
+ det.open=false;
+ var h1=document.querySelector("main h1");
+ if(h1&&!document.querySelector(".toc-btn")){
+  var btn=document.createElement("button");btn.className="toc-btn";btn.type="button";
+  btn.setAttribute("aria-label",label);btn.title=label;
+  btn.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>';
+  btn.onclick=function(){det.open=!det.open;if(det.open)toc.scrollIntoView({behavior:"smooth",block:"start"})};
+  h1.prepend(btn);
+ }
 }
 function infoboxPlace(){
  var body=document.querySelector(".article-body");if(!body)return;
