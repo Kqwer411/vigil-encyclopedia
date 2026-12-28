@@ -382,3 +382,22 @@ body{font-size:17px;line-height:1.7;letter-spacing:.01em}
   .side-fam{font-size:17.5px}
   body{font-size:17px}
 }
+
+/* ===== 玄典字体 2026-12-28 ctext思路：标题宋体，正文楷体，对照译文黑体 ===== */
+html[lang="zh-Hant"]{--kai:"LXGW WenKai TC","DFKai-SB","BiauKai","Kaiti TC","STKaiti",serif}
+html[lang="zh-Hans"]{--kai:"LXGW WenKai","KaiTi","STKaiti","FangSong",serif}
+/* 标题宋体 */
+h1,h2,.home-title,.read-title,.book-head h1,.book-list .bt,.ch-list .t,
+.chapter-nav a .t,.side-head,.mobile-title,.seal{font-family:var(--serif)}
+.topbar .brand{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:.06em}
+/* 正文原文楷体，略放大补偿楷体视觉偏小 */
+.verse.orig,.today .t-text,.hit .hit-text{font-family:var(--kai)}
+.verse.orig{font-size:calc(var(--fs)*1.09);line-height:2.12;letter-spacing:.045em}
+.today .t-text{font-size:22px;line-height:2.05;letter-spacing:.04em}
+.hit .hit-text{font-size:19px;line-height:1.95;letter-spacing:.03em}
+/* 对照译文与注释黑体，与楷体原文拉开 */
+.verse.trans{font-family:var(--sans);font-size:calc(var(--fs)*.92);line-height:1.95;letter-spacing:.015em}
+.notes dt{font-family:var(--kai);font-size:18px}
+.notes dd{font-family:var(--sans)}
+/* 目录保持黑体大字清晰 */
+.side-fam,.side-book-btn,.side-chs a,.side-home{font-family:var(--sans)}
