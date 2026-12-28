@@ -384,8 +384,8 @@ body{font-size:17px;line-height:1.7;letter-spacing:.01em}
 }
 
 /* ===== 玄典字体 2026-12-28 ctext思路：标题宋体，正文楷体，对照译文黑体 ===== */
-html[lang="zh-Hant"]{--kai:"LXGW WenKai TC","DFKai-SB","BiauKai","Kaiti TC","STKaiti",serif}
-html[lang="zh-Hans"]{--kai:"LXGW WenKai","KaiTi","STKaiti","FangSong",serif}
+html[lang="zh-Hant"]{--kai:"DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti","楷体","Kaiti TC","Kaiti SC",serif}
+html[lang="zh-Hans"]{--kai:"DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti","楷体","Kaiti TC","Kaiti SC",serif}
 /* 标题宋体 */
 h1,h2,.home-title,.read-title,.book-head h1,.book-list .bt,.ch-list .t,
 .chapter-nav a .t,.side-head,.mobile-title,.seal{font-family:var(--serif)}
