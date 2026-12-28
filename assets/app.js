@@ -158,6 +158,7 @@ function articleTools(){
  var u=session();
  var main=document.querySelector("main");if(!main)return;
  var path=decodeURIComponent(location.pathname);
+ if(!/\/wiki\//.test(path))return;
  if(/Special_|Category_/.test(path))return;
  var h1=main.querySelector("h1");if(!h1)return;
  var tabs=document.createElement("div");tabs.className="page-tabs";
