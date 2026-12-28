@@ -4,7 +4,7 @@ var app=document.getElementById('app');
 var DATA=null, seq=[], current=null;
 var prefs={v:localStorage.getItem('canon-v')||'zh', fs:+(localStorage.getItem('canon-fs')||19),
   night:localStorage.getItem('canon-night')==='1'};
-var LANGS=[['zh','中文'],['en','English'],['anc','古语'],['par','对照'],['note','评注']];
+var LANGS=[['zh','中文'],['en','English'],['anc','斋语'],['par','对照'],['note','评注']];
 
 function applyPrefs(){
   document.body.classList.toggle('night',prefs.night);
@@ -57,7 +57,7 @@ function lastRead(){
     var b=bookById(s.b),c=b&&chapterOf(b,s.c);return c?{book:b,ch:c}:null;}catch(e){return null;}
 }
 
-fetch('data.json').then(function(r){return r.json();}).then(function(d){
+fetch('data.json?v=20261228qx').then(function(r){return r.json();}).then(function(d){
   DATA=d;
   DATA.books.forEach(function(b){b.chapters.forEach(function(c){seq.push({book:b,ch:c});});});
   buildSidebar();applyPrefs();route();
@@ -181,9 +181,9 @@ function home(){
   var html='<div class="page home-page">'+
     '<h1 class="home-title">清心本经</h1>'+
     '<div class="home-intro">'+
-    '<p>《清心本经》是清国的传世经典，分古约、新编两大部，共三十一卷，另有别卷四种。</p>'+
-    '<p>古约收创世、守种、律例、诗颂，成书早，语言晦涩。新编收先知、末卷和别卷，写的是人类文明兴起之后的事，话说得清楚。</p>'+
-    '<p>本站收中文、英文、古语三版经文，可以切换，也可以三版对照读。搜索框里输入关键词，或者输入「雾卷 1:3」这样的引用，都能直接找到。</p>'+
+    '<p>《清心本经》是听者会传下来的经典，分古约、新编两大部，共二十四卷。</p>'+
+    '<p>古约从雾与花写起，写第一听者、空心者闻息、神迹与斋戒。新编写门徒、书信、先知与末卷。守仓迁藏一类记事收在别卷。</p>'+
+    '<p>本站收中文、英文、斋语三版经文，可以切换，也可以三版对照读。搜索框里输入关键词，或者输入「雾卷 1:3」这样的引用，都能直接找到。</p>'+
     '</div>'+
     '<div class="home-actions">'+
     '<a class="start-btn" href="'+readUrl(first.book,first.ch.n,prefs.v)+'">开始阅读</a>'+
@@ -245,13 +245,13 @@ function readPage(id,chNum,q){
       '<p class="c-anc">'+esc(ch.commentary.anc)+'</p></div>';
   }else if(v==='par'){
     html+='<div class="parallel"><div class="p-row p-head"><div class="cell">中文</div>'+
-      '<div class="cell">English</div><div class="cell">古语</div></div>'+
+      '<div class="cell">English</div><div class="cell">斋语</div></div>'+
       ch.verses.map(function(vr){
         return '<div class="p-row" id="v'+vr.n+'">'+
           '<div class="cell cell-zh"><span class="lang">中文</span><span class="vnum" data-ref="'+
             esc(refZh(b,ch.n,vr.n))+'">'+vr.n+'</span>'+esc(vr.zh)+'</div>'+
           '<div class="cell cell-en"><span class="lang">English</span>'+esc(vr.en)+'</div>'+
-          '<div class="cell cell-anc"><span class="lang">古语</span>'+esc(vr.anc)+'</div></div>';
+          '<div class="cell cell-anc"><span class="lang">斋语</span>'+esc(vr.anc)+'</div></div>';
       }).join('')+'</div>';
   }else{
     html+='<div class="verses lang-'+v+'">'+ch.verses.map(function(vr){
@@ -292,7 +292,7 @@ function searchPage(q){
       if(s.ch.commentary&&s.ch.commentary.zh.toLowerCase().indexOf(q.toLowerCase())>=0)
         hits.push({book:s.book,ch:s.ch,vr:{n:0,zh:s.ch.commentary.zh},lang:'note'});
     });
-    var langName={zh:'中文',en:'English',anc:'古语',note:'评注'};
+    var langName={zh:'中文',en:'English',anc:'斋语',note:'评注'};
     html+='<p class="result-count">共 '+hits.length+' 处</p>'+
       hits.map(function(h){
         return '<div class="hit lang-'+h.lang+'"><a class="ref" href="'+readUrl(h.book,h.ch.n,h.lang,h.vr.n)+'">'+
@@ -307,16 +307,16 @@ function searchPage(q){
 function aboutPage(){
   current=null;setTitle('关于');setRoute('about');syncSidebar();
   app.innerHTML='<div class="page"><h1>关于</h1><div class="plain">'+
-  '<p>《清心本经》分古约、新编两大部，共三十一卷，另有别卷四种。本站收录中文、英文、古语三版经文，逐章更新。</p>'+
-  '<p>中文版据英译本译出。英文版为 The Pureheart Canon。古语版为丘语转写，词义见<a href="#/lexicon">词表</a>。</p>'+
+  '<p>《清心本经》分古约、新编两大部，共二十四卷六十三章。本站收录中文、英文、斋语三版经文。</p>'+
+  '<p>中文版据英译本直译，保留转译的痕迹。英文版为 The Pureheart Canon。斋语版为原文转写，词义见<a href="#/lexicon">词表</a>。</p>'+
   '<p>引用格式：雾卷 1:3。搜索框里输入引用可以直接跳转，卷名中英文都可以。</p>'+
   '<p>条目介绍见<a href="../wiki/清心本经/">守灵夜百科</a>。</p></div></div>';
 }
 function lexiconPage(){
-  current=null;setTitle('丘语词表');setRoute('lexicon');syncSidebar();
+  current=null;setTitle('斋语词表');setRoute('lexicon');syncSidebar();
   var items=Object.keys(DATA.lexicon).sort().map(function(k){
     return '<div><b>'+esc(k)+'</b>　'+esc(DATA.lexicon[k])+'</div>';}).join('');
-  app.innerHTML='<div class="page"><h1>丘语词表</h1><div class="lex-grid">'+items+'</div></div>';
+  app.innerHTML='<div class="page"><h1>斋语词表</h1><div class="lex-grid">'+items+'</div></div>';
 }
 applyPrefs();
 })();
