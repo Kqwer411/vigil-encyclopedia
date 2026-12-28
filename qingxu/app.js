@@ -44,7 +44,7 @@ function home(){
    h+='<a href="#/read/'+i+'"><span>'+c.title+'</span><span class="chev">›</span></a>'});
   h+='</div>';
  });
- h+='<p style="margin-top:28px"><a href="../">守灵夜百科</a></p></div>';
+ h+='<p style="margin-top:28px"><a href="#/about">关于</a>　<a href="../">守灵夜百科</a></p></div>';
  $('app').innerHTML=h;window.scrollTo(0,0);
 }
 function read(i){
@@ -61,12 +61,34 @@ function read(i){
   c.notes.forEach(function(n){h+='<dt>'+esc(n[0])+'</dt><dd>'+esc(n[1])+'</dd>'});
   h+='</dl>';
  }
+ if(c.pizhu){
+  h+='<h2 class="notes-h">历代批注</h2><div class="pizhu">'
+  +'<div class="pz-item"><div class="pz-who">林夏友批</div><p>'+esc(c.pizhu.lin)+'</p></div>'
+  +'<div class="pz-item"><div class="pz-who">楚以诺批</div><p>'+esc(c.pizhu.chu)+'</p></div>';
+  (c.pizhu.others||[]).forEach(function(o){
+   h+='<div class="pz-item pz-other"><div class="pz-who">'+esc(o[0])+'</div><p>'+esc(o[1])+'</p><div class="pz-src">'+esc(o[2])+'</div></div>'});
+  h+='</div>';
+ }
  h+='<div class="prev-next">'
  +(i>0?'<a class="continue-btn" href="#/read/'+(i-1)+'">上一篇 '+D.chapters[i-1].title+'</a>':'<span></span>')
  +(i<D.chapters.length-1?'<a class="continue-btn" href="#/read/'+(i+1)+'">下一篇 '+D.chapters[i+1].title+'</a>':'')
  +'</div></div>';
  $('app').innerHTML=h;window.scrollTo(0,0);
 }
+function about(){
+ sideNav(-1);
+ var h='<div class="page about-page"><h1 class="home-title">关于</h1>'
+ +'<p>本站原文以楚以诺编组校定的《清墟经校订本》为底本。林夏友早年所作批注随文附录，楚以诺批语列于其后，间引诸家说法，各注出处。</p>'
+ +'<h2>版本流变</h2>'
+ +'<p>《清墟经》传本不一。心、神、清墟三篇为原典，旧抄本多作三卷，篇次互有先后；帝王问、百家问为后人所加，杂说五篇附于卷末，诸本去取不同。坊间刻本以清墟墓一篇残损最甚，无字墓志一节或删或补，几不可读。</p>'
+ +'<p>抄写讹误历代相沿。云心流「不可知者，终不可知」一句，俗本多作「不可知者，终可知之」，一字之差，篇旨全反；世梦书篇名或作「世梦录」，霜酒去或题「霜酒行」，皆后人妄改。神篇诸名，龙君、命帝等字，旧本异写尤多。</p>'
+ +'<h2>底本与校本</h2>'
+ +'<p>今以江川大学图书馆藏明抄本为底本，此本篇次完整，字句与林夏友批注所引相合，最为可信。参校本三种：澜洲旧刻本、圣科院藏清抄本、坊间石印本。底本有缺字处，据校本补入，不另出校记；异文关乎篇旨者，楚以诺批语中随文说明。</p>'
+ +'<p>译文与词语注释为编组新作。批注中林夏友批取其手批本，楚以诺批为校订时所加，疏补破注之处，读者自可对照原文判断。</p>'
+ +'<p style="margin-top:28px"><a href="#/">首页</a>　<a href="../">守灵夜百科</a></p></div>';
+ $('app').innerHTML=h;window.scrollTo(0,0);
+}
+
 function search(q){
  sideNav(-1);
  var h='<div class="page"><h1 class="home-title">搜索</h1>'
@@ -89,6 +111,7 @@ function route(){
  var hash=location.hash||'#/';
  var m=hash.match(/^#\/read\/(\d+)/);
  if(m){read(+m[1]);return}
+ if(hash.indexOf('#/about')===0){about();return}
  if(hash.indexOf('#/search')===0){
   var q='';var mm=hash.match(/[?&]q=([^&]*)/);if(mm)q=decodeURIComponent(mm[1]);
   search(q);return;
@@ -96,5 +119,5 @@ function route(){
  home();
 }
 window.addEventListener('hashchange',route);
-fetch('data.json?v=20261228qx3').then(function(r){return r.json()}).then(function(d){D=d;route()})
+fetch('data.json?v=20261228qx5').then(function(r){return r.json()}).then(function(d){D=d;route()})
  .catch(function(){$('app').innerHTML='<div class="loading">载入失败，请刷新。</div>'});

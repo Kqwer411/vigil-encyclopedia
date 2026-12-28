@@ -306,3 +306,11 @@ body{background-image:radial-gradient(ellipse 60% 40% at 80% -5%,rgba(138,127,16
 body.night .today{background:rgba(227,231,239,.04)}
 .tabbar{background:#262c3a;border-top:2px solid var(--mist)}
 .tabbar a,.tabbar button{color:#e3e7ef}
+.pizhu{margin-top:6px}
+.pz-item{border-left:3px solid var(--mist,#8a7fa6);padding:2px 0 2px 16px;margin:0 0 22px}
+.pz-who{font-family:'Noto Sans SC',sans-serif;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:6px}
+.pz-item p{font-family:var(--serif);font-size:16.5px;line-height:1.95;margin:0;text-indent:0}
+.pz-other{border-left-color:var(--line)}
+.pz-src{font-size:13px;color:var(--muted);margin-top:4px}
+.about-page p{font-family:var(--serif);font-size:17px;line-height:1.95;text-indent:2em}
+.about-page h2{margin-top:34px;font-size:19px}
