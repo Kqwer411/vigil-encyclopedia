@@ -85,26 +85,41 @@ function lastRead(){
     var b=bookById(s.b),c=b&&chapterOf(b,s.c);return c?{book:b,ch:c}:null;}catch(e){return null;}
 }
 
-function loadData(){
-  var v='?v=20261228f',lg='.'+prefs.lang+'.json'+v;
+var CACHE={}, loadSeq=0;
+function fetchLang(lang){
+  if(CACHE[lang])return Promise.resolve(CACHE[lang]);
+  var v='?v=20261228g',lg='.'+lang+'.json'+v;
   return Promise.all([
-    fetch('data'+lg).then(function(r){return r.json();}),
+    fetch('data'+lg).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}),
     fetch('classics'+lg).then(function(r){return r.json();}).catch(function(){return{books:[]};}),
     fetch('data2'+lg).then(function(r){return r.json();}).catch(function(){return{books:[]};})
   ]).then(function(ds){
-    DATA=ds[0];DATA.books=DATA.books.concat(ds[1].books||[],ds[2].books||[]);
-    seq=[];
+    var d=ds[0];d.books=d.books.concat(ds[1].books||[],ds[2].books||[]);
+    CACHE[lang]=d;return d;
+  });
+}
+function loadData(){
+  var my=++loadSeq, lang=prefs.lang;
+  if(!CACHE[lang])app.innerHTML='<p class="loading">'+t().chrome['載入中…']+'</p>';
+  return fetchLang(lang).then(function(d){
+    if(my!==loadSeq)return;
+    DATA=d;seq=[];
     DATA.families.forEach(function(f){
       f.books.forEach(function(id){var b=bookById(id);if(!b)return;
         b.chapters.forEach(function(c){seq.push({book:b,ch:c});});});
     });
     buildSidebar();applyChrome();applyPrefs();route();
+    var other=lang==='t'?'s':'t';
+    if(!CACHE[other])setTimeout(function(){fetchLang(other).catch(function(){});},600);
   }).catch(function(e){if(window.console)console.error(e);
+    if(my!==loadSeq)return;
     app.innerHTML='<p class="loading">'+t().loadFail+'</p>';});
 }
 function setLang(){
   prefs.lang=prefs.lang==='t'?'s':'t';
-  localStorage.setItem('bajia-lang',prefs.lang);
+  try{localStorage.setItem('bajia-lang',prefs.lang);}catch(e){}
+  applyChrome();applyPrefs();
+  toast(prefs.lang==='t'?'繁體':'简体');
   loadData();
 }
 document.getElementById('langBtn').addEventListener('click',setLang);

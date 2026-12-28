@@ -245,7 +245,10 @@ body.night mark{background:#8a6d1f;color:#fff7ea}
 @media (max-width:767px){
   :root{--topbar-h:54px}
   .topbar{gap:8px;padding:0 12px}
-  .brand,.top-search,.top-tools,.only-drawer,.top-home{display:none}
+  .brand,.top-search,.only-drawer,.top-home{display:none}
+  .top-tools{display:flex;margin-left:0;gap:0}
+  .top-tools #fsDown,.top-tools #fsUp,.top-tools #nightBtn,.top-tools .top-link{display:none}
+  .top-tools #langBtn{min-height:44px;min-width:56px;font-size:15px}
   .mobile-title{display:flex;align-items:center;gap:9px;flex:1;min-width:0;
     font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.04em;
     color:var(--ink);white-space:nowrap;overflow:hidden}
