@@ -281,3 +281,5 @@ body.night mark{background:#8a6d1f;color:#fff7ea}
 @media (min-width:1024px){
   .home-page{padding-top:44px}
 }
+
+.book-author{color:var(--muted);font-size:15px;margin:6px 0 22px}

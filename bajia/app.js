@@ -123,7 +123,6 @@ function route(){
 }
 function setTitle(t){
   document.getElementById('mobileTitle').innerHTML=
-    '<span class="seal seal-sm" aria-hidden="true">'+esc(DATA.meta.seal)+'</span>'+
     '<span class="mt-text">'+esc(t)+'</span>';
   document.title=t===DATA.meta.title?DATA.meta.title:t+' | '+DATA.meta.title;
 }
@@ -140,7 +139,7 @@ function setRoute(name){
 
 function searchForm(val){
   return '<form class="searchbox" id="searchForm"><input id="searchInput" type="search" '+
-    'placeholder="搜索原文，如 量气，或 衡气篇 1:3" value="'+esc(val||'')+'" aria-label="搜索原文">'+
+    'placeholder="搜索原文" value="'+esc(val||'')+'" aria-label="搜索原文">'+
     '<button type="submit">搜索</button></form>';
 }
 function goSearch(v){
@@ -192,8 +191,6 @@ function home(){
     '<span class="seal seal-lg" aria-hidden="true">'+esc(DATA.meta.seal)+'</span></h1>'+
     '<div class="home-intro">'+DATA.meta.intro.map(function(p){
       return '<p>'+esc(p)+'</p>';}).join('')+'</div>'+
-    '<p class="home-stats">现收 '+DATA.families.length+' 家 '+DATA.books.length+
-    ' 部 '+nCh+' 篇 '+nV+' 节</p>'+
     '<div class="home-actions">'+
     '<a class="start-btn" href="'+readUrl(first.book,first.ch.n)+'">开始阅读</a>'+
     (last?'<a class="continue-btn" href="'+readUrl(last.book,last.ch.n)+'">'+
@@ -210,12 +207,12 @@ function home(){
     f.books.forEach(function(id){
       var b=bookById(id);if(!b)return;
       html+='<a href="#/book/'+b.id+'"><span class="bt">'+esc(b.title)+'</span>'+
-        '<span class="bm">'+esc(b.author)+' '+esc(b.role)+'</span>'+
+        '<span class="bm">'+b.chapters.length+' 篇</span>'+
         '<span class="chev">›</span></a>';
     });
     html+='</div></section>';
   });
-  html+='</div><p class="foot-note"><a href="../wiki/八大家/">守灵夜百科 八大家条目</a></p></div>';
+  html+='</div><p class="foot-note"><a href="../wiki/八大家/">守灵夜百科</a></p></div>';
   app.innerHTML=html;
 }
 
@@ -223,26 +220,14 @@ function bookPage(id){
   var b=bookById(id);if(!b)return home();
   current=null;sidebarBook=b.id;setTitle(b.title);setRoute('book');syncSidebar();
   var fam=famById(b.family);
-  var rows=[['作者',b.author],['年代',b.era],['卷数',b.volumes],['存佚',b.survival],
-    ['所属',fam?fam.name:''],['文体',b.genre]]
-    .filter(function(r){return r[1];});
   var html='<div class="page">'+
-    '<nav class="crumb"><a href="#/">首页</a> / '+esc(fam?fam.name:'')+' / '+esc(b.title)+'</nav>'+
-    '<div class="book-head"><h1>'+esc(b.title)+'</h1>'+
-    '<span class="seal seal-lg" aria-hidden="true">'+esc((fam?fam.name:'').slice(0,2))+'</span></div>'+
-    '<div class="book-sub">'+esc(b.role)+'</div>'+
-    (b.intro?'<p class="book-intro">'+esc(b.intro)+'</p>':'')+
-    '<dl class="meta-table">'+rows.map(function(r){
-      return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>';}).join('')+'</dl>'+
-    (b.excerptNote?'<p class="excerpt-note">'+esc(b.excerptNote)+'</p>':'')+
-    '<h2>篇目</h2><div class="ch-list">'+b.chapters.map(function(c){
+    '<h1>'+esc(b.title)+'</h1>'+
+    '<p class="book-author">'+esc(fam?fam.name:'')+(b.author?' '+esc(b.author):'')+'</p>'+
+    '<div class="ch-list">'+b.chapters.map(function(c){
       return '<a href="'+readUrl(b,c.n)+'"><span class="n">第'+cnNum(c.n)+'篇</span>'+
         '<span class="t">'+esc(c.title)+'</span>'+
         '<span class="c">'+c.verses.length+' 节</span></a>';
-    }).join('')+'</div>'+
-    (b.notes&&b.notes.length?b.notes.map(function(n){
-      return '<p class="excerpt-note">'+esc(n)+'</p>';}).join(''):'')+
-    '<a class="back-home" href="#/">回首页</a></div>';
+    }).join('')+'</div></div>';
   app.innerHTML=html;
 }
 
@@ -256,11 +241,8 @@ function readPage(id,chNum,q){
   var idx=seq.findIndex(function(s){return s.book===b&&s.ch===ch;});
   var prev=seq[idx-1],next=seq[idx+1];
   var html='<div class="page read-page">'+
-    '<nav class="crumb"><a href="#/">首页</a> / '+esc(fam?fam.name:'')+
-    ' / <a href="#/book/'+b.id+'">'+esc(b.title)+'</a></nav>'+
-    '<div class="read-kicker">'+esc(b.title)+' 第'+cnNum(ch.n)+'篇</div>'+
+    '<div class="read-kicker"><a href="#/book/'+b.id+'">'+esc(b.title)+'</a> 第'+cnNum(ch.n)+'篇</div>'+
     '<h1 class="read-title">'+esc(ch.title)+'</h1>'+
-    (ch.note?'<div class="read-sub">'+esc(ch.note)+'</div>':'')+
     '<hr class="ink-rule">'+
     '<div class="verses">'+ch.verses.map(function(vr){
       return '<p class="verse" id="v'+vr.n+'"><span class="vnum" title="复制引用" data-ref="'+
@@ -271,7 +253,7 @@ function readPage(id,chNum,q){
       '<span class="t">'+esc(prev.book.title)+' '+esc(prev.ch.title)+'</span></a>':'<span></span>')+
     (next?'<a class="next" href="'+readUrl(next.book,next.ch.n)+'"><span class="dir">下一篇</span>'+
       '<span class="t">'+esc(next.book.title)+' '+esc(next.ch.title)+'</span></a>':'<span></span>')+
-    '</nav><a class="back-home" href="#/">回首页</a></div>';
+    '</nav></div>';
   app.innerHTML=html;
   app.querySelectorAll('.vnum').forEach(function(el){
     el.addEventListener('click',function(){
@@ -307,26 +289,23 @@ function searchPage(q){
     html+='<p class="result-count">共 '+total+' 处</p>';
     html+=bookHits.map(function(b){
       var fam=famById(b.family);
-      return '<div class="hit"><span class="kind">书名</span>'+
-        '<a class="ref" href="#/book/'+b.id+'">'+esc(b.title)+'</a>'+
-        '<div class="hit-text">'+highlight(b.title,q)+' '+esc(b.author)+
-        ' '+esc(fam?fam.name:'')+' '+esc(b.role)+'</div></div>';
+      return '<div class="hit">'+
+        '<a class="ref" href="#/book/'+b.id+'">'+highlight(b.title,q)+'</a></div>';
     }).join('');
     html+=chHits.map(function(h){
-      return '<div class="hit"><span class="kind">篇名</span>'+
+      return '<div class="hit">'+
         '<a class="ref" href="'+readUrl(h.book,h.ch.n)+'">'+
-        esc(refZh(h.book,h.ch.n))+'</a>'+
-        '<div class="hit-text">'+highlight(h.ch.title,q)+'</div></div>';
+        esc(h.book.title)+' '+highlight(h.ch.title,q)+'</a></div>';
     }).join('');
     html+=verseHits.slice(0,200).map(function(h){
-      return '<div class="hit"><span class="kind">正文</span>'+
+      return '<div class="hit">'+
         '<a class="ref" href="'+readUrl(h.book,h.ch.n,h.vr.n)+'">'+
         esc(refZh(h.book,h.ch.n,h.vr.n))+' '+esc(h.ch.title)+'</a>'+
         '<div class="hit-text">'+highlight(h.vr.text,q)+'</div></div>';
     }).join('');
     if(verseHits.length>200)
       html+='<p class="result-count">正文只显示前 200 处，请缩小关键词。</p>';
-    if(!total)html+='<p class="result-count">没有找到。换一个词试试。</p>';
+    if(!total)html+='<p class="result-count">没有找到。</p>';
   }
   app.innerHTML=html+'</div>';bindSearch();
   var inp=document.getElementById('searchInput');if(inp&&!q)inp.focus();
@@ -336,8 +315,7 @@ function aboutPage(){
   current=null;sidebarBook=null;setTitle('关于');setRoute('about');syncSidebar();
   app.innerHTML='<div class="page"><h1>关于</h1><div class="plain">'+
   DATA.meta.about.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+
-  '<p>条目介绍见<a href="../wiki/八大家/">守灵夜百科</a>。</p></div>'+
-  '<a class="back-home" href="#/">回首页</a></div>';
+  '</div></div>';
 }
 applyPrefs();
 })();
