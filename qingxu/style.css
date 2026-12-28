@@ -261,3 +261,48 @@ body.night mark{background:#7a6414;color:#fff}
 .search-hit p{font-family:var(--serif);line-height:1.9;margin:6px 0 0}
 .sidebar.open{transform:none!important}
 .scrim.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:35}
+
+/* ===== 清墟经独立视觉 2026-12-28：雾蓝灰+银紫，区别清心绿白/玄典玄青鎏金 ===== */
+:root{
+  --bg:#eceef1; --ink:#252a34; --muted:#68707e; --line:#d3d8e0;
+  --accent:#54648a; --btn:#f4f6f8; --btn-on:#3d4a68; --side:#262c3a;
+  --side-ink:#e3e7ef; --side-muted:#9aa5b8; --side-line:rgba(227,231,239,.16);
+  --mist:#8a7fa6;
+}
+body.night{
+  --bg:#14171e; --ink:#e2e6ee; --muted:#9aa5b8; --line:#2c323f;
+  --accent:#93a5c9; --btn:#1d222d; --btn-on:#46587e; --side:#10131a;
+  --side-ink:#e3e7ef; --side-muted:#8b96ab; --side-line:rgba(227,231,239,.14);
+}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{background-image:radial-gradient(ellipse 60% 40% at 80% -5%,rgba(138,127,166,.13),transparent 70%),radial-gradient(ellipse 50% 35% at 5% 0%,rgba(84,100,138,.10),transparent 70%)}
+.topbar{background:#262c3a;border-bottom:2px solid var(--mist);color:#e3e7ef}
+.topbar .brand,.topbar .top-link,.topbar .mobile-title{color:#e3e7ef}
+.brand{font-family:var(--serif);letter-spacing:.14em}
+.topbar button{background:rgba(227,231,239,.08);border-color:rgba(227,231,239,.28);color:#e3e7ef}
+.topbar button:hover{background:rgba(227,231,239,.18)}
+.top-search input{background:rgba(227,231,239,.10);border-color:rgba(227,231,239,.28);color:#e3e7ef}
+.top-search input::placeholder{color:#9aa5b8}
+.top-search button{background:var(--mist);border-color:var(--mist);color:#fff}
+.seg button.on{background:var(--mist);border-color:var(--mist);color:#fff}
+.sidebar{background:var(--side);border-right:1px solid var(--side-line);color:var(--side-ink)}
+.side-home{color:var(--side-ink);font-size:16.5px;font-weight:600}
+.side-home:hover{background:rgba(227,231,239,.09)}
+.side-home.on{color:#b7aed6}
+.side-div{color:var(--side-muted)}
+.side-book-btn{color:var(--side-ink);font-size:16.5px;min-height:46px}
+.side-book-btn:hover{background:rgba(227,231,239,.09)}
+.side-book-btn.on{color:#b7aed6}
+.side-book-btn .chev{color:var(--side-muted)}
+.side-book.empty{color:var(--side-muted)}
+.side-chs a{background:rgba(227,231,239,.06);border-color:var(--side-line);color:var(--side-ink)}
+.side-chs a:hover{border-color:var(--mist);color:#cfc7e8}
+.side-chs a.on{background:var(--mist);border-color:var(--mist);color:#fff}
+.side-head{color:var(--side-ink)}
+.side-head button{background:rgba(227,231,239,.08);border-color:rgba(227,231,239,.28);color:var(--side-ink)}
+.home-title{letter-spacing:.12em}
+.start-btn{background:var(--btn-on)}
+.today{border-color:var(--line);background:rgba(255,255,255,.45)}
+body.night .today{background:rgba(227,231,239,.04)}
+.tabbar{background:#262c3a;border-top:2px solid var(--mist)}
+.tabbar a,.tabbar button{color:#e3e7ef}

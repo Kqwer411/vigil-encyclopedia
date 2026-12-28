@@ -360,3 +360,25 @@ html[lang="zh-Hans"]{--serif:"Noto Serif SC","Songti SC","SimSun",serif;--sans:"
   .side-chs a{font-size:17px;min-height:50px}
   .side-fam{font-size:16.5px}
 }
+
+/* ===== 玄典字体修正 2026-12-28：目录改无衬线大字，正文放大 ===== */
+:root{--fs:20.5px;--side-ink:#f2ead8;--side-muted:#c3bda9}
+body{font-size:17px;line-height:1.7;letter-spacing:.01em}
+.side-fam{font-family:var(--sans);font-size:17px;font-weight:700;letter-spacing:.06em}
+.side-book-btn{font-family:var(--sans);font-size:19px;font-weight:500;letter-spacing:.02em;min-height:52px;line-height:1.5}
+.side-chs a{font-family:var(--sans);font-size:17.5px;min-height:48px;line-height:1.55}
+.side-chs a .n{font-size:14px}
+.side-home{font-family:var(--sans);font-size:17.5px}
+.topbar .brand{font-family:var(--sans);font-size:19px;letter-spacing:.04em}
+.top-link,.icon-btn{font-size:15.5px}
+.home-intro p{font-size:17.5px;line-height:2}
+.book-list .bt{font-size:21px}
+.ch-list .t{font-size:20px}
+.verses{line-height:2.05;letter-spacing:.02em}
+.notes dl div{line-height:1.95;font-size:16.5px}
+@media (max-width:1023px){
+  .side-book-btn{font-size:19px;min-height:56px}
+  .side-chs a{font-size:18px;min-height:52px}
+  .side-fam{font-size:17.5px}
+  body{font-size:17px}
+}
