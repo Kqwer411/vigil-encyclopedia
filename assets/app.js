@@ -155,24 +155,39 @@ function markPencils(){
  });
 }
 function articleTools(){
- var u=session();if(!u)return;
+ var u=session();
  var main=document.querySelector("main");if(!main)return;
  var path=decodeURIComponent(location.pathname);
  if(/Special_|Category_/.test(path))return;
  var h1=main.querySelector("h1");if(!h1)return;
  var tabs=document.createElement("div");tabs.className="page-tabs";
- tabs.innerHTML='<span class="tab active">'+T.article+'</span><span class="tab disabled">'+T.discussion+'</span>'
-  +'<span class="tabs-right"><span class="tab active">'+T.read+'</span><a class="tab" href="#" id="tab-edit">'+T.edit+'</a><span class="tab disabled">'+T.history+'</span></span>';
+ tabs.innerHTML='<span class="tab active">'+T.article+'</span><a class="tab new" href="#" id="tab-talk">'+T.discussion+'</a>'
+  +'<span class="tabs-right"><span class="tab active">'+T.read+'</span><a class="tab" href="#" id="tab-edit">'+T.edit+'</a><a class="tab" href="#" id="tab-history">'+T.history+'</a></span>';
  var sub=main.querySelector(".sub");
  if(sub)sub.after(tabs);else h1.after(tabs);
+ function panel(kind){
+  var old=main.querySelector(".talk-panel");if(old){old.remove();return}
+  var d=document.createElement("div");d.className="talk-panel";
+  var title=h1.innerText.trim();
+  var m=document.body.innerText.match(/最后修订于(\d+年\d+月\d+日)/);
+  if(kind==="talk"){
+   d.innerHTML="<h2>"+esc(T.discussion)+"："+esc(title)+"</h2><p>"+(EN?"There is no discussion on this page yet.":"本页面尚无讨论。")+"</p><p>"+(u?"":'<a href="'+url("Special_UserLogin")+'">'+T.login+"</a>")+"</p>";
+  }else{
+   d.innerHTML="<h2>"+esc(T.history)+"："+esc(title)+"</h2><p>"+(m?(EN?"Last edited: ":"最后修订于")+esc(m[1]):"")+"</p>";
+  }
+  tabs.after(d);d.scrollIntoView({behavior:"smooth",block:"nearest"});
+ }
+ document.getElementById("tab-talk").addEventListener("click",function(e){e.preventDefault();panel("talk")});
+ document.getElementById("tab-history").addEventListener("click",function(e){e.preventDefault();panel("history")});
  document.getElementById("tab-edit").addEventListener("click",function(e){
   e.preventDefault();
+  if(!u){location.href=url("Special_UserLogin")+"?returnto="+encodeURIComponent(location.pathname);return}
   var body=main.querySelector(".article-body")||main;
   var lead=[],n=body.firstElementChild;
   while(n&&n.tagName!=="H2"){if(n.tagName==="P")lead.push(n.innerText);n=n.nextElementSibling}
   openEditor(h1.innerText.trim(),lead.join("\n\n"));
  });
- main.querySelectorAll(".article-body h2,.article-body h3").forEach(function(h){
+ if(u)main.querySelectorAll(".article-body h2,.article-body h3").forEach(function(h){
   var title=h.innerText.replace(/^\d+(\.\d+)?\s*/,"").trim();
   var b=document.createElement("button");b.className="edit-pencil";b.dataset.section=title;
   b.title=T.editsec;b.setAttribute("aria-label",T.editsec+"："+title);b.innerHTML="✎";
@@ -231,5 +246,45 @@ function myPage(){
   +'<h2 id="talk">'+T.talk+'</h2><p class="muted">—</p>'
   +'<h2 id="prefs">'+T.prefs+'</h2><p class="muted">—</p>';
 }
+function themeToggle(){
+ var head=document.querySelector("header.top");if(!head)return;
+ var b=document.createElement("button");b.className="theme-toggle";b.type="button";
+ function label(){b.textContent=document.documentElement.dataset.theme==="dark"?(EN?"Light":"日间"):(EN?"Dark":"夜间")}
+ label();
+ b.addEventListener("click",function(){
+  var dark=document.documentElement.dataset.theme!=="dark";
+  if(dark)document.documentElement.dataset.theme="dark";else delete document.documentElement.dataset.theme;
+  try{localStorage.setItem("vigil-theme",dark?"dark":"light")}catch(e){}
+  label();
+ });
+ head.appendChild(b);
+}
+function tocCollapse(){
+ var toc=document.getElementById("toc");if(!toc||toc.querySelector("details"))return;
+ var head=toc.querySelector("b");
+ var label=head?head.textContent.trim():(EN?"Contents":"目录");
+ if(head)head.remove();
+ var det=document.createElement("details");
+ var sum=document.createElement("summary");sum.textContent=label;
+ det.appendChild(sum);
+ while(toc.firstChild)det.appendChild(toc.firstChild);
+ toc.appendChild(det);
+ function sync(){det.open=window.innerWidth>1024}
+ sync();
+ var last=window.innerWidth>1024;
+ window.addEventListener("resize",function(){var now=window.innerWidth>1024;if(now!==last){last=now;sync()}});
+}
+function infoboxPlace(){
+ var body=document.querySelector(".article-body");if(!body)return;
+ var box=body.querySelector(":scope > .infobox");if(!box)return;
+ var firstP=body.querySelector(":scope > p");
+ function place(){
+  if(window.innerWidth<=1024&&firstP&&box.previousElementSibling!==firstP)firstP.after(box);
+  else if(window.innerWidth>1024&&body.firstElementChild!==box)body.prepend(box);
+ }
+ place();
+ window.addEventListener("resize",place);
+}
+themeToggle();tocCollapse();infoboxPlace();
 topbar();articleTools();loginPage();createPage();myPage();
 })();
