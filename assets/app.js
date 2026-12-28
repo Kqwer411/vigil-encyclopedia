@@ -334,3 +334,44 @@ if(foot&&!foot.dataset.full){
  +'<p class="footbadges"><span class="badge">守灵夜百科<br><small>VIGIL ENCYCLOPEDIA</small></span><span class="badge">玄典电子化计划<br><small>CLASSICS ONLINE</small></span></p>';
 }
 })();
+
+/* 维基式形式二：消歧义、研究书目、延伸阅读、规范控制 */
+(function(){
+"use strict";
+var BASE=(document.body&&document.body.dataset.base)||'';
+if((document.body.dataset.lang||'zh')=='en')return;
+if(!/\/wiki\//.test(location.pathname)||/Special_|Category_/.test(decodeURIComponent(location.pathname)))return;
+var h1=document.querySelector('main h1');if(!h1)return;
+var title=h1.textContent.trim();
+var sub=document.querySelector('main .sub');
+if(sub&&!document.querySelector('.aboutline')){
+ var p=document.createElement('p');p.className='aboutline';
+ p.innerHTML='关于「'+title+'」的其他用法，请见<a href="'+BASE+'wiki/Special_AllPages/">'+title+'（消歧义）</a>。';
+ sub.after(p);
+}
+document.querySelectorAll('main h2').forEach(function(h){
+ if(h.textContent.trim()=='参考文献'){var n=h.nextElementSibling;if(n&&n.tagName=='OL')n.className='reflist'}
+});
+var cat=document.querySelector('.catline');if(!cat)return;
+function sec(cls,head,items){
+ if(document.querySelector('.'+cls))return;
+ var d=document.createElement('div');d.className=cls;
+ d.innerHTML='<h2>'+head+'</h2><ul>'+items.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul>';
+ cat.before(d);
+}
+sec('biblio','研究书目',[
+ '<a href="'+BASE+'bajia/">玄典电子化计划</a>所收经传原文与译注',
+ '<a href="'+BASE+'canon/">清心本经</a>中文、英文、斋语三版',
+ '<a href="'+BASE+'qingxu/">清墟经</a>原文、译文与历代批注']);
+sec('further','延伸阅读',[
+ '<a href="'+BASE+'wiki/'+encodeURIComponent('魔法哲学')+'/">魔法哲学</a>，相关概念的讨论',
+ '<a href="'+BASE+'wiki/'+encodeURIComponent('魔法史')+'/">魔法史</a>，历史脉络与分期',
+ '<a href="'+BASE+'wiki/'+encodeURIComponent('八大家')+'/">八大家</a>，各家学派与名作']);
+if(!document.querySelector('.authority')){
+ var t=document.createElement('table');t.className='navbox authority';
+ t.innerHTML='<tr><th colspan="2"><span class="navbox-tools">查 · 论 · 编</span>规范控制</th></tr>'
+ +'<tr><td class="navbox-group">守灵夜</td><td>'+title+'</td></tr>'
+ +'<tr><td class="navbox-group">玄典</td><td><a href="'+BASE+'bajia/">原文检索</a></td></tr>';
+ cat.after(t);
+}
+})();
