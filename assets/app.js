@@ -289,3 +289,43 @@ function infoboxPlace(){
 themeToggle();tocCollapse();infoboxPlace();
 topbar();articleTools();loginPage();createPage();myPage();
 })();
+
+/* 条目形式要素：外部链接、导航模板、完整页脚 */
+(function(){
+"use strict";
+var BASE=(document.body&&document.body.dataset.base)||'';
+var LANG=(document.body&&document.body.dataset.lang)||'zh';
+if(LANG=='en')return;
+var path=location.pathname;
+var isEntry=/\/wiki\//.test(path)&&!/Special_|Category_/.test(decodeURIComponent(path));
+function a(href,text){return '<a href="'+href+'">'+text+'</a>'}
+var main=document.querySelector('main');
+var cat=document.querySelector('.catline');
+if(isEntry&&main&&cat&&!document.querySelector('.navbox')){
+ var ext=document.createElement('div');ext.className='extlinks';
+ ext.innerHTML='<h2>外部链接</h2><ul><li>'+a(BASE+'bajia/','玄典电子化计划')+'，太初经、清墟象数与八大家经传原文</li><li>'+a(BASE+'canon/','清心本经')+'，中文、英文、斋语三版经文</li><li>'+a(BASE+'qingxu/','清墟经')+'，原文、译文与历代批注</li></ul>';
+ cat.before(ext);
+ var nav=document.createElement('table');nav.className='navbox';
+ var W=BASE+'wiki/';
+ function L(t){return a(W+encodeURIComponent(t)+'/',t)}
+ nav.innerHTML='<tr><th colspan="2"><span class="navbox-tools">'+L('Special_AllPages').replace('Special_AllPages','查')+' · '+a(W+'Special_Random/','论')+' · '+a(W+'Special_Categories/','编')+'</span>魔法与经传 <span class="navbox-toggle">[展开]</span></th></tr>'
+ +'<tr class="navbox-body"><td class="navbox-group">总论</td><td>'+L('魔法')+' · '+L('魔法哲学')+' · '+L('魔法史')+' · '+L('八大家')+' · '+L('咒语')+'</td></tr>'
+ +'<tr class="navbox-body"><td class="navbox-group">经传</td><td>'+L('太初经')+' · '+L('清心本经')+' · '+L('圣殿机构')+'</td></tr>'
+ +'<tr class="navbox-body"><td class="navbox-group">门类</td><td>'+L('元素魔法')+' · '+L('占卜')+' · '+L('仪式魔法')+' · '+L('医疗')+'</td></tr>';
+ cat.after(nav);
+ var tg=nav.querySelector('.navbox-toggle'),open=true;
+ tg.style.cursor='pointer';
+ tg.onclick=function(){open=!open;nav.querySelectorAll('.navbox-body').forEach(function(r){r.style.display=open?'':'none'});tg.textContent=open?'[展开]':'[折叠]'};
+}
+var foot=document.querySelector('footer');
+if(foot&&!foot.dataset.full){
+ foot.dataset.full='1';
+ var rev=foot.textContent.trim();
+ var W2=BASE+'wiki/';
+ function F(name,label){return a(W2+'Special_'+encodeURIComponent(name)+'/',label||name)}
+ foot.innerHTML='<p>'+rev+'</p>'
+ +'<p>本站的全部文字除另有注明外，采用署名—相同方式共享授权；引用本站条目时请注明出处。图片与经传原文的权利归各自编者所有。</p>'
+ +'<p class="footlinks">'+F('隐私政策')+' '+F('关于')+' '+F('免责声明')+' '+F('联系我们')+' '+F('行为准则')+' '+F('开发者')+' '+F('统计')+' '+F('Cookie声明')+' '+a(BASE,'移动版视图')+'</p>'
+ +'<p class="footbadges"><span class="badge">守灵夜百科<br><small>VIGIL ENCYCLOPEDIA</small></span><span class="badge">玄典电子化计划<br><small>CLASSICS ONLINE</small></span></p>';
+}
+})();

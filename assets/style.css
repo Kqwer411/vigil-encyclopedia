@@ -167,3 +167,14 @@ main{padding:20px 32px 56px}
  main{padding:12px 16px 44px}
  .logo small{display:none}
 }
+.extlinks h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.navbox{width:100%;border:1px solid var(--line);background:var(--soft);border-collapse:collapse;margin-top:14px;font-size:13.5px}
+.navbox th{background:#e8e8f8;padding:5px 10px;text-align:center;position:relative}
+html[data-theme=dark] .navbox th{background:#2a2a44}
+.navbox td{padding:5px 10px;border-top:1px solid var(--line)}
+.navbox-group{font-weight:700;text-align:right;width:90px;white-space:nowrap}
+.navbox-tools{float:left;font-weight:400}
+.navbox-toggle{float:right;font-weight:400;color:var(--link,#36c)}
+.footlinks a{margin-right:12px}
+.footbadges{display:flex;gap:10px;justify-content:flex-end}
+.badge{border:1px solid var(--line);background:var(--soft);padding:6px 12px;font-size:12px;text-align:center;line-height:1.5}
