@@ -96,5 +96,5 @@ function route(){
  home();
 }
 window.addEventListener('hashchange',route);
-fetch('data.json?v=20261228qx1').then(function(r){return r.json()}).then(function(d){D=d;route()})
+fetch('data.json?v=20261228qx2').then(function(r){return r.json()}).then(function(d){D=d;route()})
  .catch(function(){$('app').innerHTML='<div class="loading">载入失败，请刷新。</div>'});
