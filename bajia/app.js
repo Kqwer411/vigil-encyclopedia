@@ -95,7 +95,7 @@ function lastRead(){
 var CACHE={}, loadSeq=0;
 function fetchLang(lang){
   if(CACHE[lang])return Promise.resolve(CACHE[lang]);
-  var v='?v=20261228l',lg='.'+lang+'.json'+v;
+  var v='?v=20261228n',lg='.'+lang+'.json'+v;
   return Promise.all([
     fetch('data'+lg).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}),
     fetch('classics'+lg).then(function(r){return r.json();}).catch(function(){return{books:[]};}),
