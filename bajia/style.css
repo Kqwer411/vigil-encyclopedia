@@ -298,3 +298,4 @@ body.night mark{background:#8a6d1f;color:#fff7ea}
 .notes dl div{display:flex;gap:14px;margin:10px 0;line-height:1.8}
 .notes dt{flex:0 0 auto;font-weight:600}
 .notes dd{margin:0;color:var(--muted,#6b6252)}
+.plate{max-width:100%;height:auto;display:block;margin:0 auto}

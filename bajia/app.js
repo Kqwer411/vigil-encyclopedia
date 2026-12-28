@@ -51,8 +51,8 @@ function lastRead(){
     var b=bookById(s.b),c=b&&chapterOf(b,s.c);return c?{book:b,ch:c}:null;}catch(e){return null;}
 }
 
-fetch('data.json?v=20261228c').then(function(r){return r.json();}).then(function(d){
-  DATA=d;
+Promise.all([fetch('data.json?v=20261228d').then(function(r){return r.json();}),fetch('classics.json?v=20261228d').then(function(r){return r.json();}).catch(function(){return{books:[]};}),fetch('data2.json?v=20261228d').then(function(r){return r.json();}).catch(function(){return{books:[]};})]).then(function(ds){
+  DATA=ds[0];DATA.books=DATA.books.concat(ds[1].books||[],ds[2].books||[]);
   DATA.families.forEach(function(f){
     f.books.forEach(function(id){var b=bookById(id);if(!b)return;
       b.chapters.forEach(function(c){seq.push({book:b,ch:c});});});
@@ -229,7 +229,7 @@ function readPage(id,chNum,q){
     '<button type="button" class="mode-btn notes-btn'+(showNotes?' on':'')+'" id="notesBtn">\u6ce8\u91ca</button></div>'+
     '<hr class="ink-rule">'+
     '<div class="verses mode-'+mode+'">'+ch.verses.map(function(vr){
-      var t='<p class="verse orig" id="v'+vr.n+'"><span class="vnum" title="\u590d\u5236\u5f15\u7528" data-ref="'+
+      var t=vr.img?'<p class="verse orig"><img class="plate" src="'+esc(vr.img)+'" alt="" loading="lazy"></p>':'<p class="verse orig" id="v'+vr.n+'"><span class="vnum" title="\u590d\u5236\u5f15\u7528" data-ref="'+
         esc(refZh(b,ch.n,vr.n))+'">'+vr.n+'</span>'+esc(vr.text)+'</p>';
       if(vr.trans)t+='<p class="verse trans">'+esc(vr.trans)+'</p>';
       return t;
@@ -280,7 +280,7 @@ function searchPage(q){
       b.chapters.forEach(function(c){
         if(c.title.indexOf(q)>=0)chHits.push({book:b,ch:c});
         c.verses.forEach(function(vr){
-          if(vr.text.indexOf(q)>=0)verseHits.push({book:b,ch:c,vr:vr});
+          if(vr.text.indexOf(q)>=0||(vr.trans&&vr.trans.indexOf(q)>=0))verseHits.push({book:b,ch:c,vr:vr});
         });
       });
     });
