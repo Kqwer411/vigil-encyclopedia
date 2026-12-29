@@ -314,3 +314,5 @@ body.night .today{background:rgba(227,231,239,.04)}
 .pz-src{font-size:13px;color:var(--muted);margin-top:4px}
 .about-page p{font-family:var(--serif);font-size:17px;line-height:1.95;text-indent:2em}
 .about-page h2{margin-top:34px;font-size:19px}
+
+.notes-2col{display:grid;grid-template-columns:1fr 1fr;column-gap:2em}@media(max-width:640px){.notes-2col{grid-template-columns:1fr}}

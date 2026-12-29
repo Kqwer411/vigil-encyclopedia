@@ -57,7 +57,7 @@ function read(i){
   else h+='<p class="verse">'+esc(p)+'</p><p class="verse trans-verse">'+esc(c.trans[j])+'</p>';
  });
  if(c.notes&&c.notes.length){
-  h+='<h2 class="notes-h">注释</h2><dl class="notes">';
+  h+='<h2 class="notes-h">注释</h2><dl class="notes'+(c.notes.length<=20?' notes-2col':'')+'">';
   c.notes.forEach(function(n){h+='<dt>'+esc(n[0])+'</dt><dd>'+esc(n[1])+'</dd>'});
   h+='</dl>';
  }
@@ -119,5 +119,5 @@ function route(){
  home();
 }
 window.addEventListener('hashchange',route);
-Promise.all([fetch('data.json?v=20261229qx6').then(function(r){return r.json()}),fetch('data2.json?v=20261229qx6').then(function(r){return r.json()})]).then(function(a){D=a[0];D.chapters=D.chapters.concat(a[1].chapters);route()})
+Promise.all([fetch('data.json?v=20261229qx7').then(function(r){return r.json()}),fetch('data2.json?v=20261229qx7').then(function(r){return r.json()})]).then(function(a){D=a[0];D.chapters=D.chapters.concat(a[1].chapters);route()})
  .catch(function(){$('app').innerHTML='<div class="loading">载入失败，请刷新。</div>'});
