@@ -464,3 +464,35 @@ sec.querySelector('.pm-form').addEventListener('submit',function(e){
 });
 if(location.hash==='#pm')sec.scrollIntoView();
 })();
+
+/* 开发者页（2026-12-31）：首次打开短暂显示团队，随后诡异抖闪抹掉，只剩正在维护；之后再进也只维护。 */
+(function(){
+var path='';try{path=decodeURIComponent(location.pathname)}catch(e){path=location.pathname}
+if(path.indexOf('Special_开发者')<0)return;
+var main=document.querySelector('main');if(!main)return;
+var KEY='vigil-dev-seen';
+function maintenance(){
+ main.innerHTML='<h1>开发者</h1><p>本页正在维护。</p><p class="muted">维护期间暂不开放。</p>';
+}
+var seen=false;try{seen=!!localStorage.getItem(KEY)}catch(e){}
+if(seen){maintenance();return}
+var st=document.createElement('style');
+st.textContent='@keyframes vigil-glitch{0%{transform:translate(0)}15%{transform:translate(-6px,2px) skewX(-2deg);filter:invert(.85)}30%{transform:translate(5px,-3px);opacity:.25}45%{transform:translate(-3px,0);filter:contrast(2)}60%{transform:translate(7px,3px) skewX(3deg);opacity:.6}75%{transform:translate(-5px,-2px);filter:invert(.4)}100%{transform:translate(0);opacity:0}}'
+ +'.vigil-glitching{animation:vigil-glitch .65s steps(2,end) forwards}'
+ +'.dev-team{border-collapse:collapse;margin:1em 0}.dev-team th,.dev-team td{border:1px solid #a2a9b1;padding:.45em .8em;text-align:left}.dev-team th{background:rgba(127,127,127,.12)}';
+document.head.appendChild(st);
+main.innerHTML='<h1>开发者</h1><p>守灵夜百科由以下维护团队负责。本站为静态站点，条目以统一模板生成。</p>'
+ +'<table class="dev-team"><tr><th>账号</th><th>分工</th><th>说明</th></tr>'
+ +'<tr><td>夜巡编辑</td><td>站长 · 条目维护</td><td>条目增删、版本回退与日常巡查。</td></tr>'
+ +'<tr><td>川流</td><td>技术维护</td><td>站点程序、搜索与账号系统。</td></tr>'
+ +'<tr><td>青囊</td><td>内容编辑</td><td>魔法史与八大家条目编订。</td></tr>'
+ +'<tr><td>雾丘</td><td>校对</td><td>经传文本校对与注释核查。</td></tr>'
+ +'<tr><td>守夜人</td><td>社区</td><td>讨论区与读者来信处理。</td></tr></table>'
+ +'<p>数据接口与批量导出事宜见分类索引与全部条目页。</p>'
+ +'<p class="muted">本页面最后修订于2026年12月29日</p>';
+setTimeout(function(){
+ try{localStorage.setItem(KEY,'1')}catch(e){}
+ main.classList.add('vigil-glitching');
+ setTimeout(function(){main.classList.remove('vigil-glitching');maintenance()},700);
+},2800);
+})();
