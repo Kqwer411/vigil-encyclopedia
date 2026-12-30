@@ -204,3 +204,18 @@ body.toc-open{overflow:hidden}
  #toc{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);max-height:none;margin:0;padding:18px 20px 28px;background:var(--bg);border-right:1px solid var(--line)}
  #toc a{padding:8px 0;font-size:15px}
 }
+
+/* ===== 语言按钮（2026-12-30）：仿维基，标题最右边 ===== */
+main h1.has-lang{display:flex;align-items:center;gap:10px}
+.lang-wrap{position:relative;margin-left:auto;flex:none;font-size:14px;font-weight:normal}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer;color:var(--link);font:inherit;line-height:1}
+.lang-btn:hover{background:var(--soft)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:180px;background:var(--bg);border:1px solid var(--line);border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.16);padding:6px 0;z-index:95}
+.lang-menu[hidden]{display:none}
+.lang-item{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;padding:8px 14px;color:var(--ink);text-decoration:none;background:none;border:none;font:inherit;text-align:left;cursor:pointer}
+a.lang-item:hover{background:var(--soft);color:var(--link)}
+.lang-cur{font-weight:600;cursor:default}
+.lang-check{width:1em;flex:none;color:var(--link)}
+.lang-unsupported{color:var(--muted)}
+.lang-note{margin-left:auto;font-size:12px;color:var(--muted)}
+@media(max-width:760px){.lang-btn span{display:none}.lang-btn{padding:6px 8px}}
