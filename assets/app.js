@@ -478,7 +478,7 @@ setTimeout(function(){
 },2800);
 })();
 
-/* 主线链（2026-12-31）：首页SOS→麻瓜协议→讨论痕迹→私信→archive→名单踢出 */
+/* 主线链（2026-12-31）：首页SOS→魔法世界与普通世界互不干涉及信息保密协议→讨论痕迹→私信→archive→名单踢出 */
 (function(){
 "use strict";
 if(location.hash==='#vigil-reset'){try{localStorage.removeItem('vigil-kicked')}catch(e){}}
@@ -494,14 +494,14 @@ if(!/\/wiki\/|\/en\/|\/archive/.test(location.pathname)){
  var letters=['S','O','S'];
  [1,3,4].forEach(function(idx,i){
   var box=boxes[idx];if(!box)return;
-  var a=document.createElement('a');a.href='wiki/'+encodeURIComponent('麻瓜协议')+'/';
+  var a=document.createElement('a');a.href='wiki/'+encodeURIComponent('魔法世界与普通世界互不干涉及信息保密协议')+'/';
   a.textContent=letters[i];a.title='';a.style.cssText='float:right;color:#b03a2e;font-weight:700;letter-spacing:.2em;text-decoration:none;opacity:.85';
   var h=box.querySelector('h2');if(h)h.appendChild(a);
  });
 }
-/* 麻瓜协议页：划字恢复 */
+/* 魔法世界与普通世界互不干涉及信息保密协议页：划字恢复 */
 var path='';try{path=decodeURIComponent(location.pathname)}catch(e){}
-if(path.indexOf('麻瓜协议')>-1){
+if(path.indexOf('魔法世界与普通世界互不干涉及信息保密协议')>-1){
  var main=document.querySelector('main');if(!main)return;
  var words=main.querySelectorAll('.glitch-word');
  function strike(){
