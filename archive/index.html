@@ -9,7 +9,7 @@ h1,h2{border-color:#3a372f}.box{border:1px solid #3a372f;padding:14px 16px;margi
 .box h2{margin-top:0}.muted{color:#8a8170;font-size:13px}
 </style></head>
 <body data-base="../" data-lang="zh"><header class="top"><a class="logo" href="./">守灵夜百科<small>Vigil Encyclopedia</small></a>
-<div class="search"><input id="q" placeholder="输入密语" autocomplete="off"><button class="search-btn" type="button" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg></button></div><span style="color:#8a8170;font-size:13px">访客身份 · 未登录</span></header>
+<div class="search"><input id="q" placeholder="搜索…" autocomplete="off"><button class="search-btn" type="button" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg></button></div><span style="color:#8a8170;font-size:13px">访客身份 · 未登录</span></header>
 <div class="wrap"><nav class="side"><a href="./">首页</a></nav>
 <main><h1>守灵夜百科</h1><div class="sub">自由的百科全书 · 自由的百科全书</div>
 <p id="msg" class="muted"></p>
@@ -23,8 +23,9 @@ h1,h2{border-color:#3a372f}.box{border:1px solid #3a372f;padding:14px 16px;margi
 </main></div>
 <footer>守灵夜百科 · 本页面最后修订于2026年12月18日</footer>
 <script>
-var MAP={47470: 'zhou', 81905: 'shengdian', 15332: 'lin', 99816: 'chu', 28381: 'liulang', 45015: 'list'};
-function goSearch(){var v=document.getElementById('q').value.trim();var n=0;for(var i=0;i<v.length;i++)n=(n*31+v.charCodeAt(i))%100000;var s=MAP[n];if(s){try{sessionStorage.setItem('vigil-archive-'+s,'1')}catch(e){}location.href=(document.body.dataset.base==='../'?'':'../')+s+'/';}else{var m=document.getElementById('msg');if(m)m.textContent='未找到与「'+v+'」相符的条目。';}}
+var MAP={8508:'zhou',39831:'shengdian',67737:'lin',86617:'chu',55513:'liulang',37948:'list'};
+var NORMAL={806:'圣殿机构',80111:'楚以诺'};
+function goSearch(){var raw=document.getElementById('q').value.trim();var v=raw.replace(/[\s+＋:：]/g,'');var n=0;for(var i=0;i<v.length;i++)n=(n*31+v.charCodeAt(i))%100000;var base=document.body.dataset.base;var s=MAP[n];if(s){try{sessionStorage.setItem('vigil-archive-'+s,'1')}catch(e){}location.href=(base==='../'?'':'../')+s+'/';return;}if(NORMAL[n]&&v===NORMAL[n]){location.href=base+'wiki/'+encodeURIComponent(v)+'/';return;}var m=document.getElementById('msg');if(m)m.textContent='未找到与「'+raw+'」相符的条目。';}
 document.querySelector('.search-btn').onclick=goSearch;
 document.getElementById('q').addEventListener('keydown',function(e){if(e.key==='Enter')goSearch()});
 </script><script src="../assets/app.js?v=20261231d"></script></body></html>
