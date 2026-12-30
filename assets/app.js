@@ -172,9 +172,10 @@ function articleTools(){
   var title=h1.innerText.trim();
   var m=document.body.innerText.match(/最后修订于(\d+年\d+月\d+日)/);
   if(kind==="talk"){
-   d.innerHTML="<h2>"+esc(T.discussion)+"："+esc(title)+"</h2><p>"+(EN?"There is no discussion on this page yet.":"本页面尚无讨论。")+"</p><p>"+(u?"":'<a href="'+url("Special_UserLogin")+'">'+T.login+"</a>")+"</p>";
+   var traces={"圣殿机构":"<p><b>夜巡编辑</b>：这一条的来源我核了三遍，第三遍对不上。先别改，我去问记录员。</p><p class=\"muted\">2026年12月17日 02:31</p><p><b>夜巡编辑</b>：记录员联系不上。首页那三个字母不是我放的，你们谁看见了？</p><p class=\"muted\">2026年12月18日 03:04</p><p><b>周文金</b>：是我。别在讨论区回我。协议那页看完，去联系我们。</p><p class=\"muted\">2026年12月18日 03:07 · 此账号此后无活动</p>","魔法史":"<p><b>夜巡编辑</b>：近代那一段缺了十一年。不是没写，是被删了，历史里查不到删除记录。</p><p class=\"muted\">2026年12月16日 01:58</p>","太籁语":"<p><b>周文金</b>：读音表第三行，声母韵母拆开读。懂的人自然懂。</p><p class=\"muted\">2026年12月15日 23:41</p>","咒语":"<p><b>夜巡编辑</b>：网络咒语那节先留着。有人隔空起阵，阵眼不在站里。</p><p class=\"muted\">2026年12月17日 00:22</p>"};
+   d.innerHTML="<h2>"+esc(T.discussion)+"："+esc(title)+"</h2>"+(traces[title]||("<p>"+(EN?"There is no discussion on this page yet.":"本页面尚无讨论。")+"</p>"))+"<p>"+(u?"":'<a href="'+url("Special_UserLogin")+'">'+T.login+"</a>")+"</p>";
   }else{
-   d.innerHTML="<h2>"+esc(T.history)+"："+esc(title)+"</h2><p>"+(m?(EN?"Last edited: ":"最后修订于")+esc(m[1]):"")+"</p>";
+   d.innerHTML="<h2>"+esc(T.history)+"："+esc(title)+"</h2><ul><li>2026年12月18日 03:07 · <b>周文金</b> · 小编辑（摘要：校对）</li><li>2026年12月18日 02:59 · <b>夜巡编辑</b> · 回退一处无来源增补</li><li>2026年12月17日 02:31 · <b>夜巡编辑</b> · 增补来源</li><li>"+(m?esc(m[1]):"")+" · 守夜人 · 模板维护</li></ul><p class=\"muted\">此后无编辑记录。</p>";
   }
   tabs.after(d);d.scrollIntoView({behavior:"smooth",block:"nearest"});
  }
@@ -394,7 +395,9 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
 "use strict";
 if((document.body.dataset.lang||'zh')=='en')return;
 var CONTACT_ACCOUNT={name:"夜巡编辑",role:"编者",lastActive:"",seed:[
- {from:"them",text:"条目讹误请附出处一并说明。",at:""}
+ {from:"them",text:"条目讹误请附出处一并说明。",at:"2026-12-18 03:12"},
+ {from:"them",text:"讨论区那几条，别回复。看见了就当没看见。",at:"2026-12-19 02:47"},
+ {from:"them",text:"他留的东西不在条目里。",at:"2026-12-19 02:48"}
 ]};
 var BASE=(document.body&&document.body.dataset.base)||'';
 function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
@@ -424,7 +427,7 @@ main.appendChild(sec);
 var log=sec.querySelector('.pm-log');
 function render(){
  log.innerHTML=hist.map(function(m){
-  return '<div class="pm-msg '+(m.from==='me'?'me':'them')+'"><div class="pm-bubble">'+esc(m.text).replace(/\n/g,'<br>')+'</div>'
+  return '<div class="pm-msg '+(m.from==='me'?'me':'them')+'"><div class="pm-bubble">'+esc(m.text).replace(/(archive\/?)/g,'<a href="'+BASE+'archive/">$1</a>').replace(/\n/g,'<br>')+'</div>'
    +(m.at?'<div class="pm-at">'+esc(m.at)+'</div>':'')+'</div>';
  }).join('')||'<p class="muted">暂无聊天记录。</p>';
  log.scrollTop=log.scrollHeight;
@@ -436,6 +439,9 @@ sec.querySelector('.pm-form').addEventListener('submit',function(e){
  var now=new Date(),pad=function(n){return String(n).padStart(2,'0')};
  hist.push({from:'me',text:text,at:now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate())+' '+pad(now.getHours())+':'+pad(now.getMinutes())});
  set(key,hist);ta.value='';render();ta.focus();
+ if(!hist.some(function(m){return m.from==='them'&&m.text.indexOf('archive/')>-1})){
+  setTimeout(function(){hist.push({from:'them',text:'你查到这里了。\n这个条目不存在，别搜： archive/ \n进去之后不要登录。——周文金留的警告，我只是转交。',at:''});set(key,hist);render();},1600);
+ }
 });
 if(location.hash==='#pm')sec.scrollIntoView();
 })();
@@ -470,4 +476,42 @@ setTimeout(function(){
  main.classList.add('vigil-glitching');
  setTimeout(function(){main.classList.remove('vigil-glitching');maintenance()},700);
 },2800);
+})();
+
+/* 主线链（2026-12-31）：首页SOS→麻瓜协议→讨论痕迹→私信→archive→名单踢出 */
+(function(){
+"use strict";
+if(location.hash==='#vigil-reset'){try{localStorage.removeItem('vigil-kicked')}catch(e){}}
+var kicked=null;try{kicked=localStorage.getItem('vigil-kicked')}catch(e){}
+if(kicked&&location.pathname.indexOf('/archive')<0){
+ document.body.innerHTML='<main style="max-width:640px;margin:18vh auto;padding:24px;font-family:serif;line-height:2"><h1>守灵夜百科</h1><p>账号 <b></b> 已列入待核名单。</p><p>本镜像不再对该账号开放。</p><p style="color:#888">条目不存在。</p></main>';
+ document.querySelector('b').textContent=kicked;return;
+}
+var BASE=(document.body&&document.body.dataset.base)||'';
+/* 首页SOS散布三栏目 */
+if(!/\/wiki\/|\/en\/|\/archive/.test(location.pathname)){
+ var boxes=document.querySelectorAll('.home-grid .box');
+ var letters=['S','O','S'];
+ [1,3,4].forEach(function(idx,i){
+  var box=boxes[idx];if(!box)return;
+  var a=document.createElement('a');a.href='wiki/'+encodeURIComponent('麻瓜协议')+'/';
+  a.textContent=letters[i];a.title='';a.style.cssText='float:right;color:#b03a2e;font-weight:700;letter-spacing:.2em;text-decoration:none;opacity:.85';
+  var h=box.querySelector('h2');if(h)h.appendChild(a);
+ });
+}
+/* 麻瓜协议页：划字恢复 */
+var path='';try{path=decodeURIComponent(location.pathname)}catch(e){}
+if(path.indexOf('麻瓜协议')>-1){
+ var main=document.querySelector('main');if(!main)return;
+ var words=main.querySelectorAll('.glitch-word');
+ function strike(){
+  words.forEach(function(w,i){setTimeout(function(){w.style.textDecoration='line-through';w.style.color='#b03a2e'},i*350);
+   setTimeout(function(){w.style.textDecoration='';w.style.color=''},i*350+1400);});
+ }
+ setTimeout(strike,900);
+ var done=false;
+ addEventListener('scroll',function(){if(!done&&scrollY>120){done=true;strike();
+  var p=document.createElement('p');p.innerHTML='——刚才划掉的，你看见了。<a href="'+BASE+'wiki/'+encodeURIComponent('圣殿机构')+'/">圣殿机构</a>的讨论页，有人留过话。';
+  main.appendChild(p);}});
+}
 })();

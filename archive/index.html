@@ -46,5 +46,21 @@ a{color:#b08d6a;text-decoration:none}
 <p>夜巡编辑<br><span class="b">周文金</span><br><span id="who"></span></p>
 <p class="foot">本镜像不设返回链接。条目涂黑处为调阅权限不足。</p>
 </div>
-<script>try{var u=localStorage.getItem('vigil-user');if(u){u=u.replace(/^"|"$/g,'');document.getElementById('who').textContent=u;}}catch(e){}</script>
+<script>
+var who='';
+try{var u=JSON.parse(localStorage.getItem('vigil-user')||'null');if(u&&u.name)who=u.name;}catch(e){}
+if(who)document.getElementById('who').textContent=who;
+var fired=false;
+function ending(){
+ if(fired||!who)return;fired=true;
+ setTimeout(function(){
+  try{localStorage.setItem('vigil-kicked',who)}catch(e){}
+  document.body.innerHTML='<div class="wrap" style="padding-top:18vh"><p class="logo">守灵夜百科</p><h2>待核名单</h2><p>夜巡编辑<br><span class="b">周文金</span><br><span id="who2"></span></p><p>该账号已记录。本镜像关闭。</p></div>';
+  document.getElementById('who2').textContent=who;
+  setTimeout(function(){location.href='../'},3500);
+ },2500);
+}
+addEventListener('scroll',function(){if(scrollY+innerHeight>document.body.scrollHeight-80)ending()});
+setTimeout(ending,45000);
+</script>
 </body></html>
