@@ -12,4 +12,4 @@ var who='';try{var u=JSON.parse(localStorage.getItem('vigil-user')||'null');if(u
 if(who)document.getElementById('who').textContent=who;
 var fired=false;function ending(){if(fired||!who)return;fired=true;setTimeout(function(){try{localStorage.setItem('vigil-kicked',who)}catch(e){}document.body.innerHTML='<main style="max-width:640px;margin:18vh auto;padding:24px;font-family:serif;line-height:2"><h1>守灵夜百科</h1><h2>待核名单</h2><p>夜巡编辑<br>周文金<br><span id="who2"></span></p><p>该账号已记录。本镜像关闭。</p></main>';document.getElementById('who2').textContent=who;setTimeout(function(){location.href='../../'},3500);},2500);}
 addEventListener('scroll',function(){if(scrollY+innerHeight>document.body.scrollHeight-80)ending()});setTimeout(ending,20000);
-</script><script src="../../assets/app.js?v=20261231d"></script></body></html>
+</script><script>try{if(!sessionStorage.getItem('vigil-archive-open'))location.replace('../')}catch(e){}</script><script src="../../assets/app.js?v=20261231d"></script></body></html>
