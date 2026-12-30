@@ -9,31 +9,22 @@ h1,h2{border-color:#3a372f}.box{border:1px solid #3a372f;padding:14px 16px;margi
 .box h2{margin-top:0}.muted{color:#8a8170;font-size:13px}
 </style></head>
 <body data-base="../" data-lang="zh"><header class="top"><a class="logo" href="./">守灵夜百科<small>Vigil Encyclopedia</small></a>
-<span style="margin-left:auto;color:#8a8170;font-size:13px">访客身份 · 未登录</span></header>
+<div class="search"><input id="q" placeholder="输入密语" autocomplete="off"><button class="search-btn" type="button" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg></button></div><span style="color:#8a8170;font-size:13px">访客身份 · 未登录</span></header>
 <div class="wrap"><nav class="side"><a href="./">首页</a></nav>
-<main><h1>守灵夜百科</h1><div class="sub">自由的百科全书 · 已有 6 篇条目</div>
-<section class="box" style="text-align:center;padding:36px 16px"><p class="muted">访客调阅须输入密语</p><input id="code" inputmode="numeric" autocomplete="off" placeholder="密语 / 数字密码" style="font-size:20px;padding:10px 14px;width:min(420px,90%);background:#100f0d;color:#cfc9ba;border:1px solid #3a372f;text-align:center;letter-spacing:.3em"><p><button id="go" style="padding:8px 28px;background:#2a2721;color:#cfc9ba;border:1px solid #3a372f;cursor:pointer">检索</button></p><p id="msg" class="muted"></p></section><div id="cols" style="display:none"><section class="box"><h2>典范条目</h2><p><a href="zhou/">周文金</a></p><p>记录员。最后修订停在<span class="b">求助未发出</span>之前。</p><p class="muted"><a href="zhou/">阅读全文</a></p></section>
-<div class="cols">
-<section class="box"><h2>你知道吗？</h2><ul><li><a href="lin/">林幽幻</a>条目中的「自愿」二字，笔迹与正文不同。</li><li><a href="chu/">楚以诺</a>的处置报告，没有附件。</li></ul></section>
-<section class="box"><h2>历史上的今天</h2><ul><li>12月18日03:07，<a href="zhou/">周文金</a>最后一次编辑。</li></ul></section>
-</div>
-<section class="box"><h2>新闻动态</h2><ul><li><a href="shengdian/">圣殿机构</a>条目新增未公开部分，调阅权限不足。</li><li><a href="liulang/">流浪者</a>条目修订：逆解魔法。</li></ul></section>
-<div class="cols">
-<section class="box"><h2>优良条目</h2><p><a href="shengdian/">圣殿机构</a></p><p>公开负责管理魔法与人类世界。</p></section>
-<section class="box"><h2>动态热门</h2><ol><li><a href="zhou/">周文金</a></li><li><a href="lin/">林幽幻</a></li><li><a href="list/">待核名单</a></li></ol></section>
-</div>
-<section class="box"><h2>每日图片</h2><p class="muted">图片调阅权限不足。</p></section>
-<section class="box"><h2>参与守灵夜百科</h2><p>访客不可编辑。</p></section>
-</div></main></div>
+<main><h1>守灵夜百科</h1><div class="sub">自由的百科全书 · 自由的百科全书</div>
+<p id="msg" class="muted"></p>
+<section class="box"><h2>典范条目</h2><p><a href="../wiki/%E6%A5%9A%E4%BB%A5%E8%AF%BA/">楚以诺</a></p><p>魔法界与魔法科学学术界的代表人物，推动魔法研究科学化、系统化。</p></section>
+<div class="cols"><section class="box"><h2>你知道吗？</h2><ul><li><a href="../wiki/%E5%9C%A3%E6%AE%BF%E6%9C%BA%E6%9E%84/">圣殿机构</a>负责管理魔法与人类世界。</li><li><a href="../wiki/%E6%B5%81%E6%B5%AA%E8%80%85/">流浪者</a>多年未再兴风作浪。</li></ul></section>
+<section class="box"><h2>历史上的今天</h2><ul><li>八大家并世，魔法为首。</li></ul></section></div>
+<section class="box"><h2>新闻动态</h2><ul><li>江川大学图书馆夜读区延长开放。</li><li>圣科院公布法术师资格考试安排。</li></ul></section>
+<div class="cols"><section class="box"><h2>优良条目</h2><p><a href="../wiki/%E5%9C%A3%E6%AE%BF%E6%9C%BA%E6%9E%84/">圣殿机构</a></p></section>
+<section class="box"><h2>动态热门</h2><ol><li><a href="../wiki/%E6%A5%9A%E4%BB%A5%E8%AF%BA/">楚以诺</a></li><li><a href="../wiki/%E5%9C%A3%E6%AE%BF%E6%9C%BA%E6%9E%84/">圣殿机构</a></li></ol></section></div>
+<section class="box"><h2>每日图片</h2><p class="muted">雾晨墓前，一烛一玫瑰。</p></section>
+</main></div>
 <footer>守灵夜百科 · 本页面最后修订于2026年12月18日</footer>
 <script>
-// 占位密语机制：数字密码，线索在别处（讨论/编辑历史），清单不放本页
-// 后续换密语改 CODE_HASH。hash 为简单混淆，非安全用途。
-var CODE_HASH=80522;
-function h(x){var n=0;for(var i=0;i<x.length;i++)n=(n*31+x.charCodeAt(i))%100000;return n}
-function unlock(){document.getElementById('cols').style.display='';try{sessionStorage.setItem('vigil-archive-open','1')}catch(e){}}
-try{if(sessionStorage.getItem('vigil-archive-open'))unlock()}catch(e){}
-function tryCode(){var v=document.getElementById('code').value.trim();if(h(v)===CODE_HASH){document.getElementById('msg').textContent='';unlock()}else{document.getElementById('msg').textContent='未找到与「'+v+'」相符的条目。'}}
-document.getElementById('go').onclick=tryCode;
-document.getElementById('code').addEventListener('keydown',function(e){if(e.key==='Enter')tryCode()});
+var MAP={47470: 'zhou', 81905: 'shengdian', 15332: 'lin', 99816: 'chu', 28381: 'liulang', 45015: 'list'};
+function goSearch(){var v=document.getElementById('q').value.trim();var n=0;for(var i=0;i<v.length;i++)n=(n*31+v.charCodeAt(i))%100000;var s=MAP[n];if(s){try{sessionStorage.setItem('vigil-archive-'+s,'1')}catch(e){}location.href=(document.body.dataset.base==='../'?'':'../')+s+'/';}else{var m=document.getElementById('msg');if(m)m.textContent='未找到与「'+v+'」相符的条目。';}}
+document.querySelector('.search-btn').onclick=goSearch;
+document.getElementById('q').addEventListener('keydown',function(e){if(e.key==='Enter')goSearch()});
 </script><script src="../assets/app.js?v=20261231d"></script></body></html>
