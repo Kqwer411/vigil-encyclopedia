@@ -342,7 +342,7 @@ if(foot&&!foot.dataset.full){
 }
 })();
 
-/* 维基式形式二：消歧义、研究书目、延伸阅读、规范控制 */
+/* 维基式形式二：研究书目、延伸阅读、规范控制 */
 (function(){
 "use strict";
 var BASE=(document.body&&document.body.dataset.base)||'';
@@ -350,12 +350,6 @@ if((document.body.dataset.lang||'zh')=='en')return;
 if(!/\/wiki\//.test(location.pathname)||/Special_|Category_/.test(decodeURIComponent(location.pathname)))return;
 var h1=document.querySelector('main h1');if(!h1)return;
 var title=h1.textContent.trim();
-var sub=document.querySelector('main .sub');
-if(sub&&!document.querySelector('.aboutline')){
- var p=document.createElement('p');p.className='aboutline';
- p.innerHTML='关于「'+title+'」的其他用法，请见<a href="'+BASE+'wiki/Special_AllPages/">'+title+'（消歧义）</a>。';
- sub.after(p);
-}
 document.querySelectorAll('main h2').forEach(function(h){
  if(h.textContent.trim()=='参考文献'){var n=h.nextElementSibling;if(n&&n.tagName=='OL')n.className='reflist'}
 });
@@ -383,7 +377,7 @@ if(!document.querySelector('.authority')){
 }
 })();
 
-/* 语言切换（2026-12-30）：仿维基，标题最右边语言按钮；无英文版显示暂不支持且不切换 */
+/* 语言切换（2026-12-30）：仿维基，标题最右边语言按钮；无其他语言版不显示按钮 */
 (function(){
 "use strict";
 var sel=document.querySelector("header.top select");
@@ -398,6 +392,7 @@ var supported=other.value&&other.value!=="#"&&other.value!=="en"&&other.value!==
 var curLabel=cur==="en"?"English":"中文";
 var otherLabel=cur==="en"?"中文":"English";
 sel.remove();
+if(!supported)return;
 var wrap=document.createElement("span");wrap.className="lang-wrap";
 var btn=document.createElement("button");btn.className="lang-btn";btn.type="button";
 btn.setAttribute("aria-haspopup","menu");btn.setAttribute("aria-expanded","false");
@@ -407,16 +402,8 @@ var menu=document.createElement("span");menu.className="lang-menu";menu.setAttri
 var curItem=document.createElement("span");curItem.className="lang-item lang-cur";
 curItem.innerHTML='<span class="lang-check">✓</span>'+curLabel;
 menu.appendChild(curItem);
-var otherItem;
-if(supported){
- otherItem=document.createElement("a");otherItem.className="lang-item";otherItem.href=other.value;
- otherItem.innerHTML='<span class="lang-check"></span>'+otherLabel;
-}else{
- otherItem=document.createElement("button");otherItem.type="button";
- otherItem.className="lang-item lang-unsupported";
- otherItem.innerHTML='<span class="lang-check"></span>'+otherLabel+'<span class="lang-note">'+(cur==="en"?"Not available":"暂不支持")+'</span>';
- otherItem.onclick=function(){close();alert(cur==="en"?"Not available":"暂不支持");};
-}
+var otherItem=document.createElement("a");otherItem.className="lang-item";otherItem.href=other.value;
+otherItem.innerHTML='<span class="lang-check"></span>'+otherLabel;
 menu.appendChild(otherItem);
 wrap.appendChild(btn);wrap.appendChild(menu);
 h1.classList.add("has-lang");h1.appendChild(wrap);
