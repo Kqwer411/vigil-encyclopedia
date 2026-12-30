@@ -261,22 +261,29 @@ function themeToggle(){
  head.appendChild(b);
 }
 function tocCollapse(){
- var toc=document.getElementById("toc");if(!toc||toc.querySelector("details"))return;
+ var toc=document.getElementById("toc");if(!toc)return;
  var head=toc.querySelector("b");
  var label=head?head.textContent.trim():(EN?"Contents":"目录");
- if(head)head.remove();
- var det=document.createElement("details");
- var sum=document.createElement("summary");sum.textContent=label;
- det.appendChild(sum);
- while(toc.firstChild)det.appendChild(toc.firstChild);
- toc.appendChild(det);
- det.open=false;
+ var backdrop=document.createElement("div");backdrop.className="toc-backdrop";
+ document.body.appendChild(backdrop);
+ var close=document.createElement("button");close.className="toc-close";close.type="button";
+ close.setAttribute("aria-label",EN?"Close":"关闭");close.textContent="\u00d7";
+ toc.appendChild(close);
+ function setOpen(open){
+  document.body.classList.toggle("toc-open",open);
+  var btn=document.querySelector(".toc-btn");
+  if(btn)btn.setAttribute("aria-expanded",open?"true":"false");
+ }
+ close.onclick=function(){setOpen(false)};
+ backdrop.onclick=function(){setOpen(false)};
+ toc.addEventListener("click",function(e){if(e.target.closest("a"))setOpen(false)});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape")setOpen(false)});
  var h1=document.querySelector("main h1");
  if(h1&&!document.querySelector(".toc-btn")){
   var btn=document.createElement("button");btn.className="toc-btn";btn.type="button";
-  btn.setAttribute("aria-label",label);btn.title=label;
+  btn.setAttribute("aria-label",label);btn.title=label;btn.setAttribute("aria-expanded","false");
   btn.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>';
-  btn.onclick=function(){det.open=!det.open;if(det.open)toc.scrollIntoView({behavior:"smooth",block:"start"})};
+  btn.onclick=function(){setOpen(!document.body.classList.contains("toc-open"))};
   h1.prepend(btn);
  }
 }
