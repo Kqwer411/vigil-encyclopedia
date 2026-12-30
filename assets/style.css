@@ -216,3 +216,19 @@ a.lang-item:hover{background:var(--soft);color:var(--link)}
 .lang-cur{font-weight:600;cursor:default}
 .lang-check{width:1em;flex:none;color:var(--link)}
 @media(max-width:760px){.lang-btn span{display:none}.lang-btn{padding:6px 8px}}
+
+/* 站内私信 */
+.pm-sec{margin-top:2em}
+.pm-box{border:1px solid var(--line);border-radius:8px;max-width:640px;overflow:hidden;background:var(--bg)}
+.pm-head{display:flex;gap:.7em;align-items:center;padding:.7em 1em;border-bottom:1px solid var(--line)}
+.pm-head small{display:block;color:var(--muted)}
+.pm-avatar{width:2.2em;height:2.2em;border-radius:50%;background:#36c;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.pm-log{max-height:420px;overflow-y:auto;padding:1em;display:flex;flex-direction:column;gap:.6em}
+.pm-msg{max-width:78%}
+.pm-msg.them{align-self:flex-start}.pm-msg.me{align-self:flex-end;text-align:right}
+.pm-bubble{display:inline-block;padding:.55em .8em;border-radius:14px;background:var(--soft);text-align:left;word-break:break-word}
+.pm-msg.me .pm-bubble{background:#36c;color:#fff}
+.pm-at{font-size:.78em;color:var(--muted);margin-top:.2em}
+.pm-form{display:flex;gap:.6em;padding:.7em;border-top:1px solid var(--line)}
+.pm-form textarea{background:var(--bg);color:var(--ink);flex:1;resize:vertical;font:inherit;padding:.5em;border:1px solid var(--line);border-radius:6px}
+.pm-form button{align-self:flex-end;padding:.55em 1.2em;border:0;border-radius:6px;background:#36c;color:#fff;cursor:pointer;font:inherit}

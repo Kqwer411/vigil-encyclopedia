@@ -302,9 +302,7 @@ themeToggle();tocCollapse();infoboxPlace();
 topbar();articleTools();loginPage();createPage();myPage();
 })();
 
-/* 条目页尾（2026-12-31 克制版）：外部链接只给真有对应站的条目；
-   书目类只显示正文真有的，不再通用注入；
-   通用导航模板已删。 */
+/* 条目形式要素：外部链接、导航模板、完整页脚 */
 (function(){
 "use strict";
 var BASE=(document.body&&document.body.dataset.base)||'';
@@ -315,29 +313,21 @@ var isEntry=/\/wiki\//.test(path)&&!/Special_|Category_/.test(decodeURIComponent
 function a(href,text){return '<a href="'+href+'">'+text+'</a>'}
 var main=document.querySelector('main');
 var cat=document.querySelector('.catline');
-/* 参考文献列表样式（正文真有才生效） */
-document.querySelectorAll('main h2').forEach(function(h){
- if(h.textContent.trim()=='参考文献'){var n=h.nextElementSibling;if(n&&n.tagName=='OL')n.className='reflist'}
-});
-if(isEntry&&main&&cat&&!document.querySelector('.extlinks')){
- var h1=document.querySelector('main h1');
- var title=h1?h1.textContent.trim():'';
- var EXT={
-  '太初经':[BASE+'bajia/','玄典电子化计划','太初经原文与译注'],
-  '清墟象数':[BASE+'bajia/','玄典电子化计划','清墟象数三卷原文与译注'],
-  '八大家':[BASE+'bajia/','玄典电子化计划','八大家经传原文与译注'],
-  '玄典电子化计划':[BASE+'bajia/','玄典电子化计划','经传原文检索'],
-  '清心本经':[BASE+'canon/','清心本经','中文、英文、斋语三版经文'],
-  '古约':[BASE+'canon/','清心本经','古约经文，中文、英文、斋语三版'],
-  '新编':[BASE+'canon/','清心本经','新编经文，中文、英文、斋语三版'],
-  '清墟经':[BASE+'qingxu/','清墟经','原文、译文与历代批注']
- };
- var hit=EXT[title];
- if(hit){
-  var ext=document.createElement('div');ext.className='extlinks';
-  ext.innerHTML='<h2>外部链接</h2><ul><li>'+a(hit[0],hit[1])+'，'+hit[2]+'</li></ul>';
-  cat.before(ext);
- }
+if(isEntry&&main&&cat&&!document.querySelector('.navbox')){
+ var ext=document.createElement('div');ext.className='extlinks';
+ ext.innerHTML='<h2>外部链接</h2><ul><li>'+a(BASE+'bajia/','玄典电子化计划')+'，太初经、清墟象数与八大家经传原文</li><li>'+a(BASE+'canon/','清心本经')+'，中文、英文、斋语三版经文</li><li>'+a(BASE+'qingxu/','清墟经')+'，原文、译文与历代批注</li></ul>';
+ cat.before(ext);
+ var nav=document.createElement('table');nav.className='navbox';
+ var W=BASE+'wiki/';
+ function L(t){return a(W+encodeURIComponent(t)+'/',t)}
+ nav.innerHTML='<tr><th colspan="2"><span class="navbox-tools">'+L('Special_AllPages').replace('Special_AllPages','查')+' · '+a(W+'Special_Random/','论')+' · '+a(W+'Special_Categories/','编')+'</span>魔法与经传 <span class="navbox-toggle">[展开]</span></th></tr>'
+ +'<tr class="navbox-body"><td class="navbox-group">总论</td><td>'+L('魔法')+' · '+L('魔法哲学')+' · '+L('魔法史')+' · '+L('八大家')+' · '+L('咒语')+'</td></tr>'
+ +'<tr class="navbox-body"><td class="navbox-group">经传</td><td>'+L('太初经')+' · '+L('清心本经')+' · '+L('圣殿机构')+'</td></tr>'
+ +'<tr class="navbox-body"><td class="navbox-group">门类</td><td>'+L('元素魔法')+' · '+L('占卜')+' · '+L('仪式魔法')+' · '+L('医疗')+'</td></tr>';
+ cat.after(nav);
+ var tg=nav.querySelector('.navbox-toggle'),open=true;
+ tg.style.cursor='pointer';
+ tg.onclick=function(){open=!open;nav.querySelectorAll('.navbox-body').forEach(function(r){r.style.display=open?'':'none'});tg.textContent=open?'[展开]':'[折叠]'};
 }
 var foot=document.querySelector('footer');
 if(foot&&!foot.dataset.full){
@@ -349,6 +339,41 @@ if(foot&&!foot.dataset.full){
  +'<p>本站的全部文字除另有注明外，采用署名—相同方式共享授权；引用本站条目时请注明出处。图片与经传原文的权利归各自编者所有。</p>'
  +'<p class="footlinks">'+F('隐私政策')+' '+F('关于')+' '+F('免责声明')+' '+F('联系我们')+' '+F('行为准则')+' '+F('开发者')+' '+F('统计')+' '+F('Cookie声明')+' '+a(BASE,'移动版视图')+'</p>'
  +'<p class="footbadges"><span class="badge">守灵夜百科<br><small>VIGIL ENCYCLOPEDIA</small></span><span class="badge">玄典电子化计划<br><small>CLASSICS ONLINE</small></span></p>';
+}
+})();
+
+/* 维基式形式二：研究书目、延伸阅读、规范控制 */
+(function(){
+"use strict";
+var BASE=(document.body&&document.body.dataset.base)||'';
+if((document.body.dataset.lang||'zh')=='en')return;
+if(!/\/wiki\//.test(location.pathname)||/Special_|Category_/.test(decodeURIComponent(location.pathname)))return;
+var h1=document.querySelector('main h1');if(!h1)return;
+var title=h1.textContent.trim();
+document.querySelectorAll('main h2').forEach(function(h){
+ if(h.textContent.trim()=='参考文献'){var n=h.nextElementSibling;if(n&&n.tagName=='OL')n.className='reflist'}
+});
+var cat=document.querySelector('.catline');if(!cat)return;
+function sec(cls,head,items){
+ if(document.querySelector('.'+cls))return;
+ var d=document.createElement('div');d.className=cls;
+ d.innerHTML='<h2>'+head+'</h2><ul>'+items.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul>';
+ cat.before(d);
+}
+sec('biblio','研究书目',[
+ '<a href="'+BASE+'bajia/">玄典电子化计划</a>所收经传原文与译注',
+ '<a href="'+BASE+'canon/">清心本经</a>中文、英文、斋语三版',
+ '<a href="'+BASE+'qingxu/">清墟经</a>原文、译文与历代批注']);
+sec('further','延伸阅读',[
+ '<a href="'+BASE+'wiki/'+encodeURIComponent('魔法哲学')+'/">魔法哲学</a>，相关概念的讨论',
+ '<a href="'+BASE+'wiki/'+encodeURIComponent('魔法史')+'/">魔法史</a>，历史脉络与分期',
+ '<a href="'+BASE+'wiki/'+encodeURIComponent('八大家')+'/">八大家</a>，各家学派与名作']);
+if(!document.querySelector('.authority')){
+ var t=document.createElement('table');t.className='navbox authority';
+ t.innerHTML='<tr><th colspan="2"><span class="navbox-tools">查 · 论 · 编</span>规范控制</th></tr>'
+ +'<tr><td class="navbox-group">守灵夜</td><td>'+title+'</td></tr>'
+ +'<tr><td class="navbox-group">玄典</td><td><a href="'+BASE+'bajia/">原文检索</a></td></tr>';
+ cat.after(t);
 }
 })();
 
@@ -386,4 +411,56 @@ function close(){menu.hidden=true;btn.setAttribute("aria-expanded","false");}
 btn.onclick=function(e){e.stopPropagation();var open=menu.hidden;menu.hidden=!open;btn.setAttribute("aria-expanded",open?"true":"false");};
 document.addEventListener("click",function(e){if(!wrap.contains(e.target))close();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
+})();
+
+/* 站内私信（2026-12-31）：联系我们页留账号，登录后可私信。
+   CONTACT_ACCOUNT 为可配置占位：账号留谁待 Xian 定，改 name/seed 即可，不写死剧情。 */
+(function(){
+"use strict";
+if((document.body.dataset.lang||'zh')=='en')return;
+var CONTACT_ACCOUNT={name:"夜巡编辑",role:"编者",lastActive:"",seed:[
+ {from:"them",text:"条目讹误请附出处一并说明。",at:""}
+]};
+var BASE=(document.body&&document.body.dataset.base)||'';
+function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var user=ls("vigil-user",null);
+var contactUrl=BASE+'wiki/Special_'+encodeURIComponent('联系我们')+'/#pm';
+/* 顶栏：登录后加私信入口 */
+if(user){var ub=document.querySelector('.userbox');if(ub){var a=document.createElement('a');a.href=contactUrl;a.textContent='私信';ub.insertBefore(a,ub.lastElementChild);}}
+var isContact=/Special_/.test(decodeURIComponent(location.pathname))&&decodeURIComponent(location.pathname).indexOf('联系我们')>-1;
+if(!isContact)return;
+var main=document.querySelector('main');if(!main)return;
+var sec=document.createElement('section');sec.id='pm';sec.className='pm-sec';
+if(!user){
+ sec.innerHTML='<h2>站内私信</h2><p>维护者账号：<b>'+esc(CONTACT_ACCOUNT.name)+'</b>（'+esc(CONTACT_ACCOUNT.role)+'）。登录后可通过站内私信联系。</p>'
+  +'<p><a href="'+BASE+'wiki/Special_UserLogin/?returnto='+encodeURIComponent(location.pathname+'#pm')+'">登录</a> · <a href="'+BASE+'wiki/Special_CreateAccount/">创建账号</a></p>';
+ main.appendChild(sec);return;
+}
+var key='vigil-pm-'+user.name+'-'+CONTACT_ACCOUNT.name;
+var hist=ls(key,null);
+if(!hist){hist=CONTACT_ACCOUNT.seed.slice();set(key,hist);}
+sec.innerHTML='<h2>站内私信</h2>'
+ +'<div class="pm-box"><div class="pm-head"><span class="pm-avatar">'+esc(CONTACT_ACCOUNT.name.charAt(0))+'</span><span><b>'+esc(CONTACT_ACCOUNT.name)+'</b><small>'+esc(CONTACT_ACCOUNT.role)+(CONTACT_ACCOUNT.lastActive?' · 最后活跃 '+esc(CONTACT_ACCOUNT.lastActive):'')+'</small></span></div>'
+ +'<div class="pm-log" role="log" aria-label="与'+esc(CONTACT_ACCOUNT.name)+'的聊天记录"></div>'
+ +'<form class="pm-form"><textarea rows="2" placeholder="发送私信…" aria-label="私信内容"></textarea><button type="submit">发送</button></form></div>';
+main.appendChild(sec);
+var log=sec.querySelector('.pm-log');
+function render(){
+ log.innerHTML=hist.map(function(m){
+  return '<div class="pm-msg '+(m.from==='me'?'me':'them')+'"><div class="pm-bubble">'+esc(m.text).replace(/\n/g,'<br>')+'</div>'
+   +(m.at?'<div class="pm-at">'+esc(m.at)+'</div>':'')+'</div>';
+ }).join('')||'<p class="muted">暂无聊天记录。</p>';
+ log.scrollTop=log.scrollHeight;
+}
+render();
+sec.querySelector('.pm-form').addEventListener('submit',function(e){
+ e.preventDefault();
+ var ta=sec.querySelector('textarea'),text=ta.value.trim();if(!text)return;
+ var now=new Date(),pad=function(n){return String(n).padStart(2,'0')};
+ hist.push({from:'me',text:text,at:now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate())+' '+pad(now.getHours())+':'+pad(now.getMinutes())});
+ set(key,hist);ta.value='';render();ta.focus();
+});
+if(location.hash==='#pm')sec.scrollIntoView();
 })();
