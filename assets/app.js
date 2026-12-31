@@ -172,7 +172,7 @@ function articleTools(){
   var title=h1.innerText.trim();
   var m=document.body.innerText.match(/最后修订于(\d+年\d+月\d+日)/);
   if(kind==="talk"){
-   var traces={"圣殿机构":"<p><b>用户ID 1007</b>：这一条的来源我核了三遍，第三遍对不上。先别改，我去问记录员。</p><p class=\"muted\">2026年12月17日 02:31</p><p><b>用户ID 1007</b>：排班表我更新了。2049这周三夜班，谁跟他换一下？</p><p class=\"muted\">2026年12月18日 03:04</p><p><b>用户ID 2049</b>：换不了，我周三有课。阵图那条的出处我补在草稿里了，麻烦1007看一眼。</p><p class=\"muted\">2026年12月18日 03:07</p>","魔法史":"<p><b>用户ID 1007</b>：近代那一段年份对不上，十一年的引用都指向同一本书。先标存疑。</p><p class=\"muted\">2026年12月16日 01:58</p>","太籁语":"<p><b>用户ID 2049</b>：读音表第三行我校过了，声母韵母拆开是对的。</p><p class=\"muted\">2026年12月15日 23:41</p>","咒语":"<p><b>用户ID 1007</b>：网络咒语那节引用太少，先留着，别删。</p><p class=\"muted\">2026年12月17日 00:22</p>"};
+   var traces={"圣殿机构":"<p><b>用户ID 1007</b>：这一条的来源我核了三遍，第三遍对不上。先别改，我去问记录员。</p><p class=\"muted\">2026年12月17日 02:31</p><p><b>用户ID 1007</b>：排班表我更新了。2049这周三夜班，谁跟他换一下？</p><p class=\"muted\">2026年12月18日 03:04</p><p><b>用户ID 2049</b>：换不了，我周三有课。阵图那条的出处我补在草稿里了，麻烦1007看一眼。</p><p class=\"muted\">2026年12月18日 03:07</p><p><b>用户ID 1007</b>：下周排班发群里了，夜宵还是那家。</p><p class=\"muted\">2026年12月25日 23:12</p>","魔法史":"<p><b>用户ID 1007</b>：近代那一段年份对不上，十一年的引用都指向同一本书。先标存疑。</p><p class=\"muted\">2026年12月16日 01:58</p>","太籁语":"<p><b>用户ID 2049</b>：读音表第三行我校过了，声母韵母拆开是对的。</p><p class=\"muted\">2026年12月15日 23:41</p>","咒语":"<p><b>用户ID 1007</b>：网络咒语那节引用太少，先留着，别删。</p><p class=\"muted\">2026年12月17日 00:22</p><p><b>用户ID 2049</b>：仪式那节我认领了，阵图也归我。别的我看不懂。</p><p class=\"muted\">2026年12月16日 22:40</p>"};
    d.innerHTML="<h2>"+esc(T.discussion)+"："+esc(title)+"</h2>"+(traces[title]||("<p>"+(EN?"There is no discussion on this page yet.":"本页面尚无讨论。")+"</p>"))+"<p>"+(u?"":'<a href="'+url("Special_UserLogin")+'">'+T.login+"</a>")+"</p>";
   }else{
    d.innerHTML="<h2>"+esc(T.history)+"："+esc(title)+"</h2><ul><li>2026年12月18日 03:07 · <b>用户ID 2049</b> · 小编辑（摘要：校对）</li><li>2026年12月18日 02:59 · <b>用户ID 1007</b> · 回退一处无来源增补</li><li>2026年12月17日 02:31 · <b>用户ID 1007</b> · 增补来源</li><li>"+(m?esc(m[1]):"")+" · 守夜人 · 模板维护</li></ul>";
@@ -396,8 +396,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
 if((document.body.dataset.lang||'zh')=='en')return;
 var CONTACT_ACCOUNT={name:"夜巡编辑",role:"编者",lastActive:"",seed:[
  {from:"them",text:"条目讹误请附出处一并说明。",at:"2026-12-18 03:12"},
- {from:"them",text:"排班表在群公告里，夜班提前一天说。",at:"2026-12-19 02:47"},
- {from:"them",text:"草稿箱里有几条没发出去的，你要是校对，顺手看看。",at:"2026-12-19 02:48"}
+ {from:"them",text:"草稿我看了。出处那行，先别往条目里填。",at:"2026-12-18 03:12"}
 ]};
 var BASE=(document.body&&document.body.dataset.base)||'';
 function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
@@ -439,8 +438,8 @@ sec.querySelector('.pm-form').addEventListener('submit',function(e){
  var now=new Date(),pad=function(n){return String(n).padStart(2,'0')};
  hist.push({from:'me',text:text,at:now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate())+' '+pad(now.getHours())+':'+pad(now.getMinutes())});
  set(key,hist);ta.value='';render();ta.focus();
- if(!hist.some(function(m){return m.from==='them'&&m.text.indexOf('archive/')>-1})){
-  setTimeout(function(){hist.push({from:'them',text:'你搜过2049校对的那条吗。\narchive/ 这个地址我没见过，你从哪看见的？',at:''});set(key,hist);render();},1600);
+ if(!hist.some(function(m){return m.from==='them'&&m.text.indexOf('档号')>-1})){
+  setTimeout(function(){hist.push({from:'them',text:'你搜过他名字吗。\n内部版不在这边搜。名字后面跟档号，档号是他最后编辑的时间。',at:''});set(key,hist);render();},1600);
  }
 });
 if(location.hash==='#pm')sec.scrollIntoView();
@@ -478,37 +477,46 @@ setTimeout(function(){
 },2800);
 })();
 
-/* 主线链（2026-12-31）：首页SOS→魔法世界与普通世界互不干涉及信息保密协议→讨论痕迹→私信→archive→名单踢出 */
+/* 主线（分支 script-v2 新剧本）：正常首页→协议划字→讨论排班痕迹→私信暗示档号→搜关键词+数字进内部版→名单→回首页新闻 */
 (function(){
 "use strict";
-if(location.hash==='#vigil-reset'){try{localStorage.removeItem('vigil-kicked')}catch(e){}}
-var kicked=null;try{kicked=localStorage.getItem('vigil-kicked')}catch(e){}
-var leaked0=false;try{leaked0=!!localStorage.getItem('vigil-leaked')}catch(e){} if(kicked&&!leaked0&&location.pathname.indexOf('/archive')<0){
- document.body.innerHTML='<main style="max-width:640px;margin:18vh auto;padding:24px;font-family:serif;line-height:2"><h1>守灵夜百科</h1><p>账号 <b></b> 已列入待核名单。</p><p>本镜像不再对该账号开放。</p><p style="color:#888">条目不存在。</p></main>';
- document.querySelector('b').textContent=kicked;return;
-}
+if(location.hash==='#vigil-reset'){try{localStorage.removeItem('vigil-kicked');localStorage.removeItem('vigil-leaked')}catch(e){}}
 var BASE=(document.body&&document.body.dataset.base)||'';
-/* 首页：正常栏目；触发后新闻动态多一条 */
-if(!/\/wiki\/|\/en\/|\/archive/.test(location.pathname)){
- var leaked=false;try{leaked=!!localStorage.getItem('vigil-leaked')}catch(e){}
- if(leaked){
-  var boxes=document.querySelectorAll('.home-grid .box');
-  boxes.forEach(function(box){var h=box.querySelector('h2');if(h&&h.textContent.indexOf('新闻')>-1){var ul=box.querySelector('ul');if(ul&&!ul.querySelector('.leak-news')){var li=document.createElement('li');li.className='leak-news';li.textContent='圣殿机构内部档案疑似外泄，联合调查组已介入，相关系统紧急维护中。';ul.insertBefore(li,ul.firstChild);}}});
+/* 结局后：首页新闻动态首条 */
+try{
+ if(localStorage.getItem('vigil-leaked')&&!/\/wiki\/|\/en\/|\/archive/.test(location.pathname)){
+  document.querySelectorAll('.home-grid .box,.box').forEach(function(box){
+   var h=box.querySelector('h2');if(!h||h.textContent.indexOf('新闻')<0)return;
+   if(box.querySelector('.leak-news'))return;
+   var ul=box.querySelector('ul');if(!ul)return;
+   var li=document.createElement('li');li.className='leak-news';
+   li.textContent='圣殿内部档案疑似外泄，联合调查组介入，相关系统紧急维护。';
+   ul.insertBefore(li,ul.firstChild);
+  });
  }
+}catch(e){}
+/* 顶栏搜索：关键词+数字档号 → 内部版对应栏目（重复他的调阅） */
+var MAP={98620:'zhou',37482:'shengdian',61789:'lin',6128:'chu',12460:'liulang',18270:'list'};
+function tryArchive(raw){
+ var v=String(raw||'').replace(/[\s+＋:：]/g,'');var n=0;
+ for(var i=0;i<v.length;i++)n=(n*31+v.charCodeAt(i))%100000;
+ var slug=MAP[n];if(!slug)return false;
+ try{sessionStorage.setItem('vigil-archive-'+slug,'1')}catch(e){}
+ location.href=BASE+'archive/'+slug+'/';return true;
 }
-/* 魔法世界与普通世界互不干涉及信息保密协议页：划字恢复 */
+document.querySelectorAll('input#q,input[name="q"],.search input').forEach(function(inp){
+ inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&tryArchive(inp.value)){e.preventDefault();e.stopPropagation();}},true);
+ var btn=inp.parentElement&&inp.parentElement.querySelector('button');
+ if(btn)btn.addEventListener('click',function(e){if(tryArchive(inp.value)){e.preventDefault();e.stopPropagation();}},true);
+});
+/* 协议页：划字恢复，不解释 */
 var path='';try{path=decodeURIComponent(location.pathname)}catch(e){}
 if(path.indexOf('魔法世界与普通世界互不干涉及信息保密协议')>-1){
  var main=document.querySelector('main');if(!main)return;
  var words=main.querySelectorAll('.glitch-word');
- function strike(){
-  words.forEach(function(w,i){setTimeout(function(){w.style.textDecoration='line-through';w.style.color='#b03a2e'},i*350);
-   setTimeout(function(){w.style.textDecoration='';w.style.color=''},i*350+1400);});
- }
+ function strike(){words.forEach(function(w,i){setTimeout(function(){w.style.textDecoration='line-through';w.style.color='#b03a2e'},i*350);
+  setTimeout(function(){w.style.textDecoration='';w.style.color=''},i*350+1400);});}
  setTimeout(strike,900);
- var done=false;
- addEventListener('scroll',function(){if(!done&&scrollY>120){done=true;strike();
-  var p=document.createElement('p');p.innerHTML='';
-  main.appendChild(p);}});
+ var done=false;addEventListener('scroll',function(){if(!done&&scrollY>120){done=true;strike();}});
 }
 })();
