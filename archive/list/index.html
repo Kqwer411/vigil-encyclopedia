@@ -4,12 +4,12 @@
 <body data-base="../../" data-lang="zh"><header class="top"><a class="logo" href="../">守灵夜百科<small>Vigil Encyclopedia</small></a>
 <div class="search"><input id="q" placeholder="搜索…" autocomplete="off"><button class="search-btn" type="button" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg></button></div><span style="color:#8a8170;font-size:13px">访客身份 · 未登录</span></header>
 <div class="wrap"><nav class="side"><a href="../">首页</a></nav>
-<main><h1>待核名单</h1><div class="sub">守灵夜百科，自由的百科全书</div><p id="msg" class="muted"></p><div class="article-body"><p>夜巡编辑<br><span class=b>周文金</span><br><span id=who></span></p><p>本镜像不设返回链接。条目涂黑处为调阅权限不足。</p></div></main></div>
+<main><h1>待核名单</h1><div class="sub">守灵夜百科，自由的百科全书</div><p id="msg" class="muted"></p><div class="article-body"><table><tr><th>用户ID</th><th>状态</th></tr><tr><td>1007</td><td>待核</td></tr><tr><td>2049</td><td>待核</td></tr><tr><td id=who></td><td>待核</td></tr></table></div></main></div>
 <footer>守灵夜百科 · 本页面最后修订于2026年12月18日</footer>
 <script>
 var who='';try{var u=JSON.parse(localStorage.getItem('vigil-user')||'null');if(u&&u.name)who=u.name;}catch(e){}
 if(who)document.getElementById('who').textContent=who;
-var fired=false;function ending(){if(fired||!who)return;fired=true;setTimeout(function(){try{localStorage.setItem('vigil-leaked','1');localStorage.removeItem('vigil-kicked')}catch(e){}document.body.innerHTML='<main style="max-width:640px;margin:18vh auto;padding:24px;font-family:serif;line-height:2"><h1>守灵夜百科</h1><h2>待核名单</h2><p>夜巡编辑<br>周文金<br><span id="who2"></span></p><p>调阅记录已同步。</p></main>';document.getElementById('who2').textContent=who;setTimeout(function(){location.href='../../'},3500);},2500);}
+var fired=false;function ending(){if(fired||!who)return;fired=true;setTimeout(function(){try{localStorage.setItem('vigil-leaked','1')}catch(e){}setTimeout(function(){location.href='../../'},1200);},2500);}
 addEventListener('scroll',function(){if(scrollY+innerHeight>document.body.scrollHeight-80)ending()});setTimeout(ending,20000);
 </script><script>try{if(!sessionStorage.getItem('vigil-archive-list'))location.replace('../')}catch(e){}</script>
 <script>
