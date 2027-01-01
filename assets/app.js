@@ -389,59 +389,78 @@ document.addEventListener("click",function(e){if(!wrap.contains(e.target))close(
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
 })();
 
-/* 站内私信（2026-12-31）：联系我们页留账号，登录后可私信。
-   CONTACT_ACCOUNT 为可配置占位：账号留谁待 Xian 定，改 name/seed 即可，不写死剧情。 */
+/* 站内私信（先工具后内容，2027-01-02）：联系人、记录、预设点选全部来自
+   assets/tools-data.js 的 pm.contacts，现为空。无自由输入。 */
 (function(){
 "use strict";
 if((document.body.dataset.lang||'zh')=='en')return;
-var CONTACT_ACCOUNT={name:"admin",role:"编者",lastActive:"",seed:[
- {from:"them",text:"条目讹误请附出处一并说明。",at:"2026-12-18 03:12"},
- {from:"them",text:"草稿我看了。出处那行，先别往条目里填。",at:"2026-12-18 03:12"}
-]};
 var BASE=(document.body&&document.body.dataset.base)||'';
 function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var user=ls("vigil-user",null);
 var contactUrl=BASE+'wiki/Special_'+encodeURIComponent('联系我们')+'/#pm';
-/* 顶栏：登录后加私信入口 */
 if(user){var ub=document.querySelector('.userbox');if(ub){var a=document.createElement('a');a.href=contactUrl;a.textContent='私信';ub.insertBefore(a,ub.lastElementChild);}}
 var isContact=/Special_/.test(decodeURIComponent(location.pathname))&&decodeURIComponent(location.pathname).indexOf('联系我们')>-1;
 if(!isContact)return;
 var main=document.querySelector('main');if(!main)return;
 var sec=document.createElement('section');sec.id='pm';sec.className='pm-sec';
-if(!user){
- sec.innerHTML='<h2>站内私信</h2><p>维护者账号：<b>'+esc(CONTACT_ACCOUNT.name)+'</b>（'+esc(CONTACT_ACCOUNT.role)+'）。登录后可通过站内私信联系。</p>'
-  +'<p><a href="'+BASE+'wiki/Special_UserLogin/?returnto='+encodeURIComponent(location.pathname+'#pm')+'">登录</a> · <a href="'+BASE+'wiki/Special_CreateAccount/">创建账号</a></p>';
- main.appendChild(sec);return;
-}
-var key='vigil-pm-'+user.name+'-'+CONTACT_ACCOUNT.name;
-var hist=ls(key,null);
-if(!hist){hist=CONTACT_ACCOUNT.seed.slice();set(key,hist);}
-sec.innerHTML='<h2>站内私信</h2>'
- +'<div class="pm-box"><div class="pm-head"><span class="pm-avatar">'+esc(CONTACT_ACCOUNT.name.charAt(0))+'</span><span><b>'+esc(CONTACT_ACCOUNT.name)+'</b><small>'+esc(CONTACT_ACCOUNT.role)+(CONTACT_ACCOUNT.lastActive?' · 最后活跃 '+esc(CONTACT_ACCOUNT.lastActive):'')+'</small></span></div>'
- +'<div class="pm-log" role="log" aria-label="与'+esc(CONTACT_ACCOUNT.name)+'的聊天记录"></div>'
- +'<div class="pm-choices"><button type="button" data-q="阵图那条的出处，找到了吗。">阵图那条的出处，找到了吗。</button> <button type="button" data-q="2049 还在排班吗。">2049 还在排班吗。</button> <button type="button" data-q="留言区那串数字是什么。">留言区那串数字是什么。</button></div></div>';
 main.appendChild(sec);
-var log=sec.querySelector('.pm-log');
-function render(){
- log.innerHTML=hist.map(function(m){
-  return '<div class="pm-msg '+(m.from==='me'?'me':'them')+'"><div class="pm-bubble">'+esc(m.text).replace(/(archive\/?)/g,'<a href="'+BASE+'archive/">$1</a>').replace(/\n/g,'<br>')+'</div>'
-   +(m.at?'<div class="pm-at">'+esc(m.at)+'</div>':'')+'</div>';
- }).join('')||'<p class="muted">暂无聊天记录。</p>';
- log.scrollTop=log.scrollHeight;
+if(!user){
+ sec.innerHTML='<h2>站内私信</h2><p>登录后可通过站内私信联系编者。</p>'
+  +'<p><a href="'+BASE+'wiki/Special_UserLogin/?returnto='+encodeURIComponent(location.pathname+'#pm')+'">登录</a> · <a href="'+BASE+'wiki/Special_CreateAccount/">创建账号</a></p>';
+ return;
 }
-render();
-sec.querySelectorAll('.pm-choices button').forEach(function(b){b.onclick=function(){
- var text=b.dataset.q;
- var now=new Date(),pad=function(n){return String(n).padStart(2,'0')};
- hist.push({from:'me',text:text,at:now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate())+' '+pad(now.getHours())+':'+pad(now.getMinutes())});
- set(key,hist);render();
- if(!hist.some(function(m){return m.from==='them'&&m.text.indexOf('档号')>-1})){
-  setTimeout(function(){hist.push({from:'them',text:'你搜过他名字吗。\n内部版不在这边搜。名字后面跟档号，档号是他最后编辑的时间。',at:''});set(key,hist);render();},1600);
+function render(contacts){
+ if(!contacts.length){
+  sec.innerHTML='<h2>站内私信</h2><p class="muted">暂无联系人。</p>';return;}
+ var cur=0;
+ sec.innerHTML='<h2>站内私信</h2><div class="pm-contacts"></div><div class="pm-box"></div>';
+ var listEl=sec.querySelector('.pm-contacts'),box=sec.querySelector('.pm-box');
+ function key(c){return 'vigil-pm-'+user.name+'-'+(c.id||c.name)}
+ function hist(c){var h=ls(key(c),null);if(!h){h=(c.history||[]).slice();set(key(c),h)}return h}
+ function drawList(){
+  listEl.innerHTML='';
+  contacts.forEach(function(c,i){
+   var b=document.createElement('button');b.type='button';b.textContent=c.name||'';
+   if(i===cur)b.style.fontWeight='bold';
+   b.onclick=function(){cur=i;drawList();drawBox()};
+   listEl.appendChild(b);listEl.appendChild(document.createTextNode(' '));});
  }
-};});
-if(location.hash==='#pm')sec.scrollIntoView();
+ function drawBox(){
+  var c=contacts[cur],h=hist(c);
+  box.innerHTML='<div class="pm-head"><span class="pm-avatar">'+esc((c.name||'?').charAt(0))+'</span><span><b>'+esc(c.name)+'</b><small>'+esc(c.role||'')+(c.lastActive?' · 最后活跃 '+esc(c.lastActive):'')+'</small></span></div>'
+   +'<div class="pm-log" role="log" aria-label="聊天记录"></div><div class="pm-choices"></div>';
+  var log=box.querySelector('.pm-log');
+  function drawLog(){
+   log.innerHTML=h.map(function(m){
+    return '<div class="pm-msg '+(m.from==='me'?'me':'them')+'"><div class="pm-bubble">'+esc(m.text).replace(/\n/g,'<br>')+'</div>'
+     +(m.at?'<div class="pm-at">'+esc(m.at)+'</div>':'')+'</div>';
+   }).join('')||'<p class="muted">暂无聊天记录。</p>';
+   log.scrollTop=log.scrollHeight;
+  }
+  drawLog();
+  var ch=box.querySelector('.pm-choices');
+  (c.choices||[]).forEach(function(choice){
+   var b=document.createElement('button');b.type='button';b.textContent=choice.text;
+   b.onclick=function(){
+    var now=new Date(),pad=function(n){return String(n).padStart(2,'0')};
+    h.push({from:'me',text:choice.text,at:now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate())+' '+pad(now.getHours())+':'+pad(now.getMinutes())});
+    set(key(c),h);drawLog();
+    if(choice.reply){setTimeout(function(){h.push({from:'them',text:choice.reply,at:''});set(key(c),h);drawLog()},1600);}
+   };
+   ch.appendChild(b);ch.appendChild(document.createTextNode(' '));});
+ }
+ drawList();drawBox();
+ if(location.hash==='#pm')sec.scrollIntoView();
+}
+if(window.VIGIL_TOOLS){render((VIGIL_TOOLS.pm&&VIGIL_TOOLS.pm.contacts)||[])}
+else{
+ var sc=document.createElement('script');sc.src=BASE+'assets/tools-data.js?v=20270102b';
+ sc.onload=function(){render((window.VIGIL_TOOLS&&VIGIL_TOOLS.pm&&VIGIL_TOOLS.pm.contacts)||[])};
+ sc.onerror=function(){render([])};
+ document.head.appendChild(sc);
+}
 })();
 
 /* 开发者页（2026-12-31）：首次打开短暂显示团队，随后诡异抖闪抹掉，只剩正在维护；之后再进也只维护。 */
@@ -520,43 +539,18 @@ if(path.indexOf('魔法世界与普通世界互不干涉及信息保密协议')>
 }
 })();
 
-/* 2027-01-02 新梳理：清心=教派包装/传讯密码本，周文梦破译一部分；
-   公共留言区姐弟以清墟经为密码本；清心与清墟无关系，各自栏目不写关系。 */
+/* 沟通工具入口（先工具后内容，2027-01-02）：只留工具直达与页脚入口，
+   不注入任何剧情内容；内容在 assets/tools-data.js 构思好后再填。 */
 (function(){
 "use strict";
 var BASE=(document.body&&document.body.dataset.base)||'';
-var path='';try{path=decodeURIComponent(location.pathname)}catch(e){path=location.pathname}
-var main=document.querySelector('main');
-function stripRelation(other){
- if(!main)return;
- main.querySelectorAll('p,li').forEach(function(el){
-  if(el.textContent.indexOf(other)>-1&&/关系|对应|互文|同源|姐妹篇/.test(el.textContent))el.remove();});
-}
-function appendSec(title,html){
- if(!main||main.querySelector('[data-vigil="'+title+'"]'))return;
- var s=document.createElement('section');s.dataset.vigil=title;
- s.innerHTML='<h2>'+title+'</h2>'+html;main.appendChild(s);
-}
-if(path.indexOf('/wiki/清心本经')>-1){
- stripRelation('清墟经');
- appendSec('近现代接受','<p>近现代民间团体中，有以古约异文为据者，如<a href="'+BASE+'wiki/清心读书会/">清心读书会</a>，自印经文册供成员共读，册中选段顺序与通行本不合。研究者指出，此类团体借经文华丽辞藻招徕成员，所供奉者并非经义本身；其册中异文亦被用作内部传讯的对照本。圣殿机构曾将相关活动列入观察，后以民俗纠纷归档。</p>');
-}
-if(path.indexOf('/wiki/清墟经')>-1){stripRelation('清心本经');}
-if(path.indexOf('/wiki/魔法史')>-1){
- appendSec('雾衡','<p>地方灾变期间，仪式师<a href="'+BASE+'wiki/雾衡/">雾衡</a>主持禁忌仪式，事后下落不明，墓葬无确指。后世记载分歧极大：官修史书斥其为祸首，地方传说则称其以身封存灾变。此人是否实有其人，学界至今未定。</p>');
-}
-if(path.indexOf('/wiki/圣科院')>-1){
- appendSec('建筑与维修','<p>圣科院礼堂、钟楼、图书馆与宿舍区地下管线相通，历年维修工单分属不同部门。2026年12月，礼堂地下线路检修期间，附厅仍照常外借，活动登记与课程表时有对不上之处，校方称系排期调整。</p>');
-}
-/* 搜索直达新页 */
-var DIRECT={'清心读书会':'wiki/清心读书会/','雾衡':'wiki/雾衡/','公共留言区':'board/','留言区':'board/','周文金':'user/zhouwenjin/'};
+var DIRECT={'公共留言区':'board/','留言区':'board/','群聊':'chat/','邮箱':'mail/','周文金':'user/zhouwenjin/'};
 document.querySelectorAll('input#q,.search input').forEach(function(inp){
  inp.addEventListener('keydown',function(e){
   var v=inp.value.trim();
   if(e.key==='Enter'&&DIRECT[v]){e.preventDefault();e.stopPropagation();location.href=BASE+DIRECT[v];}
  },true);
 });
-/* 页脚加公共留言区入口 */
 var foot=document.querySelector('footer .footlinks');
 if(foot&&!foot.querySelector('[data-board]')){
  var a=document.createElement('a');a.href=BASE+'board/';a.textContent='公共留言区';a.dataset.board='1';

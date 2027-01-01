@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>群聊 - 守灵夜百科</title><link rel="stylesheet" href="../assets/style.css?v=20270102b">
+<style>.wrap{max-width:980px;margin:0 auto;padding:0 16px}main{line-height:1.9}.muted{color:#72777d}.card{border:1px solid #a2a9b1;padding:1em;margin:1em 0}input,button{font-size:16px;padding:.45em .7em}.rooms button{margin:0 .4em .4em 0}.rooms button[aria-current="true"]{font-weight:bold;text-decoration:underline}.msg{margin:.8em 0}.msg .who{font-weight:bold}</style></head>
+<body data-base="../" data-lang="zh"><header class="top"><a class="logo" href="../">守灵夜百科<small>Vigil Encyclopedia</small></a>
+<div class="search"><input id="q" placeholder="搜索…" autocomplete="off"><button class="search-btn" type="button" aria-label="搜索">搜索</button></div></header>
+<div class="wrap"><main>
+<h1>群聊</h1><div class="sub">编者群组 · 聊天记录</div>
+<p class="rooms" id="rooms" role="navigation" aria-label="群组"></p>
+<p><input id="filter" placeholder="搜索聊天记录…" aria-label="搜索聊天记录"></p>
+<div id="meta" class="card" hidden></div>
+<div id="log"></div>
+<script src="../assets/tools-data.js?v=20270102b"></script>
+<script>
+var D=(window.VIGIL_TOOLS&&VIGIL_TOOLS.chat)||{rooms:[]};
+var rooms=D.rooms||[],cur=rooms.length?0:-1;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function renderRooms(){
+ var el=document.getElementById('rooms');el.innerHTML='';
+ if(!rooms.length){el.innerHTML='<span class="muted">暂无群组。</span>';return;}
+ rooms.forEach(function(r,i){
+  var b=document.createElement('button');b.type='button';b.textContent=r.name||('群组 '+(i+1));
+  b.setAttribute('aria-current',i===cur?'true':'false');
+  b.onclick=function(){cur=i;renderRooms();render(document.getElementById('filter').value.trim());};
+  el.appendChild(b);});
+}
+function render(f){
+ var meta=document.getElementById('meta'),log=document.getElementById('log');
+ if(cur<0){meta.hidden=true;log.innerHTML='<p class="muted">暂无聊天记录。</p>';return;}
+ var r=rooms[cur];
+ var parts=[];
+ if(r.members&&r.members.length)parts.push('成员：'+r.members.map(esc).join('、'));
+ if(r.pinned)parts.push('置顶：'+esc(r.pinned));
+ meta.hidden=!parts.length;meta.innerHTML=parts.map(function(p){return '<p>'+p+'</p>'}).join('');
+ var shown=0;log.innerHTML='';
+ (r.messages||[]).forEach(function(m){
+  if(f&&((m.from||'')+' '+(m.text||'')).indexOf(f)<0)return;
+  shown++;
+  var d=document.createElement('div');d.className='msg';
+  d.innerHTML='<span class="who"></span> <span class="muted"></span><br><span class="tx"></span>';
+  d.querySelector('.who').textContent=m.from||'';
+  d.querySelector('.muted').textContent=m.at||'';
+  d.querySelector('.tx').innerHTML=esc(m.text).replace(/\n/g,'<br>');
+  log.appendChild(d);});
+ if(!shown)log.innerHTML='<p class="muted">暂无聊天记录。</p>';
+}
+renderRooms();render('');
+document.getElementById('filter').addEventListener('input',function(){render(this.value.trim())});
+</script></main></div>
+<footer>守灵夜百科</footer>
+<script src="../assets/app.js?v=20270102b"></script></body></html>

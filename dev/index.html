@@ -1,12 +1,19 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>开发者模式 · 检查页</title><style>body{font-family:system-ui,sans-serif;margin:0;background:#111;color:#eee}main{max-width:960px;margin:auto;padding:24px 16px 48px}h1{font-size:22px}h2{font-size:15px;color:#999;margin:28px 0 8px}a{display:block;padding:14px 16px;margin:8px 0;background:#1d1d1d;border:1px solid #333;border-radius:10px;color:#eee;text-decoration:none;font-size:17px}a small{display:block;color:#888;font-size:13px;margin-top:3px}a:active{background:#2a2a2a}button{padding:12px 16px;border-radius:10px;border:1px solid #444;background:#222;color:#eee;font-size:15px;margin:8px 8px 0 0}table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 20px}th,td{border:1px solid #333;padding:10px;text-align:left;vertical-align:top;line-height:1.6}th{background:#1d1d1d;color:#bbb}td code{color:#ffd479;word-break:break-all}.wrap{overflow-x:auto}</style></head><body><main>
 <h1>开发者模式 · 检查页</h1>
-<p style="color:#888;font-size:13px">规矩：重要改动同步本页。</p><p style="color:#ffd479">分支 script-v2（新剧本测试版，未合 main）。Pages 只发布 main，分支需本地预览或合入后看；本页为分支版说明。</p><h2>新剧本测试流程</h2><ol style="line-height:2"><li>首页正常，无 SOS。</li><li>搜协议条目，打开/滑动看划字恢复。</li><li>圣殿机构讨论：排班、草稿，只显示 ID。</li><li>创建账号→联系我们私信任意一句，回复只暗示档号。</li><li>顶栏搜「周文金 0307」进内部版；其余档号见下表。</li><li>搜「待核名单 2049」，名单最后一行是自己 ID，停留/滚到底。</li><li>自动回首页，新闻动态首条为档案外泄报道。</li></ol>
+<p style="color:#888;font-size:13px">规矩：重要改动同步本页。</p><p style="color:#ffd479">2027-01-02 先工具后内容：沟通工具框架已就位，内容全部留空待构思。数据统一在 assets/tools-data.js，填内容只改那一处。</p><h2>新剧本测试流程</h2><ol style="line-height:2"><li>首页正常，无 SOS。</li><li>搜协议条目，打开/滑动看划字恢复。</li><li>圣殿机构讨论：排班、草稿，只显示 ID。</li><li>创建账号→联系我们私信（工具框架，联系人待填，现显示暂无联系人）。</li><li>顶栏搜「周文金 0307」进内部版；其余档号见下表。</li><li>搜「待核名单 2049」，名单最后一行是自己 ID，停留/滚到底。</li><li>自动回首页，新闻动态首条为档案外泄报道。</li></ol>
 <h2>主线链（按顺序点）</h2>
 <a href="../">百科首页<small>正常首页，无 SOS</small></a>
 <a href="../wiki/%E9%AD%94%E6%B3%95%E4%B8%96%E7%95%8C%E4%B8%8E%E6%99%AE%E9%80%9A%E4%B8%96%E7%95%8C%E4%BA%92%E4%B8%8D%E5%B9%B2%E6%B6%89%E5%8F%8A%E4%BF%A1%E6%81%AF%E4%BF%9D%E5%AF%86%E5%8D%8F%E8%AE%AE/">魔法世界与普通世界互不干涉及信息保密协议<small>划字恢复</small></a>
 <a href="../wiki/%E5%9C%A3%E6%AE%BF%E6%9C%BA%E6%9E%84/#talk">圣殿机构 · 讨论<small>编辑者痕迹 · 只显示用户ID，不显示名字</small></a>
-<a href="../wiki/Special_%E8%81%94%E7%B3%BB%E6%88%91%E4%BB%AC/#pm">联系我们 · 私信<small>登录后私信，回复只暗示档号</small></a>
+<a href="../wiki/Special_%E8%81%94%E7%B3%BB%E6%88%91%E4%BB%AC/#pm">联系我们 · 私信<small>联系人列表+预设点选框架，内容待填</small></a>
 <a href="../archive/">暗网 /archive/<small>访客版 · 正常首页 · 顶栏搜密语 · 一篇一密语 · 涂黑</small></a>
+<h2>沟通工具（先工具后内容，内容留空）</h2>
+<a href="../mail/?devpreview">邮箱 mail/<small>登录+收件箱/已发/草稿/回收站+搜索+阅读。账号密码与信件在 tools-data.js mail，现为空；devpreview 直看空框架</small></a>
+<a href="../board/">公共留言区 board/<small>主题列表+回复+搜索+发表（本地）。留言在 tools-data.js board.threads，现为空</small></a>
+<a href="../chat/">群聊 chat/<small>房间切换+成员/置顶+记录搜索，只读。房间在 tools-data.js chat.rooms，现为空</small></a>
+<a href="../wiki/Special_%E8%81%94%E7%B3%BB%E6%88%91%E4%BB%AC/#pm">站内私信（联系我们页）<small>选联系人+记录+预设点选，无自由输入。联系人在 tools-data.js pm.contacts，现为空</small></a>
+<a href="../user/zhouwenjin/">用户主页 user/zhouwenjin/<small>编者页模板，联系方式等字段留空待填</small></a>
+<p style="color:#888;font-size:13px;line-height:1.8">已有工具不重复建：条目讨论页（只显示ID）、编辑历史、顶栏搜索/档号调阅、登录/创建账号。上一轮预填的信件、留言密码、清心读书会/雾衡条目已撤，内容构思好再填 tools-data.js。</p>
 <h2>特殊页</h2>
 <a href="../wiki/Special_%E5%BC%80%E5%8F%91%E8%80%85/">开发者页<small>首次 2.8 秒动效，之后维护</small></a>
 <a href="../wiki/Special_UserLogin/">登录</a>
@@ -23,18 +30,18 @@
 <tr><td><a href="../archive/" style="display:inline;padding:0;background:none;border:none;font-size:14px">暗网 /archive/</a></td><td>顶栏正常搜索框，提示「搜索…」；说明书别处告诉玩家：关键词＋数字密码</td><td><code>周文金 0307</code></td><td>出暗网栏目「周文金」archive/zhou/。完全正常网页只换色调字体，首页点栏目与正常版一样；单搜关键词进正常版（无正常版则未找到），错密码未找到。</td></tr><tr><td><a href="../archive/" style="display:inline;padding:0;background:none;border:none;font-size:14px">暗网 /archive/</a></td><td>顶栏正常搜索框，提示「搜索…」；说明书别处告诉玩家：关键词＋数字密码</td><td><code>圣殿机构 0202</code></td><td>出暗网栏目「圣殿机构」archive/shengdian/。完全正常网页只换色调字体，首页点栏目与正常版一样；单搜关键词进正常版（无正常版则未找到），错密码未找到。</td></tr><tr><td><a href="../archive/" style="display:inline;padding:0;background:none;border:none;font-size:14px">暗网 /archive/</a></td><td>顶栏正常搜索框，提示「搜索…」；说明书别处告诉玩家：关键词＋数字密码</td><td><code>林幽幻 1218</code></td><td>出暗网栏目「林幽幻」archive/lin/。完全正常网页只换色调字体，首页点栏目与正常版一样；单搜关键词进正常版（无正常版则未找到），错密码未找到。</td></tr><tr><td><a href="../archive/" style="display:inline;padding:0;background:none;border:none;font-size:14px">暗网 /archive/</a></td><td>顶栏正常搜索框，提示「搜索…」；说明书别处告诉玩家：关键词＋数字密码</td><td><code>楚以诺 1860</code></td><td>出暗网栏目「楚以诺」archive/chu/。完全正常网页只换色调字体，首页点栏目与正常版一样；单搜关键词进正常版（无正常版则未找到），错密码未找到。</td></tr><tr><td><a href="../archive/" style="display:inline;padding:0;background:none;border:none;font-size:14px">暗网 /archive/</a></td><td>顶栏正常搜索框，提示「搜索…」；说明书别处告诉玩家：关键词＋数字密码</td><td><code>流浪者 0808</code></td><td>出暗网栏目「流浪者」archive/liulang/。完全正常网页只换色调字体，首页点栏目与正常版一样；单搜关键词进正常版（无正常版则未找到），错密码未找到。</td></tr><tr><td><a href="../archive/" style="display:inline;padding:0;background:none;border:none;font-size:14px">暗网 /archive/</a></td><td>顶栏正常搜索框，提示「搜索…」；说明书别处告诉玩家：关键词＋数字密码</td><td><code>待核名单 2049</code></td><td>出暗网栏目「待核名单」archive/list/。完全正常网页只换色调字体，首页点栏目与正常版一样；单搜关键词进正常版（无正常版则未找到），错密码未找到。</td></tr>
 <tr><td>登录 wiki/Special_UserLogin/</td><td>用户名 + 密码</td><td>用户名 <code>夜巡编辑</code>（登录账号名待改，私信显示名已改 admin）；密码只存工坊账本，站内只存哈希，本页不写明文</td><td>预置编者账号（editor）。也是联系我们私信的维护者账号（占位，待定留谁）。</td></tr>
 <tr><td>创建账号 wiki/Special_CreateAccount/</td><td>自选用户名 + 密码</td><td>玩家自己的 ID</td><td>结尾暗网待核名单显示这个 ID，待核名单最后一行出现该ID，触发后回首页看新闻首条档案外泄，不是封禁。</td></tr>
-<tr><td>联系我们 wiki/Special_联系我们/#pm</td><td>登录后「站内私信」输入框，点发送</td><td>任意一句话</td><td>约1.6秒后回复只暗示：名字后面跟档号，档号是他最后编辑的时间。随后在顶栏搜「周文金 0307」。</td></tr>
+<tr><td>联系我们 wiki/Special_联系我们/#pm</td><td>登录后选联系人，预设按钮点选</td><td>—</td><td>工具框架，pm.contacts 待填，现显示暂无联系人。</td></tr>
 <tr><td>百科首页</td><td>顶栏搜索</td><td>协议条目名 / 关键词＋数字档号</td><td>首页正常无 SOS。协议页划字恢复不解释；搜档号进内部版对应栏目。</td></tr>
 <tr><td>圣殿机构等条目讨论页 #talk</td><td>无输入框</td><td>—</td><td>编辑者痕迹，只显示用户ID不显示名字。编辑历史停在 12月18日 03:07。</td></tr>
 <tr><td>开发者页 wiki/Special_开发者/</td><td>无输入框，首次打开</td><td>—</td><td>团队表显示2.8秒，抖闪抹掉变「正在维护」，之后再进只维护。标记 localStorage <code>vigil-dev-seen-v2</code>，下方清空本地记录可重置再看。</td></tr>
 <tr><td>暗网条目页滚到底</td><td>无输入框，滚到待核名单</td><td>—</td><td>名单最后一行显示玩家 ID，触发后回首页，新闻首条档案外泄。标记 <code>vigil-leaked</code>。</td></tr>
 <tr><td>封禁重置</td><td>首页地址加 <code>#vigil-reset</code>，或本页下方按钮</td><td>—</td><td>清结局标记。清空本地记录同时清登录、私信、开发者页首次标记。</td></tr>
-<tr><td>周文金主页 user/zhouwenjin/（搜「周文金」直达）</td><td>联系方式邮箱蓝链</td><td>点击</td><td>跳澜邮 mail/ 登录页，只读邮箱。</td></tr>
-<tr><td>公共留言区 board/（页脚入口）</td><td>无输入框</td><td>姐姐0717留言：云心流·一·十二·十三·十四·十五</td><td>按页内引文字序解出「暮归于岫」，即邮箱密码。姐弟以清墟经为密码本。</td></tr>
-<tr><td>澜邮 mail/</td><td>密码框</td><td>暮归于岫</td><td>进只读收件箱：楚以诺短回信、姐姐破译清心读书会一部分、读书会活动、圣殿通知、未发草稿。</td></tr>
-<tr><td>清心本经条目</td><td>—</td><td>—</td><td>近现代接受节：读书会借经包装供奉、异文作传讯对照本。不写与清墟经关系；清墟经条目同理。</td></tr>
-<tr><td>清心读书会 / 雾衡 / 魔法史 / 圣科院</td><td>搜条目名</td><td>—</td><td>民间组织公开面貌、大反派历史痕迹、祭坛空间维修痕迹。雾衡为暂定名，待Xian改。</td></tr>
-<tr><td>联系我们私信</td><td>预设按钮点选，无自由输入</td><td>任选一句</td><td>admin回复暗示档号。夜巡编辑已作废。</td></tr>
+<tr><td>用户主页 user/zhouwenjin/（搜「周文金」直达）</td><td>—</td><td>—</td><td>编者页模板，联系方式留空待填。</td></tr>
+<tr><td>公共留言区 board/（页脚入口）</td><td>搜索框 / 发表表单</td><td>—</td><td>工具框架，board.threads 待填，现暂无留言；发表只存本地。</td></tr>
+<tr><td>邮箱 mail/</td><td>账号+密码</td><td>—</td><td>工具框架，mail.account/password 与信件待填；dev 预览 mail/?devpreview。</td></tr>
+
+<tr><td>群聊 chat/</td><td>房间按钮 / 记录搜索</td><td>—</td><td>工具框架，chat.rooms 待填，现暂无群组。</td></tr>
+
 </table></div>
 <h2>重置测试状态</h2>
 <button onclick="localStorage.clear();alert('已清空本站本地记录')">清空本地记录（登录/封禁/开发者页）</button>

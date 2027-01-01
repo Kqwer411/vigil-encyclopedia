@@ -1,20 +1,56 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>公共留言区 - 守灵夜百科</title><link rel="stylesheet" href="../assets/style.css?v=20270102a">
-<style>.wrap{max-width:980px;margin:0 auto;padding:0 16px}main{line-height:1.9}table{border-collapse:collapse}th,td{border:1px solid #a2a9b1;padding:.4em .8em;text-align:left}.muted{color:#72777d}.card{border:1px solid #a2a9b1;padding:1em;margin:1em 0}input,button{font-size:16px;padding:.45em .7em}@media(max-width:640px){table{display:block;overflow-x:auto}}</style></head>
+<title>公共留言区 - 守灵夜百科</title><link rel="stylesheet" href="../assets/style.css?v=20270102b">
+<style>.wrap{max-width:980px;margin:0 auto;padding:0 16px}main{line-height:1.9}.muted{color:#72777d}.card{border:1px solid #a2a9b1;padding:1em;margin:1em 0}input,button,textarea{font-size:16px;padding:.45em .7em}textarea{width:100%;box-sizing:border-box}.reply{border-left:3px solid #c8ccd1;padding-left:1em;margin:.6em 0}</style></head>
 <body data-base="../" data-lang="zh"><header class="top"><a class="logo" href="../">守灵夜百科<small>Vigil Encyclopedia</small></a>
 <div class="search"><input id="q" placeholder="搜索…" autocomplete="off"><button class="search-btn" type="button" aria-label="搜索">搜索</button></div></header>
 <div class="wrap"><main>
 <h1>公共留言区</h1><div class="sub">编者与读者留言 · 请勿张贴个人资料</div>
-<div class="card"><p><b>用户ID 0717</b> · 2026年11月2日 21:14</p>
-<p>云心流 · 一 · 十二 · 十三 · 十四 · 十五</p>
-<p class="muted">小时候认字的法子，你还记得就回我。</p></div>
-<div class="card"><p><b>用户ID 2049</b> · 2026年12月17日 23:41</p>
-<p>记得。书还在我这儿，页边没动过。</p></div>
-<div class="card"><p><b>用户ID 1007</b> · 2026年12月18日 03:12</p>
-<p>条目讹误请附出处一并说明，留言区不处理条目问题。</p></div>
-<h2>引文</h2>
-<p>有读者在下方贴了《清墟经》云心流首句供对照，字序如下：</p>
-<p>北<sub>1</sub> 溟<sub>2</sub> 之<sub>3</sub> 阴<sub>4</sub> 有<sub>5</sub> 云<sub>6</sub>，朝<sub>7</sub> 出<sub>8</sub> 于<sub>9</sub> 岫<sub>10</sub> 而<sub>11</sub> 暮<sub>12</sub> 归<sub>13</sub> 于<sub>14</sub> 岫<sub>15</sub>。</p>
-<p class="muted">注：周家旧版断句与通行本略有不同，此处按留言者所引版本排字。</p></main></div>
-<footer>守灵夜百科 · 本页面最后修订于2026年12月18日</footer>
-<script src="../assets/app.js?v=20270102a"></script></body></html>
+<p><input id="filter" placeholder="搜索留言…" aria-label="搜索留言"></p>
+<div id="list"></div>
+<h2>发表留言</h2>
+<div class="card">
+<p><label>标题 <input id="t" size="32"></label></p>
+<p><textarea id="b" rows="4" aria-label="留言内容"></textarea></p>
+<p><button id="post" type="button">发表</button> <span id="hint" class="muted"></span></p>
+</div>
+<script src="../assets/tools-data.js?v=20270102b"></script>
+<script>
+var D=(window.VIGIL_TOOLS&&VIGIL_TOOLS.board)||{threads:[]};
+function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function me(){var u=ls('vigil-user',null);return u&&u.name?u.name:'访客'}
+function all(){return (D.threads||[]).concat(ls('vigil-board-local',[]))}
+function render(f){
+ var el=document.getElementById('list');el.innerHTML='';var shown=0;
+ all().forEach(function(t){
+  var hay=[t.title,t.author,t.body].concat((t.replies||[]).map(function(r){return r.author+' '+r.body})).join(' ');
+  if(f&&hay.indexOf(f)<0)return;
+  shown++;
+  var d=document.createElement('div');d.className='card';
+  var h='<p><b>'+esc(t.title||'（无标题）')+'</b></p>'
+   +'<p class="muted">'+esc(t.author||'')+(t.at?' · '+esc(t.at):'')+'</p>'
+   +'<p>'+esc(t.body).replace(/\n/g,'<br>')+'</p>';
+  (t.replies||[]).forEach(function(r){
+   h+='<div class="reply"><p class="muted">'+esc(r.author||'')+(r.at?' · '+esc(r.at):'')+'</p>'
+     +'<p>'+esc(r.body).replace(/\n/g,'<br>')+'</p></div>';});
+  d.innerHTML=h;el.appendChild(d);});
+ if(!shown)el.innerHTML='<p class="muted">暂无留言。</p>';
+}
+render('');
+document.getElementById('filter').addEventListener('input',function(){render(this.value.trim())});
+document.getElementById('post').onclick=function(){
+ var t=document.getElementById('t').value.trim(),b=document.getElementById('b').value.trim();
+ if(!b){document.getElementById('hint').textContent='先写内容。';return;}
+ var now=new Date(),pad=function(n){return String(n).padStart(2,'0')};
+ var local=ls('vigil-board-local',[]);
+ local.push({title:t,author:me(),body:b,replies:[],
+  at:now.getFullYear()+'年'+(now.getMonth()+1)+'月'+now.getDate()+'日 '+pad(now.getHours())+':'+pad(now.getMinutes())});
+ set('vigil-board-local',local);
+ document.getElementById('t').value='';document.getElementById('b').value='';
+ document.getElementById('hint').textContent='';
+ render(document.getElementById('filter').value.trim());
+};
+</script></main></div>
+<footer>守灵夜百科</footer>
+<script src="../assets/app.js?v=20270102b"></script></body></html>
