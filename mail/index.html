@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>澜邮 - 守灵夜百科</title><link rel="stylesheet" href="../assets/style.css?v=20270102a">
+<style>.wrap{max-width:980px;margin:0 auto;padding:0 16px}main{line-height:1.9}table{border-collapse:collapse}th,td{border:1px solid #a2a9b1;padding:.4em .8em;text-align:left}.muted{color:#72777d}.card{border:1px solid #a2a9b1;padding:1em;margin:1em 0}input,button{font-size:16px;padding:.45em .7em}@media(max-width:640px){table{display:block;overflow-x:auto}}</style></head>
+<body data-base="../" data-lang="zh"><header class="top"><a class="logo" href="../">守灵夜百科<small>Vigil Encyclopedia</small></a>
+<div class="search"><input id="q" placeholder="搜索…" autocomplete="off"><button class="search-btn" type="button" aria-label="搜索">搜索</button></div></header>
+<div class="wrap"><main>
+<h1>澜邮 LanMail</h1><div class="sub">邮箱服务 · 只读访问</div>
+<div id="login" class="card">
+<p>账号 <b>wenjin.zhou@lanmail.example</b></p>
+<p><label>密码 <input id="pw" type="password" autocomplete="off"></label> <button id="go" type="button">登录</button></p>
+<p id="err" class="muted"></p>
+<p class="muted">忘记密码 · 服务条款 · 容量 2.1 GB / 5 GB</p></div>
+<div id="box" hidden>
+<p><b>收件箱</b> · 已发 · 草稿箱（只读） <input id="filter" placeholder="搜索邮件…" aria-label="搜索邮件"></p>
+<div id="list"></div><div id="detail" class="card" hidden></div></div>
+<script>
+var MAILS=[
+["志愿者组","下周排班确认","2026-12-15 09:02","周三夜班照旧，校对阵图、仪式两类。代班请提前在群里说。"],
+["澜邮系统","安全提醒：新设备登录","2026-12-18 03:19","您的账号于03:19在新设备登录。如非本人操作，请修改密码。"],
+["澜洲书店","您收藏的书降价了","2026-12-16 12:40","《阵图校勘记》现价八折，活动至周末。"],
+["周文梦","书寄到了吗","2026-10-03 22:07","书寄到了吗。页边的记号别擦，小时候认字就靠那个。密码还是那句，你知道的。"],
+["清心读书会","古约读书会本周活动","2026-12-12 18:30","本周共读古约选段，主题「心空则息至」。会场设圣科院礼堂附厅，凭登记入场。经文册现场发放，请勿自带通行本。"],
+["周文金 → 楚以诺","圣科院礼堂，十月十七","2026-12-13 01:26","礼堂的维修单和课程表对不上。读书会那册经文里有一句，通行本里没有。日期是十月十七。"],
+["楚以诺 → 周文金","Re: 圣科院礼堂，十月十七","2026-12-13 04:51","那句是后加的。息至之前，先有空心——他们把顺序倒了。那天不要进礼堂。"],
+["圣殿人事处","资料补充通知","2026-12-16 10:15","您的志愿者资料尚缺紧急联系人一栏，请于本周内补齐。"],
+["维修系统","礼堂地下线路检修","2026-12-14 08:00","圣科院礼堂、钟楼、图书馆地下线路分段检修，工单号另行通知。检修期间附厅照常开放。"],
+["周文梦","（无主题）","2026-11-02 21:20","读书会那册我看过一部分。他们供的不是经里写的东西，经只是壳，包得好看。留言区那串数字你解开没有。"],
+["周文金（草稿）","姐，我查到了","2026-12-18 03:07","姐，我查到了。礼堂下面那圈不是检修，是照着册子里的图排的。楚以诺回信了，他说顺序——"],
+["澜邮系统","只读访问已生效","2026-12-18 03:20","您预设的只读访问已生效。访问者可阅读、搜索邮件，不可发送或删除。"]
+];
+document.getElementById('go').onclick=function(){
+ if(document.getElementById('pw').value.trim()!=='暮归于岫'){document.getElementById('err').textContent='密码不正确。';return;}
+ document.getElementById('login').hidden=true;document.getElementById('box').hidden=false;render('');};
+function render(f){var el=document.getElementById('list');el.innerHTML='';
+ MAILS.forEach(function(m,i){if(f&&(m.join(' ')).indexOf(f)<0)return;
+  var d=document.createElement('div');d.className='card';
+  d.innerHTML='<b></b> <span class="muted"></span><br><a href="#"></a>';
+  d.querySelector('b').textContent=m[0];d.querySelector('span').textContent=m[2];
+  var a=d.querySelector('a');a.textContent=m[1];
+  a.onclick=function(e){e.preventDefault();var dt=document.getElementById('detail');dt.hidden=false;
+   dt.innerHTML='<h2></h2><p class="muted"></p><p class="bd"></p>';
+   dt.querySelector('h2').textContent=m[1];dt.querySelector('.muted').textContent=m[0]+' · '+m[2];
+   dt.querySelector('.bd').textContent=m[3];dt.scrollIntoView();};
+  el.appendChild(d);});}
+document.getElementById('filter').addEventListener('input',function(){render(this.value.trim())});
+</script></main></div>
+<footer>守灵夜百科 · 本页面最后修订于2026年12月18日</footer>
+<script src="../assets/app.js?v=20270102a"></script></body></html>

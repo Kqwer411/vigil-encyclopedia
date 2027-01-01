@@ -394,7 +394,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
 (function(){
 "use strict";
 if((document.body.dataset.lang||'zh')=='en')return;
-var CONTACT_ACCOUNT={name:"夜巡编辑",role:"编者",lastActive:"",seed:[
+var CONTACT_ACCOUNT={name:"admin",role:"编者",lastActive:"",seed:[
  {from:"them",text:"条目讹误请附出处一并说明。",at:"2026-12-18 03:12"},
  {from:"them",text:"草稿我看了。出处那行，先别往条目里填。",at:"2026-12-18 03:12"}
 ]};
@@ -421,7 +421,7 @@ if(!hist){hist=CONTACT_ACCOUNT.seed.slice();set(key,hist);}
 sec.innerHTML='<h2>站内私信</h2>'
  +'<div class="pm-box"><div class="pm-head"><span class="pm-avatar">'+esc(CONTACT_ACCOUNT.name.charAt(0))+'</span><span><b>'+esc(CONTACT_ACCOUNT.name)+'</b><small>'+esc(CONTACT_ACCOUNT.role)+(CONTACT_ACCOUNT.lastActive?' · 最后活跃 '+esc(CONTACT_ACCOUNT.lastActive):'')+'</small></span></div>'
  +'<div class="pm-log" role="log" aria-label="与'+esc(CONTACT_ACCOUNT.name)+'的聊天记录"></div>'
- +'<form class="pm-form"><textarea rows="2" placeholder="发送私信…" aria-label="私信内容"></textarea><button type="submit">发送</button></form></div>';
+ +'<div class="pm-choices"><button type="button" data-q="阵图那条的出处，找到了吗。">阵图那条的出处，找到了吗。</button> <button type="button" data-q="2049 还在排班吗。">2049 还在排班吗。</button> <button type="button" data-q="留言区那串数字是什么。">留言区那串数字是什么。</button></div></div>';
 main.appendChild(sec);
 var log=sec.querySelector('.pm-log');
 function render(){
@@ -432,16 +432,15 @@ function render(){
  log.scrollTop=log.scrollHeight;
 }
 render();
-sec.querySelector('.pm-form').addEventListener('submit',function(e){
- e.preventDefault();
- var ta=sec.querySelector('textarea'),text=ta.value.trim();if(!text)return;
+sec.querySelectorAll('.pm-choices button').forEach(function(b){b.onclick=function(){
+ var text=b.dataset.q;
  var now=new Date(),pad=function(n){return String(n).padStart(2,'0')};
  hist.push({from:'me',text:text,at:now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate())+' '+pad(now.getHours())+':'+pad(now.getMinutes())});
- set(key,hist);ta.value='';render();ta.focus();
+ set(key,hist);render();
  if(!hist.some(function(m){return m.from==='them'&&m.text.indexOf('档号')>-1})){
   setTimeout(function(){hist.push({from:'them',text:'你搜过他名字吗。\n内部版不在这边搜。名字后面跟档号，档号是他最后编辑的时间。',at:''});set(key,hist);render();},1600);
  }
-});
+};});
 if(location.hash==='#pm')sec.scrollIntoView();
 })();
 
@@ -518,5 +517,49 @@ if(path.indexOf('魔法世界与普通世界互不干涉及信息保密协议')>
   setTimeout(function(){w.style.textDecoration='';w.style.color=''},i*350+1400);});}
  setTimeout(strike,900);
  var done=false;addEventListener('scroll',function(){if(!done&&scrollY>120){done=true;strike();}});
+}
+})();
+
+/* 2027-01-02 新梳理：清心=教派包装/传讯密码本，周文梦破译一部分；
+   公共留言区姐弟以清墟经为密码本；清心与清墟无关系，各自栏目不写关系。 */
+(function(){
+"use strict";
+var BASE=(document.body&&document.body.dataset.base)||'';
+var path='';try{path=decodeURIComponent(location.pathname)}catch(e){path=location.pathname}
+var main=document.querySelector('main');
+function stripRelation(other){
+ if(!main)return;
+ main.querySelectorAll('p,li').forEach(function(el){
+  if(el.textContent.indexOf(other)>-1&&/关系|对应|互文|同源|姐妹篇/.test(el.textContent))el.remove();});
+}
+function appendSec(title,html){
+ if(!main||main.querySelector('[data-vigil="'+title+'"]'))return;
+ var s=document.createElement('section');s.dataset.vigil=title;
+ s.innerHTML='<h2>'+title+'</h2>'+html;main.appendChild(s);
+}
+if(path.indexOf('/wiki/清心本经')>-1){
+ stripRelation('清墟经');
+ appendSec('近现代接受','<p>近现代民间团体中，有以古约异文为据者，如<a href="'+BASE+'wiki/清心读书会/">清心读书会</a>，自印经文册供成员共读，册中选段顺序与通行本不合。研究者指出，此类团体借经文华丽辞藻招徕成员，所供奉者并非经义本身；其册中异文亦被用作内部传讯的对照本。圣殿机构曾将相关活动列入观察，后以民俗纠纷归档。</p>');
+}
+if(path.indexOf('/wiki/清墟经')>-1){stripRelation('清心本经');}
+if(path.indexOf('/wiki/魔法史')>-1){
+ appendSec('雾衡','<p>地方灾变期间，仪式师<a href="'+BASE+'wiki/雾衡/">雾衡</a>主持禁忌仪式，事后下落不明，墓葬无确指。后世记载分歧极大：官修史书斥其为祸首，地方传说则称其以身封存灾变。此人是否实有其人，学界至今未定。</p>');
+}
+if(path.indexOf('/wiki/圣科院')>-1){
+ appendSec('建筑与维修','<p>圣科院礼堂、钟楼、图书馆与宿舍区地下管线相通，历年维修工单分属不同部门。2026年12月，礼堂地下线路检修期间，附厅仍照常外借，活动登记与课程表时有对不上之处，校方称系排期调整。</p>');
+}
+/* 搜索直达新页 */
+var DIRECT={'清心读书会':'wiki/清心读书会/','雾衡':'wiki/雾衡/','公共留言区':'board/','留言区':'board/','周文金':'user/zhouwenjin/'};
+document.querySelectorAll('input#q,.search input').forEach(function(inp){
+ inp.addEventListener('keydown',function(e){
+  var v=inp.value.trim();
+  if(e.key==='Enter'&&DIRECT[v]){e.preventDefault();e.stopPropagation();location.href=BASE+DIRECT[v];}
+ },true);
+});
+/* 页脚加公共留言区入口 */
+var foot=document.querySelector('footer .footlinks');
+if(foot&&!foot.querySelector('[data-board]')){
+ var a=document.createElement('a');a.href=BASE+'board/';a.textContent='公共留言区';a.dataset.board='1';
+ foot.appendChild(document.createTextNode(' '));foot.appendChild(a);
 }
 })();
