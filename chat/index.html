@@ -1,15 +1,16 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>群聊 - 守灵夜百科</title><link rel="stylesheet" href="../assets/style.css?v=20270102b">
+<title>群聊</title><link rel="stylesheet" href="../assets/style.css?v=20270102c">
 <style>.wrap{max-width:980px;margin:0 auto;padding:0 16px}main{line-height:1.9}.muted{color:#72777d}.card{border:1px solid #a2a9b1;padding:1em;margin:1em 0}input,button{font-size:16px;padding:.45em .7em}.rooms button{margin:0 .4em .4em 0}.rooms button[aria-current="true"]{font-weight:bold;text-decoration:underline}.msg{margin:.8em 0}.msg .who{font-weight:bold}</style></head>
-<body data-base="../" data-lang="zh"><header class="top"><a class="logo" href="../">守灵夜百科<small>Vigil Encyclopedia</small></a>
-<div class="search"><input id="q" placeholder="搜索…" autocomplete="off"><button class="search-btn" type="button" aria-label="搜索">搜索</button></div></header>
+<body data-base="../" data-lang="zh"><header style="border-bottom:1px solid #c8ccd1;padding:.8em 16px"><b>群聊</b></header>
 <div class="wrap"><main>
-<h1>群聊</h1><div class="sub">编者群组 · 聊天记录</div>
+<h1>群聊</h1><div class="sub">仅群成员可见</div>
+<div id="gate" class="card"><p>请使用聊天账号登录。</p><p><label>账号 <input id="acct" autocomplete="username"></label></p><p><label>密码 <input id="pw" type="password" autocomplete="current-password"></label> <button id="go" type="button">登录</button></p><p id="err" class="muted" role="alert"></p></div>
+<div id="app" hidden>
 <p class="rooms" id="rooms" role="navigation" aria-label="群组"></p>
 <p><input id="filter" placeholder="搜索聊天记录…" aria-label="搜索聊天记录"></p>
 <div id="meta" class="card" hidden></div>
-<div id="log"></div>
-<script src="../assets/tools-data.js?v=20270102b"></script>
+<div id="log"></div></div>
+<script src="../assets/tools-data.js?v=20270102c"></script>
 <script>
 var D=(window.VIGIL_TOOLS&&VIGIL_TOOLS.chat)||{rooms:[]};
 var rooms=D.rooms||[],cur=rooms.length?0:-1;
@@ -43,8 +44,10 @@ function render(f){
   log.appendChild(d);});
  if(!shown)log.innerHTML='<p class="muted">暂无聊天记录。</p>';
 }
-renderRooms();render('');
+function enter(){document.getElementById('gate').hidden=true;document.getElementById('app').hidden=false;renderRooms();render('');}
+document.getElementById('go').onclick=function(){var a=document.getElementById('acct').value.trim(),p=document.getElementById('pw').value;var acc=(window.VIGIL_TOOLS&&VIGIL_TOOLS.chat)||{};if(!acc.account||a!==acc.account||p!==acc.password){document.getElementById('err').textContent='账号或密码不正确。';return;}enter();};
+if(location.search.indexOf('devpreview')>-1)enter();
 document.getElementById('filter').addEventListener('input',function(){render(this.value.trim())});
 </script></main></div>
-<footer>守灵夜百科</footer>
-<script src="../assets/app.js?v=20270102b"></script></body></html>
+<footer class="muted" style="padding:1em 16px">群聊</footer>
+</body></html>

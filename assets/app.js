@@ -407,7 +407,7 @@ var main=document.querySelector('main');if(!main)return;
 var sec=document.createElement('section');sec.id='pm';sec.className='pm-sec';
 main.appendChild(sec);
 if(!user){
- sec.innerHTML='<h2>站内私信</h2><p>登录后可通过站内私信联系编者。</p>'
+ sec.innerHTML='<h2>站内私信</h2><p>登录后可通过站内私信联系已开启私信的编者。</p>'
   +'<p><a href="'+BASE+'wiki/Special_UserLogin/?returnto='+encodeURIComponent(location.pathname+'#pm')+'">登录</a> · <a href="'+BASE+'wiki/Special_CreateAccount/">创建账号</a></p>';
  return;
 }
@@ -456,7 +456,7 @@ function render(contacts){
 }
 if(window.VIGIL_TOOLS){render((VIGIL_TOOLS.pm&&VIGIL_TOOLS.pm.contacts)||[])}
 else{
- var sc=document.createElement('script');sc.src=BASE+'assets/tools-data.js?v=20270102b';
+ var sc=document.createElement('script');sc.src=BASE+'assets/tools-data.js?v=20270102c';
  sc.onload=function(){render((window.VIGIL_TOOLS&&VIGIL_TOOLS.pm&&VIGIL_TOOLS.pm.contacts)||[])};
  sc.onerror=function(){render([])};
  document.head.appendChild(sc);
@@ -544,7 +544,8 @@ if(path.indexOf('魔法世界与普通世界互不干涉及信息保密协议')>
 (function(){
 "use strict";
 var BASE=(document.body&&document.body.dataset.base)||'';
-var DIRECT={'公共留言区':'board/','留言区':'board/','群聊':'chat/','邮箱':'mail/','周文金':'user/zhouwenjin/'};
+/* 邮箱与群聊是站外独立服务，百科搜索不直达；入口只有自愿公开的地址与群成员邀请。 */
+var DIRECT={'社区讨论':'board/','公共留言区':'board/','留言区':'board/','互助客栈':'board/','周文金':'user/zhouwenjin/'};
 document.querySelectorAll('input#q,.search input').forEach(function(inp){
  inp.addEventListener('keydown',function(e){
   var v=inp.value.trim();
@@ -553,7 +554,7 @@ document.querySelectorAll('input#q,.search input').forEach(function(inp){
 });
 var foot=document.querySelector('footer .footlinks');
 if(foot&&!foot.querySelector('[data-board]')){
- var a=document.createElement('a');a.href=BASE+'board/';a.textContent='公共留言区';a.dataset.board='1';
+ var a=document.createElement('a');a.href=BASE+'board/';a.textContent='社区讨论';a.dataset.board='1';
  foot.appendChild(document.createTextNode(' '));foot.appendChild(a);
 }
 })();

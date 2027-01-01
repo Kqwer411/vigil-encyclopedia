@@ -1,18 +1,28 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>开发者模式 · 检查页</title><style>body{font-family:system-ui,sans-serif;margin:0;background:#111;color:#eee}main{max-width:960px;margin:auto;padding:24px 16px 48px}h1{font-size:22px}h2{font-size:15px;color:#999;margin:28px 0 8px}a{display:block;padding:14px 16px;margin:8px 0;background:#1d1d1d;border:1px solid #333;border-radius:10px;color:#eee;text-decoration:none;font-size:17px}a small{display:block;color:#888;font-size:13px;margin-top:3px}a:active{background:#2a2a2a}button{padding:12px 16px;border-radius:10px;border:1px solid #444;background:#222;color:#eee;font-size:15px;margin:8px 8px 0 0}table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 20px}th,td{border:1px solid #333;padding:10px;text-align:left;vertical-align:top;line-height:1.6}th{background:#1d1d1d;color:#bbb}td code{color:#ffd479;word-break:break-all}.wrap{overflow-x:auto}</style></head><body><main>
 <h1>开发者模式 · 检查页</h1>
-<p style="color:#888;font-size:13px">规矩：重要改动同步本页。</p><p style="color:#ffd479">2027-01-02 先工具后内容：沟通工具框架已就位，内容全部留空待构思。数据统一在 assets/tools-data.js，填内容只改那一处。</p><h2>新剧本测试流程</h2><ol style="line-height:2"><li>首页正常，无 SOS。</li><li>搜协议条目，打开/滑动看划字恢复。</li><li>圣殿机构讨论：排班、草稿，只显示 ID。</li><li>创建账号→联系我们私信（工具框架，联系人待填，现显示暂无联系人）。</li><li>顶栏搜「周文金 0307」进内部版；其余档号见下表。</li><li>搜「待核名单 2049」，名单最后一行是自己 ID，停留/滚到底。</li><li>自动回首页，新闻动态首条为档案外泄报道。</li></ol>
+<p style="color:#888;font-size:13px">规矩：重要改动同步本页。</p><p style="color:#ffd479">2027-01-02 工具架构：百科是 wiki 不是社交平台。站内公共层（用户页/条目讨论/社区讨论/私信）用百科账号；邮箱是站外独立服务，群聊是站外独立应用，百科搜索不直达、无入口。内容全部留空，数据只填 assets/tools-data.js。设计稿《守灵夜工具架构-为什么存在》在 your_files。</p><h2>新剧本测试流程</h2><ol style="line-height:2"><li>首页正常，无 SOS。</li><li>搜协议条目，打开/滑动看划字恢复。</li><li>圣殿机构讨论：排班、草稿，只显示 ID。</li><li>创建账号→联系我们私信（工具框架，联系人待填，现显示暂无联系人）。</li><li>顶栏搜「周文金 0307」进内部版；其余档号见下表。</li><li>搜「待核名单 2049」，名单最后一行是自己 ID，停留/滚到底。</li><li>自动回首页，新闻动态首条为档案外泄报道。</li></ol>
 <h2>主线链（按顺序点）</h2>
 <a href="../">百科首页<small>正常首页，无 SOS</small></a>
 <a href="../wiki/%E9%AD%94%E6%B3%95%E4%B8%96%E7%95%8C%E4%B8%8E%E6%99%AE%E9%80%9A%E4%B8%96%E7%95%8C%E4%BA%92%E4%B8%8D%E5%B9%B2%E6%B6%89%E5%8F%8A%E4%BF%A1%E6%81%AF%E4%BF%9D%E5%AF%86%E5%8D%8F%E8%AE%AE/">魔法世界与普通世界互不干涉及信息保密协议<small>划字恢复</small></a>
 <a href="../wiki/%E5%9C%A3%E6%AE%BF%E6%9C%BA%E6%9E%84/#talk">圣殿机构 · 讨论<small>编辑者痕迹 · 只显示用户ID，不显示名字</small></a>
 <a href="../wiki/Special_%E8%81%94%E7%B3%BB%E6%88%91%E4%BB%AC/#pm">联系我们 · 私信<small>联系人列表+预设点选框架，内容待填</small></a>
 <a href="../archive/">暗网 /archive/<small>访客版 · 正常首页 · 顶栏搜密语 · 一篇一密语 · 涂黑</small></a>
-<h2>沟通工具（先工具后内容，内容留空）</h2>
-<a href="../mail/?devpreview">邮箱 mail/<small>登录+收件箱/已发/草稿/回收站+搜索+阅读。账号密码与信件在 tools-data.js mail，现为空；devpreview 直看空框架</small></a>
-<a href="../board/">公共留言区 board/<small>主题列表+回复+搜索+发表（本地）。留言在 tools-data.js board.threads，现为空</small></a>
-<a href="../chat/">群聊 chat/<small>房间切换+成员/置顶+记录搜索，只读。房间在 tools-data.js chat.rooms，现为空</small></a>
+<h2>沟通工具架构（为什么存在 / 归属 / 权限）</h2>
+<div class="wrap"><table>
+<tr><th>工具</th><th>为什么存在</th><th>归属</th><th>谁能读 / 写</th><th>入口</th><th>留痕</th></tr>
+<tr><td>用户页 user/zhouwenjin/</td><td>编者身份锚点：贡献、注册、联系方式。不是博客</td><td>百科站内</td><td>所有人读；本人维护联系方式</td><td>讨论/编辑历史的 ID、搜索 ID</td><td>公开永久；联系方式自愿公开</td></tr>
+<tr><td>条目讨论 #talk</td><td>只谈该条目怎么改</td><td>百科站内</td><td>所有人读；注册用户写，只显示 ID</td><td>条目页签</td><td>公开永久</td></tr>
+<tr><td>社区讨论 board/（原公共留言区）</td><td>不属于单一条目的公共事务：站务/求助/商议/志愿者。功能是小论坛，身份是 wiki 互助客栈，单板块加分类</td><td>百科站内</td><td>访客读；注册用户发；管理员管版</td><td>页脚、首页、搜「社区讨论」</td><td>公开永久可搜索，等于广播</td></tr>
+<tr><td>站内私信（联系我们页）</td><td>不公开邮箱也能联系编者</td><td>百科站内</td><td>双方；管理员技术上可查；对方开启才可联系</td><td>登录后顶栏、联系页</td><td>站内记录</td></tr>
+<tr><td>邮箱 mail/</td><td>长信、附件、站外正式联系</td><td>站外独立邮件服务，独立账号密码</td><td>只有账号持有人；百科登录不通用</td><td>仅用户页自愿公开的地址蓝链；百科搜索不直达</td><td>私人，服务商留日志</td></tr>
+<tr><td>群聊 chat/</td><td>志愿者日常排班吐槽，快聊</td><td>站外独立聊天应用，群主拉人</td><td>仅群成员</td><td>百科无入口；dev 预览 chat/?devpreview</td><td>半公开，可截图转发</td></tr>
+</table></div>
+<p style="color:#888;font-size:13px;line-height:1.8">待拍板：邮件服务品牌名、聊天应用品牌名（tools-data.js serviceName，现为空）；「社区讨论」名字；私信是否保留。内容构思时按留痕性质选工具：公开的话进社区讨论，成员内的话进群聊，私人的进邮箱。</p>
+<a href="../mail/?devpreview">邮箱 mail/（站外独立服务）<small>自己的页面，无百科顶栏/搜索/页脚。账号密码与信件在 tools-data.js mail，现为空；devpreview 直看空框架</small></a>
+<a href="../board/">社区讨论 board/<small>分类（站务公告/编者求助/规则商议/志愿者）+主题回复+搜索；访客只读，登录发帖。数据 board.threads，现为空</small></a>
+<a href="../chat/?devpreview">群聊 chat/（站外独立应用）<small>成员登录门+房间/置顶+记录搜索。账号与房间在 tools-data.js chat，现为空；devpreview 直看空框架</small></a>
 <a href="../wiki/Special_%E8%81%94%E7%B3%BB%E6%88%91%E4%BB%AC/#pm">站内私信（联系我们页）<small>选联系人+记录+预设点选，无自由输入。联系人在 tools-data.js pm.contacts，现为空</small></a>
-<a href="../user/zhouwenjin/">用户主页 user/zhouwenjin/<small>编者页模板，联系方式等字段留空待填</small></a>
+<a href="../user/zhouwenjin/">用户页 user/zhouwenjin/（用户:2049）<small>用户页/讨论/贡献页签+联系方式（私信/电子邮件留空）+编辑记录</small></a>
 <p style="color:#888;font-size:13px;line-height:1.8">已有工具不重复建：条目讨论页（只显示ID）、编辑历史、顶栏搜索/档号调阅、登录/创建账号。上一轮预填的信件、留言密码、清心读书会/雾衡条目已撤，内容构思好再填 tools-data.js。</p>
 <h2>特殊页</h2>
 <a href="../wiki/Special_%E5%BC%80%E5%8F%91%E8%80%85/">开发者页<small>首次 2.8 秒动效，之后维护</small></a>
@@ -36,11 +46,11 @@
 <tr><td>开发者页 wiki/Special_开发者/</td><td>无输入框，首次打开</td><td>—</td><td>团队表显示2.8秒，抖闪抹掉变「正在维护」，之后再进只维护。标记 localStorage <code>vigil-dev-seen-v2</code>，下方清空本地记录可重置再看。</td></tr>
 <tr><td>暗网条目页滚到底</td><td>无输入框，滚到待核名单</td><td>—</td><td>名单最后一行显示玩家 ID，触发后回首页，新闻首条档案外泄。标记 <code>vigil-leaked</code>。</td></tr>
 <tr><td>封禁重置</td><td>首页地址加 <code>#vigil-reset</code>，或本页下方按钮</td><td>—</td><td>清结局标记。清空本地记录同时清登录、私信、开发者页首次标记。</td></tr>
-<tr><td>用户主页 user/zhouwenjin/（搜「周文金」直达）</td><td>—</td><td>—</td><td>编者页模板，联系方式留空待填。</td></tr>
-<tr><td>公共留言区 board/（页脚入口）</td><td>搜索框 / 发表表单</td><td>—</td><td>工具框架，board.threads 待填，现暂无留言；发表只存本地。</td></tr>
-<tr><td>邮箱 mail/</td><td>账号+密码</td><td>—</td><td>工具框架，mail.account/password 与信件待填；dev 预览 mail/?devpreview。</td></tr>
+<tr><td>用户页 user/zhouwenjin/（搜「周文金」直达）</td><td>—</td><td>—</td><td>编者身份锚点，公开读，本人维护联系方式（现留空）。邮箱入口只会是这里自愿公开的地址蓝链。</td></tr>
+<tr><td>社区讨论 board/（页脚入口）</td><td>分类/搜索框 / 发表表单（登录）</td><td>—</td><td>wiki 互助客栈式单板块，公开永久存档。board.threads 待填，现暂无主题。</td></tr>
+<tr><td>邮箱 mail/（站外）</td><td>邮箱账号+密码</td><td>—</td><td>独立邮件服务，百科账号不通用，百科搜索不直达。mail.account/password 与信件待填；dev 预览 mail/?devpreview。</td></tr>
 
-<tr><td>群聊 chat/</td><td>房间按钮 / 记录搜索</td><td>—</td><td>工具框架，chat.rooms 待填，现暂无群组。</td></tr>
+<tr><td>群聊 chat/（站外）</td><td>成员账号+密码 / 房间按钮</td><td>—</td><td>独立聊天应用，仅群成员，百科无入口。chat.account/password 与 rooms 待填；dev 预览 chat/?devpreview。</td></tr>
 
 </table></div>
 <h2>重置测试状态</h2>
